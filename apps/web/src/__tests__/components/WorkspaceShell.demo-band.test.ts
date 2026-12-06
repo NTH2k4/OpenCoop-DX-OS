@@ -23,3 +23,9 @@ describe('Workspace demo band height', () => {
     expect(Number(offset)).toBe(DEMO_BAND_HEIGHT)
   })
 })
+
+describe('Workspace window with an open dialog', () => {
+  it('rises above the system bar and the Dock while a modal dialog is open', () => {
+    expect(/\.osWindow:has\(\[aria-modal='true'\]\) \{\s*z-index: 700 !important;/.test(css)).toBe(true)
+  })
+})
