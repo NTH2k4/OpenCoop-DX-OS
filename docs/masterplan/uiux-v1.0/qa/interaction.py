@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import json

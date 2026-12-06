@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 #
 # Release manifest (ADR 0007, decision 4): one JSON document that says exactly what a Release Acceptance run accepted:
 # commit, version, images (reference, id, digest), applied schema, installed plugins and the value of every feature flag.

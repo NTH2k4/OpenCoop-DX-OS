@@ -1,6 +1,6 @@
 #!/bin/bash
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 REQUIRED_KEYS=(
   "OLLAMA_MODEL"

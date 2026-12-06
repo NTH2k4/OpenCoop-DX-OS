@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 #
 # Validate a release version and print its CHANGELOG.md section.
 # Usage: scripts/release-notes.sh <version>   (e.g. 1.2.0 or 1.2.0-rc.1, without the leading "v")

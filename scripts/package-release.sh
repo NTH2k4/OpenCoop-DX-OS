@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 #
 # Build the deployment bundle for a release from tracked files at HEAD.
 # Usage: scripts/package-release.sh <version> <output-dir>

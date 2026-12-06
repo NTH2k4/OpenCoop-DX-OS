@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 // Isolated reproduction of formulas from hpdi-maturity.ts and organization-vitality.ts.
 // Source snapshots: DX-OS 0209a50a6d33; Workspace f74cd38935c9.
 // Adapted to JavaScript (type annotations removed); no database or app runtime.

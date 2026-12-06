@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 OpenTea Developers
+// SPDX-FileCopyrightText: .NET Foundation and Contributors
 
 using System.Windows;
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 # GitHub Issues Creation Script for OpenTea DX-OS
 # Avoids UTF-8 encoding issues by using ASCII-only body text in CLI args
 # and writing body to temp files with explicit UTF-8 encoding
