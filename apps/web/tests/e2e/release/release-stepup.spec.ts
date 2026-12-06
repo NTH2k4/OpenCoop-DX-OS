@@ -80,6 +80,9 @@ test("the accountant's real Keycloak sign-in puts a recent auth_time number in t
 
 test('a new web session made through the Keycloak SSO cookie (no password typed) keeps the first auth_time', async () => {
   const oldSession = await readSession(accountant.context())
+  // The shell page keeps asking the server, and every answer re-issues the session cookie (see ageSession): leave the app first,
+  // so that no late answer can bring the cookie back between the clearing and the check.
+  await accountant.goto('about:blank')
   await dropWebSession(accountant.context())
   await expect(readSession(accountant.context())).rejects.toThrow('expected one session cookie, found 0')
   await accountant.waitForTimeout(2000)
