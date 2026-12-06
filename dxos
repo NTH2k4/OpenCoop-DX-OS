@@ -60,13 +60,13 @@ remove_container() {
 # forgets its /tmp between commands.
 N8N_STAGE="$RUNTIME/n8n/apps"
 n8n_cli() {  # <sh script>: in the running n8n, or in a one-off container when n8n is stopped (it is an optional service)
-  if [ -n "$(compose ps -q --status running n8n 2>/dev/null)" ]; then
-    compose exec -T n8n sh -c "$1"
+  if [ -n "$(compose --profile workflow ps -q --status running n8n 2>/dev/null)" ]; then
+    compose --profile workflow exec -T n8n sh -c "$1"
   else
     [ -n "${N8N_ONE_OFF:-}" ] || echo "n8n đang tắt: chạy lệnh bằng một container n8n tạm; thay đổi có hiệu lực khi n8n được bật (make up-workflow)." >&2
     N8N_ONE_OFF=1
     # --entrypoint sh: the image entrypoint would put `n8n` in front of any command.
-    compose run --rm --no-deps -T --entrypoint sh n8n -c "$1"
+    compose --profile workflow run --rm --no-deps -T --entrypoint sh n8n -c "$1"
   fi
 }
 # A temporary file of its own per call (the running n8n container is shared with other installs), removed on failure too.

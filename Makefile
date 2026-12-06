@@ -29,12 +29,12 @@ gateway-sync:
 # started by this, and a fresh start gets no restart: it would hide a wrong migrate order from the smoke test.
 # $(1) is the compose command of the target (platform-up: $(COMPOSE), demo-up: $(RELEASE_COMPOSE)).
 define snapshot_running
-	@mkdir -p $(RUNTIME); { [ -z "$$($(1) ps -q --status running hasura apisix)" ] || echo edge; [ -z "$$($(1) ps -q --status running n8n)" ] || echo n8n; true; } > $(RUNTIME)/running.snapshot
+	@mkdir -p $(RUNTIME); { [ -z "$$($(1) ps -q --status running hasura apisix)" ] || echo edge; [ -z "$$($(1) --profile workflow ps -q --status running n8n)" ] || echo n8n; true; } > $(RUNTIME)/running.snapshot
 endef
 define restart_running
 	@targets=""; grep -qx edge $(RUNTIME)/running.snapshot && targets="hasura apisix"; grep -qx n8n $(RUNTIME)/running.snapshot && targets="$$targets n8n"; \
 	[ -z "$$targets" ] && exit 0; \
-	$(1) restart $$targets || exit 1; \
+	$(1) --profile workflow restart $$targets || exit 1; \
 	for _ in $$(seq 1 60); do \
 		$(1) exec -T hasura sh -c 'curl -sf -o /dev/null http://localhost:8080/healthz && curl -s -o /dev/null http://apisix:9080/' 2>/dev/null && exit 0; \
 		sleep 2; \
@@ -49,7 +49,7 @@ platform-up: gateway-sync
 	$(COMPOSE) run --rm platform-init
 	$(COMPOSE) --profile tools run --rm -T --user "$$(id -u):$$(id -g)" dxos-cli catalog-sync >/dev/null
 # gateway-sync writes the runtime route file in place (same inode), so later app routes reach APISIX without a restart.
-	$(COMPOSE) up -d --build --wait postgres keycloak seaweedfs n8n hasura apisix clamav dxos-scanner mosquitto dxos-ingest dxos-lifecycle dxos-outbox ollama dxos-agent dxos-telegram dxos-zalo
+	$(COMPOSE) up -d --build --wait postgres keycloak seaweedfs hasura apisix clamav dxos-scanner mosquitto dxos-ingest dxos-lifecycle dxos-outbox ollama dxos-agent dxos-telegram dxos-zalo
 	$(call restart_running,$(COMPOSE))
 	$(COMPOSE) --profile tools run --rm ollama-init
 	$(MAKE) apps-recreate
@@ -205,8 +205,8 @@ stt-measure:
 # webhook exists, which is why the hint says to restart it and then run this target again.
 # Without it the subscription is skipped, the schedule (every 15 minutes) still pushes, and the way to import it is printed.
 up-workflow: gateway-sync
-	$(COMPOSE) up -d --no-deps $(EXTRAS_WORKFLOW)
-	@i=0; until $(COMPOSE) exec -T n8n sh -c 'n8n list:workflow --active=true --onlyId | grep -qx mattermost-push-wf && n8n export:workflow --id=mattermost-push-wf | grep -q outbox-notification'; do \
+	$(COMPOSE) --profile workflow up -d --no-deps $(EXTRAS_WORKFLOW)
+	@i=0; until $(COMPOSE) --profile workflow exec -T n8n sh -c 'n8n list:workflow --active=true --onlyId | grep -qx mattermost-push-wf && n8n export:workflow --id=mattermost-push-wf | grep -q outbox-notification'; do \
 		i=$$((i+1)); \
 		if [ $$i -ge 10 ]; then \
 			echo "Workflow mattermost-push mới (có webhook outbox-notification) chưa được nhập và bật trong n8n nên chưa đăng ký n8n nhận sự kiện (Mattermost vẫn được đẩy theo lịch 15 phút). Nhập và bật: docker cp workflows/mattermost-push.json opentea-n8n:/tmp/ && docker exec opentea-n8n n8n import:workflow --input=/tmp/mattermost-push.json && docker exec opentea-n8n n8n publish:workflow --id=mattermost-push-wf. Sau khi bật bằng CLI phải khởi động lại n8n (docker compose -f docker/docker-compose.yml restart n8n) thì webhook mới được đăng ký; rồi chạy lại make up-workflow." >&2; \
@@ -230,7 +230,7 @@ up-agent: gateway-sync
 # retry against a stopped n8n and end as an alert). The leading '-' keeps a missing database from failing the stop.
 stop-extras:
 	-./dxos events unsubscribe n8n-notifications
-	$(COMPOSE) stop $(EXTRAS_DOCS) $(EXTRAS_SENSORS) $(EXTRAS_AI) $(EXTRAS_VOICE) $(EXTRAS_WORKFLOW) $(EXTRAS_CHAT) $(EXTRAS_AGENT)
+	$(COMPOSE) --profile workflow stop $(EXTRAS_DOCS) $(EXTRAS_SENSORS) $(EXTRAS_AI) $(EXTRAS_VOICE) $(EXTRAS_WORKFLOW) $(EXTRAS_CHAT) $(EXTRAS_AGENT)
 
 platform-smoke:
 	bash platform/tests/smoke-platform.sh
