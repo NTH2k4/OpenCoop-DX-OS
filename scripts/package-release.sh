@@ -23,6 +23,7 @@ BUNDLE_PATHS=(
   CHANGELOG.md
   THIRD_PARTY_NOTICES.md
   DEPENDENCIES.md
+  docs/upgrading.md
   .env.example
   download-model.sh
   download-model.ps1

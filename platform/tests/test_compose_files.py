@@ -693,6 +693,7 @@ def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums
     assert not any("/apps/web/src/" in n for n in deploy_files)  # the bundle has no web application source
     assert f"opencoop-dx-os-{version}-deploy/THIRD_PARTY_NOTICES.md" in deploy_files  # it starts third-party images
     assert f"opencoop-dx-os-{version}-deploy/DEPENDENCIES.md" in deploy_files
+    assert f"opencoop-dx-os-{version}-deploy/docs/upgrading.md" in deploy_files  # the README of the bundle links to it
     # The workflow publishes exactly these names, with the SBOM, and the notes say which file is which.
     workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     assert '"dist/opencoop-dx-os-${VERSION}-source.tar.gz" "dist/opencoop-dx-os-${VERSION}-deploy.tar.gz"' in workflow

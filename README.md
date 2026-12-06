@@ -213,7 +213,7 @@ Sau bước clone và cấu hình môi trường ở trên, thực hiện:
 bash download-model.sh
 make platform-up
 make web-up
-make demo-base-seed   # dữ liệu nền cho database mới
+make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong container
 ```
 
 Tệp model được tải riêng và kiểm tra SHA-256 theo [`models.sha256`](./models.sha256). Để nạp dữ liệu demo cho database mới, làm theo [dev-setup](./docs/dev-setup.md) (bao gồm yêu cầu Node.js và Python khi chạy công cụ phát triển).
@@ -282,7 +282,7 @@ Kết quả kiểm thử cần đối chiếu với commit/tag và loại stack 
 | `org-hrm`, `org-erp` | Có manifest trong bản phát hành v2.0.0; phạm vi hiện tại là danh bạ/phòng ban/hồ sơ và tài sản cố định, không phải một bộ HRM/ERP đầy đủ |
 | Các Wave mới, quản trị dữ liệu và chính sách phê duyệt mở rộng | Theo cờ tính năng và cổng nghiệm thu; xem CHANGELOG, tài liệu và CI |
 
-Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; các tính năng sau 1.46.0 nằm sau công tắc `DXOS_*` (ví dụ `DXOS_MONEY_STEP_UP`, `DXOS_DOC_LIFECYCLE`) và tắt theo mặc định trong v2.0.0. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
+Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; nhiều tính năng sau 1.46.0 nằm sau công tắc `DXOS_*` (ví dụ `DXOS_MONEY_STEP_UP`, `DXOS_DOC_LIFECYCLE`) và tắt theo mặc định trong v2.0.0. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
 
 ## Khám phá kho mã nguồn
 
