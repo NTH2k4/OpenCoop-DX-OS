@@ -6,6 +6,7 @@ Every query is a module constant; user input reaches it only as GraphQL variable
 own timeout, and each ends as a value or an error: one failing block never fails the page (spec §4 rule 3).
 """
 import json
+import os
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
@@ -16,7 +17,7 @@ from typing import Any, Callable
 from htx_dashboard import metrics as m
 
 # The only core service the app's network reaches; Hasura filters every row by the token's htx_code and role.
-GRAPHQL_URL = "http://apisix:9081/api/data/graphql"
+GRAPHQL_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/data/graphql"
 ROLE = "manager"
 TIMEOUT_S = 5
 LIMIT = m.LIST_LIMIT

@@ -22,7 +22,7 @@ from ocop_dossier.core_client import CoreNumbers
 DEADLINE_STEPS = (15, 45)  # days before 30/04 or 30/10 (spec §6)
 REMINDER_KINDS = ("deadline_45", "deadline_15", "doc_expired", "doc_expiring")
 
-LLM_URL = "http://apisix:9081/api/ai/llm/v1/chat/completions"
+LLM_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/ai/llm/v1/chat/completions"
 TIMEOUT_S = 7  # the web gives an app 10 s for the whole request
 MIN_MODEL_S = 2.0  # with less time than this left the model is not asked
 MIN_CHARS, MAX_CHARS = 200, 3000

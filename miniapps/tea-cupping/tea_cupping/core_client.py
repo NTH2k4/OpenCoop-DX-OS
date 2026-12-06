@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Lô hàng và tên HTX lấy từ lõi qua gateway, bằng token của chính người dùng và vai trò của họ (chỉ đọc)."""
 import json
+import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -10,7 +11,7 @@ from decimal import Decimal, InvalidOperation
 
 # The only core service the app's network reaches; Hasura filters lots by the token's htx_code and role
 # (a farmer gets only the lots that contain their own parcels).
-GRAPHQL_URL = "http://apisix:9081/api/data/graphql"
+GRAPHQL_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/data/graphql"
 LOTS_QUERY = ("query { lots(order_by: { created_at: desc }, limit: 200) { id lot_code commodity quality_grade "
               "harvest_date total_weight_kg actual_weight_kg status created_at } }")
 FARMER_LOTS_QUERY = "query { lots(order_by: { created_at: desc }, limit: 200) { id lot_code commodity harvest_date } }"
