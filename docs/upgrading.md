@@ -77,6 +77,8 @@ Chỉ khi stack không có `docker-compose.public.yml` mới có thể thay bằ
 > [!IMPORTANT]
 > Thứ tự khởi động là bắt buộc: postgres, platform-init, migrate, platform-init lần hai, các dịch vụ còn lại. Hasura chỉ nạp metadata lúc khởi động, nên sau khi nâng cấp hãy `restart hasura apisix`. Production chỉ chạy image dựng sẵn (`--no-build`). Đặt `OPENTEA_VERSION` về bản cũ và chạy lại `up -d --no-build` chỉ lùi được giữa hai bản không chuyển bảng sang schema khác; để lùi từ v1.30.0 (tám bảng lõi sang `core`) hoặc v1.31.0 (hai mươi tám bảng chè sang `app_tea`) làm theo mục "Lùi về bản trước" bên dưới. Migration không tự đảo: sao lưu database trước khi nâng cấp.
 
+Từ 2.0.2 gói triển khai có thêm `dxos` và `miniapps/`: từ thư mục của gói, `./dxos validate miniapps/<app>` kiểm một mini-app (dựng `dxos-cli` từ `platform/cli` của gói, cần Docker và mạng cho pip). `./dxos install` dựng ảnh mini-app từ thư mục của nó nhưng chưa được chạy thử trên stack phát hành: `./dxos` không đọc `--env-file`, nên cần `POSTGRES_PASSWORD` trong môi trường, và apisix phải khởi động với `DXOS_GATEWAY_FILE`, không thì `./dxos` dừng với thông báo về cổng API. Gói 2.0.1 trở xuống không có `./dxos`.
+
 Ghi chú nâng cấp từng bản nằm trong mục "Upgrade notes" của CHANGELOG.
 
 ## Nâng cấp một cài đặt đang chạy
@@ -232,7 +234,7 @@ $COMPOSE restart hasura apisix         # nạp metadata của bản cũ
 )
 ```
 
-Lùi về 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x hoặc 1.32.x trên loại A hoặc B: `make stop-extras` đã bỏ đăng ký n8n (`n8n-notifications`) và `make platform-up` / `make demo-up` của 1.32.0 trở lên không đăng ký lại, nên Mattermost chỉ đẩy theo lịch 15 phút; chạy `make up-workflow` (sau khi nó kiểm n8n) để n8n nhận lại `core.notification.created`. Một lùi xuống dưới 1.32.0 (1.31.x, 1.30.x, 1.29.x) còn để n8n giữ bản `mattermost-push` của 1.32.0 (webhook và lịch 15 phút); muốn đẩy mỗi phút như cũ, nhập lại `workflows/mattermost-push.json` của bản cũ. Loại C (gói phát hành, không có `make` và `./dxos`) chưa từng có đăng ký nào, và `make up-workflow` không có ở đó: sau khi đã nhập `mattermost-push` mới, bật nó bằng CLI của n8n và khởi động lại n8n, chạy từ thư mục gói (cùng tên, mẫu và đích với `make up-workflow`; `dxos-cli` không có image phát hành nên compose dựng nó từ `platform/cli` của gói):
+Lùi về 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x hoặc 1.32.x trên loại A hoặc B: `make stop-extras` đã bỏ đăng ký n8n (`n8n-notifications`) và `make platform-up` / `make demo-up` của 1.32.0 trở lên không đăng ký lại, nên Mattermost chỉ đẩy theo lịch 15 phút; chạy `make up-workflow` (sau khi nó kiểm n8n) để n8n nhận lại `core.notification.created`. Một lùi xuống dưới 1.32.0 (1.31.x, 1.30.x, 1.29.x) còn để n8n giữ bản `mattermost-push` của 1.32.0 (webhook và lịch 15 phút); muốn đẩy mỗi phút như cũ, nhập lại `workflows/mattermost-push.json` của bản cũ. Loại C (gói phát hành, không có `make`; có `./dxos` từ 2.0.2) chưa từng có đăng ký nào, và `make up-workflow` không có ở đó: sau khi đã nhập `mattermost-push` mới, bật nó bằng CLI của n8n và khởi động lại n8n, chạy từ thư mục gói (cùng tên, mẫu và đích với `make up-workflow`; `dxos-cli` không có image phát hành nên compose dựng nó từ `platform/cli` của gói):
 
 ```bash
 # thư mục của gói đang chạy (ví dụ opencoop-dx-os-2.0.1-deploy)

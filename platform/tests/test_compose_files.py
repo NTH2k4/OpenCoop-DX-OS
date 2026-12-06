@@ -674,6 +674,12 @@ def test_release_bundle_ships_the_core_schema_rollback_script():
     assert "  scripts/schema-move-rollback-core.sql\n" in script.split("BUNDLE_PATHS=(", 1)[1].split(")", 1)[0]
 
 
+def test_release_bundle_ships_the_operator_cli_and_what_it_installs_mini_apps_from():
+    paths = (ROOT / "scripts" / "package-release.sh").read_text(encoding="utf-8").split("BUNDLE_PATHS=(", 1)[1].split(")", 1)[0]
+    for path in ("dxos", "miniapps", "apps/web/package.json"):  # ./dxos, the app folders it builds images from, the core version it checks
+        assert f"\n  {path}\n" in paths, path
+
+
 def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums(tmp_path):
     version = "0.0.0-test"
     subprocess.run(["bash", str(ROOT / "scripts" / "package-release.sh"), version, str(tmp_path)], check=True, capture_output=True)
