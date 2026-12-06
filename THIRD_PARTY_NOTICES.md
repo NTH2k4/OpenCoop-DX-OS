@@ -69,7 +69,7 @@ falls under exactly one group below. At the time of writing there are **225** su
 
 Counts: 21 + 1 + 23 + 29 + 11 + 73 + 9 + 4 + 1 + 47 + 6 = 225.
 
-`REUSE.toml:7-11` labels every file that has no other annotation as MIT, `2026 OpenTea Developers`. For the Flutter-logo launcher icons and the generated product pictures that label is the repository default, not a statement of origin.
+`REUSE.toml:7-11` labels every file that has no other annotation as MIT, `2026 OpenTea Developers`. For the generated product pictures that label is the repository default, not a statement of origin. The Flutter-logo launcher icons have an annotation of their own in `REUSE.toml` (BSD-3-Clause, The Flutter Authors).
 
 Not matched by the extension list but generated and tracked: `docs/masterplan/uiux-v1.0/prototype/index.html` is built from
 `index.template.html`, `style.css` and `app.js` by `prototype/build.py` (one command, no third-party code); edit the sources,
