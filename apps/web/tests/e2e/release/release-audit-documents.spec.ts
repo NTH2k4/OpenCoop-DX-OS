@@ -101,7 +101,8 @@ async function uploadThroughThePage() {
 
 test('the manager uploads a text file on the documents page and sees it listed once', async () => {
   await manager.goto('/manager/documents')
-  await expect(manager.getByText('Kho tài liệu P.A.R.A')).toBeVisible()
+  // The Workspace shell repeats the page title in its window bar, so the text alone matches twice: name the page heading.
+  await expect(manager.getByRole('heading', { name: 'Kho tài liệu P.A.R.A' })).toBeVisible()
   await uploadThroughThePage()
   await expect(manager.getByRole('dialog')).toBeHidden({ timeout: 15_000 })
   await expect(manager.getByText(UI_FILE.name, { exact: true })).toHaveCount(1)
