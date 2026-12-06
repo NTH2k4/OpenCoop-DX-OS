@@ -314,9 +314,9 @@ phase_upgrade() {
   cp "$OLD_DIR/docker/.env.local" docker/.env.local
   load_env docker/.env.local
   check "docker/.env.local carries the rotated nextjs-web secret" "$(kc GET "/clients/$(client_id)/client-secret" | jq -r '.value // empty')" "$KEYCLOAK_CLIENT_SECRET"
-  # block C: $COMPOSE stop web n8n; pull (skipped: the candidate images were built and loaded on this runner); up postgres;
+  # block C: $COMPOSE --profile workflow stop web n8n; pull (skipped: the candidate images were built and loaded on this runner); up postgres;
   # platform-init; migrate; platform-init; up; restart hasura apisix.
-  run compose_new stop web n8n
+  run compose_new --profile workflow stop web n8n
   run compose_new up -d --wait postgres
   run compose_new run --rm platform-init
   run compose_new --profile tools run --rm migrate
@@ -349,7 +349,7 @@ phase_rollback() {
   # README, "Lùi về bản trước", block C: stop web and n8n, go to the folder of 1.45.0, put its images back, restart hasura and apisix.
   # CHANGELOG Rollback note: copy the new KEYCLOAK_CLIENT_SECRET into the docker/.env.local of the 1.45.x folder first. In this
   # order the 1.45.0 file already holds it (rotated there in phase 2), so the copy is not tested; phase 2 proves the note's claim.
-  run compose_new stop web n8n
+  run compose_new --profile workflow stop web n8n
   set_env "$OLD_DIR/docker/.env.local" KEYCLOAK_CLIENT_SECRET "$new_secret"
   load_env "$OLD_DIR/docker/.env.local"
   run compose_old up -d --no-build

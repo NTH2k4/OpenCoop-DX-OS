@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **n8n is optional and off by default (ADR 0008).** The `n8n` service (Sustainable Use License, not OSI) is in compose profile `workflow`: `make platform-up`, `make up-core` and a plain `docker compose up` no longer pull or start it. Turn it on with `make up-workflow`. Upgrade note: blocks A and B of the README upgrade section restart a running n8n and leave a stopped one alone; block C (release bundle, no Makefile) stops n8n at its start and does not start it again, so run `$COMPOSE --profile workflow up -d n8n` afterwards if you use it. A rollback inside block C runs the old bundle's compose file, which has no profile, so its `up -d` starts n8n again. The Quick Start seeds with `make demo-base-seed` (in a container) and needs no host Node.
 - **The Workspace OS layer now lives in this repository.** By the owner's order of 2026-12-06 the branch `integrate/wave6` carries the whole of `integrate/wave6-ui` of the `OpenCoop-UI-Workspace` repository at `45a482a1` (Workspace v5: OS shell, the DTI · HPDI · Vitality studio, the AI command centre, the `org-hrm` and `org-erp` plugins, the showcase preset). The only code difference from that commit: a push to an `integrate/**` branch starts no CI run here (`.github/workflows/ci.yml`). ADR 0007 has a note on what this changes. Not run on the merged commit: the stack smokes and Release Acceptance.
 
 ### Added

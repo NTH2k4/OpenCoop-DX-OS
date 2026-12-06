@@ -47,6 +47,9 @@ trap 'rc=$?; cleanup_store; ./dxos remove tea-tour --purge >/dev/null 2>&1 || tr
 
 RUNTIME="docker/runtime/${COMPOSE_PROJECT_NAME:-docker}"  # per compose project (R13), as in the Makefile
 GW_FILE="$RUNTIME/gateway/apisix.yaml"
+# The workflow checks below (workflow-app, hello-node) need n8n. It is optional (compose profile "workflow", ADR 0008), so turn it on
+# through the documented option when it is off. Before the first install: an app with workflows imports them into a running n8n.
+[ -n "$($COMPOSE --profile workflow ps -q --status running n8n)" ] || make up-workflow
 HELLO="$COMPOSE -f $RUNTIME/apps/hello.compose.yml"
 # App routes match only on the gateway's internal port 9081 (R23), which is not published to the host. Reach it from
 # hasura's curl on the compose network, as smoke-dataops does; $GATEWAY (the published 9080) must answer 404.
@@ -273,7 +276,7 @@ assert_eq "$(psql_app "select count(*) from pg_roles where rolname='app_db_app'"
 
 echo "[n8n workflow]"
 # The app's workflow is a webhook that calls the app's public route /hooks/ping, which counts the call in the app's own table.
-# n8n is reached on the compose network like the gateway: through hasura's curl (n8n is part of make platform-up).
+# n8n is reached on the compose network like the gateway: through hasura's curl (n8n is optional: turned on above through make up-workflow).
 HOOK_URL="http://n8n:5678/webhook/app-workflow-app/ping"
 hook_status() { app_curl -s -o /dev/null -w '%{http_code}' -X POST "$HOOK_URL"; }
 hook_calls() { psql_app "select count(*) from app_workflow_app.hook_calls"; }

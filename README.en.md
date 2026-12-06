@@ -111,13 +111,18 @@ flowchart TB
 ## Quickstart & Verification
 
 ```bash
+# Needs Docker Compose >= 2.24, make, bash, git and curl (Windows: WSL 2). No Node.js, Python or `npm install` on the
+# host: image builds, migrations and seeds run in containers. No external API key; n8n (the one non-OSI component) is
+# not pulled, turn it on with `make up-workflow` (docs/adr/0008-n8n-optional-component.md).
+
 # 1. Start the full stack from source (Core + Horizontal Apps + AI + Telemetry)
 cp .env.example .env.local
 cp docker/.env.local.example docker/.env.local
+bash download-model.sh   # model files kept outside Git, SHA-256 checked (Windows: .\download-model.ps1)
 make platform-up && make web-up
 
 # 2. Seed all 4 independent cooperatives (Tea TC, Shrimp ST, Lychee LN, Rice MX)
-make demo-seed && make demo-seed-shrimp && make demo-seed-lychee && make demo-seed-rice
+make demo-base-seed && make demo-seed && make demo-seed-shrimp && make demo-seed-lychee && make demo-seed-rice
 ./dxos demo accounts
 
 # 3. Or run prebuilt release images (v1.46.0)

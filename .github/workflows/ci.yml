@@ -36,7 +36,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Validate Prisma Schema
         working-directory: apps/web
@@ -159,7 +159,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Generate Prisma Client
         working-directory: apps/web
@@ -193,7 +193,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Generate Prisma Client
         working-directory: apps/web
@@ -236,7 +236,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Generate Prisma Client
         working-directory: apps/web
         env:
@@ -302,7 +302,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Install Chromium
         working-directory: apps/web
@@ -338,7 +338,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Generate Prisma Client
         working-directory: apps/web
@@ -556,7 +556,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Prepare Environments
         run: |
           cp .env.example .env.local
@@ -579,14 +579,10 @@ jobs:
         run: make platform-up
       - name: Realm Policy Test
         run: python3 platform/tests/test_realm_policy.py
-      # Demo data for the A3 story and the screens; the smoke test passes with or without it.
+      # Demo data for the A3 story and the screens; the smoke test passes with or without it. The Quick Start command: the seed runs in a
+      # container, with no generated Prisma client and no DATABASE_URL on the host.
       - name: Seed Demo Data
-        working-directory: apps/web
-        env:
-          DATABASE_URL: postgresql://agrimarket:your_password_here@localhost:5432/agrimarket
-        run: |
-          npx prisma generate
-          npm run seed
+        run: make demo-base-seed
       - name: Platform Smoke Test
         run: make platform-smoke
       - name: Start Web
@@ -595,6 +591,13 @@ jobs:
           # Every browser spec comes from one IP, so a Playwright retry must not hit the public 10/min limit.
           DXOS_APP_PUBLIC_LIMIT: "1000"
         run: make web-up
+      # The Quick Start is done and nothing has asked for n8n (ADR 0008). Before the agentic smoke, which installs tea-shop: n8n is turned on
+      # in the step after this one, so that install imports into a running n8n.
+      - name: Core Without n8n
+        run: bash platform/tests/smoke-core-without-n8n.sh
+      # The agentic smoke installs tea-shop, whose n8n workflows need a running n8n: turn it on through the documented option.
+      - name: Turn On n8n
+        run: make up-workflow
       - name: Agentic Smoke With Web
         # Platform Smoke runs before the web starts, so it skips the agent and Telegram web checks; run them now.
         run: bash platform/tests/smoke-agentic.sh
@@ -637,7 +640,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Prepare Environments
         run: |
           cp .env.example .env.local
@@ -818,7 +821,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Prepare Environments
         run: |
           cp .env.example .env.local
@@ -838,6 +841,10 @@ jobs:
           df -h /
       - name: Start Platform
         run: make platform-up
+      # The store story installs tea-shop and the acceptance installs hello-node: their n8n workflows load into a running n8n, which is
+      # an option since ADR 0008 (the documented way to turn it on).
+      - name: Turn On n8n
+        run: make up-workflow
       # Demo data for the A3 story and the screens; the smoke test passes with or without it.
       - name: Seed Demo Data
         working-directory: apps/web
@@ -946,7 +953,7 @@ jobs:
           E2E_BASE_URL: http://localhost:3000
         run: npx playwright test tests/e2e/visual/screens.spec.ts --project=chromium --no-deps --reporter=list --trace retain-on-failure --grep 'htx-dashboard'
       # The plugin acceptance app: it registers tanks through the core in user mode, which the bash smoke cannot do. Its n8n workflow loads into the
-      # n8n that make platform-up started; the apps-smoke job runs the rest of the acceptance (spec 2026-11-30, section 7).
+      # n8n that make up-workflow started; the apps-smoke job runs the rest of the acceptance (spec 2026-11-30, section 7).
       - name: Install Hello Node App
         run: ./dxos install miniapps/hello-node
       - name: Hello Node Story Browser Test
@@ -1039,7 +1046,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Prepare Environments
         run: |
           cp .env.example .env.local
@@ -1116,7 +1123,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Prepare Environments
         run: |
@@ -1275,7 +1282,7 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install dependencies
         working-directory: apps/web
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Prepare Environments
         run: |
           cp .env.example .env.local

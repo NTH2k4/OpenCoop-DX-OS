@@ -257,12 +257,15 @@ services:
 
   # NOTE: n8n is an optional, external workflow automation service.
   # n8n uses the Sustainable Use License (source-available, not OSI-approved).
+  # It sits in the "workflow" profile, so no default command (make platform-up, up-core, up, docker compose up) pulls or starts it.
+  # `make up-workflow` turns it on (docs/adr/0008-n8n-optional-component.md).
   # DX-AgriMarket does not import, link, or bundle n8n source code.
   # It communicates with n8n only via HTTP API. n8n can be replaced with any
   # workflow engine without affecting the core application.
   n8n:
     image: n8nio/n8n:2.47.2  # License: Sustainable Use License (fair-code)
     container_name: opentea-n8n
+    profiles: ["workflow"]
     restart: always
     env_file: .env.local
     environment:
