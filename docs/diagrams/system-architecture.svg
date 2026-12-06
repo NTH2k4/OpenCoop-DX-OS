@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2026 OpenTea Developers -->
 <svg xmlns="http://www.w3.org/2000/svg" width="938" height="884" viewBox="0 0 938 884" role="img" aria-labelledby="title desc">
 <title id="title">Kiến trúc hệ thống</title><desc id="desc">Các kênh tương tác, dịch vụ lõi và kết nối dữ liệu của OpenCoop DX-OS.</desc>
 <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cfddd5" stroke-opacity=".45"/></pattern>
