@@ -253,6 +253,8 @@ export async function setFullInterfaceScale(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Đóng trung tâm điều khiển' }).click()
   await expect(dialog).toBeHidden()
   await expect(page.getByTestId('workspace-shell')).toHaveCSS('zoom', '1')
+  // closeOverlay gives the focus back to the control-centre button on the next animation frame; typing before that loses its key press.
+  await expect(page.getByRole('button', { name: 'Mở trung tâm điều khiển' })).toBeFocused()
 }
 
 /**

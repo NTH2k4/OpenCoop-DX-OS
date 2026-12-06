@@ -58,7 +58,7 @@ test('the manager sets the bank account: PUT /api/households/[id]/bank answers 2
   expect(res.status()).toBe(200)
   // maskAccount keeps the last four digits of the 13-digit number.
   // The household was created by the probe with no linked member account, so setBank finds no recipient for a changed account:
-  // PrismaLedgerRepository.setBank answers { channels: [], skipped: 'no_recipient' } (a rerun on the same stack would answer 'unchanged').
+  // PrismaLedgerRepository.setBank answers { channels: [], skipped: 'no_recipient' }.
   expect(((await res.json()) as { data: unknown }).data).toEqual({
     bank_bin: BANK.bank_bin, bank_name: 'Vietcombank', account_masked: '*********0146', bank_account_name: BANK.bank_account_name,
     notice_channels: [], notice_skipped: 'no_recipient',
