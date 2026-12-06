@@ -7,7 +7,11 @@ along with their licenses, to ensure full transparency and license compliance.
 >
 > Everything else the repository carries (binaries, images, fonts, generated and template files) and what is deliberately not bundled:
 > [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). `scripts/check-dependencies-doc.py` (run in CI) fails when a direct dependency of
-> a manifest is missing from the tables below.
+> a manifest is not named in the first (package) cell of a table row below. It reads `package.json`, every `*requirements*.txt`
+> (including `platform/builder/allowed-requirements.txt`), `pyproject.toml`, `go.mod`, `pubspec.yaml` and `*.csproj`; it does
+> **not** read `apps/staff-mobile/gradle/libs.versions.toml`, the Dockerfiles, the compose files or apt packages, which are kept by
+> hand. It searches the whole catalogue, not one project's section, so a package listed for one project satisfies another
+> project's manifest: keep each project's table complete when you add a dependency.
 
 ---
 
@@ -128,7 +132,7 @@ ImageNet weights it downloads are credited in `ai-models/ATTRIBUTION.md`.
 | n8n | `n8nio/n8n:2.47.2` | Sustainable Use License* | Workflow automation |
 | SeaweedFS | `chrislusf/seaweedfs:4.50` | Apache-2.0 | S3-compatible object storage (replaces MinIO); started with `-volume.max=100` so more than one bucket fits |
 | ClamAV | `clamav/clamav-debian:1.4.6` | GPL-2.0 | Antivirus daemon (network service, not linked) |
-| Python | `python:3.12.15-slim-bookworm` | PSF | Base image of `dxos-scanner`, `dxos-dataops`, `dxos-cli`, `dxos-zalo` (its stub `dxos-zalo-stub` runs from the same image) and the mini-apps `hello`, `tea-tour`, `leaf-purchase`, `tea-shop`, `farm-supply`, `custom-books`, `htx-dashboard` and `tea-cupping`, and of `ai-models/tea` training (not a Compose service) |
+| Python | `python:3.12.15-slim-bookworm` | PSF | Base image of `dxos-scanner`, `dxos-dataops`, `dxos-cli`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (its stub `dxos-zalo-stub` runs from the same image) and the mini-apps `hello`, `hub-mobile`, `tea-tour`, `leaf-purchase`, `tea-shop`, `farm-supply`, `custom-books`, `htx-dashboard`, `tea-cupping`, `ocop-dossier` and `workshop-hygiene`, and of `ai-models/tea` training (not a Compose service) |
 | Node.js | `node:22.22-alpine3.24` | MIT | Base image of the sample mini-app `hello-node` (standard library only, no npm package) |
 | Node.js (web) | `node:20-alpine` (`apps/web/Dockerfile`, build and run stages), `node:20.19.5-bookworm` (`apps/web/prisma/Dockerfile`, migrations) | MIT | Base images of `dxos-web` and the schema migration job |
 | Python (disease API) | `python:3.11-slim` (`apps/disease-api/Dockerfile`) | PSF-2.0 | Base image of the disease detection API |
@@ -312,7 +316,7 @@ Go 1.27, each module built in `golang:1.27-alpine` (BSD-3-Clause) into a `FROM s
 | [jackc/pgx](https://github.com/jackc/pgx) | v5.13.0 | MIT | PostgreSQL driver and pool; direct in every module above |
 | [rsc.io/qr](https://pkg.go.dev/rsc.io/qr) | v0.2.0 | BSD-3-Clause | QR code encoder (Go authors' library, pure Go); direct in `dragon-fruit` and `shrimp-farm` (imported from `qr.go`) and in `org-erp` (imported from `server.go`, public QR labels of an asset) |
 
-Indirect packages (the same in all eight modules, versions in `go.mod`, hashes in `go.sum`; licences read from each module's LICENSE file in the official module proxy): `jackc/pgpassfile` v1.0.0 (MIT), `jackc/pgservicefile` (MIT), `jackc/puddle/v2` v2.2.3 (MIT), `golang.org/x/sync` v0.22.0 (BSD-3-Clause), `golang.org/x/text` v0.41.0 (BSD-3-Clause).
+Indirect packages (the same in all nine modules, versions in `go.mod`, hashes in `go.sum`; licences read from each module's LICENSE file in the official module proxy): `jackc/pgpassfile` v1.0.0 (MIT), `jackc/pgservicefile` (MIT), `jackc/puddle/v2` v2.2.3 (MIT), `golang.org/x/sync` v0.22.0 (BSD-3-Clause), `golang.org/x/text` v0.41.0 (BSD-3-Clause).
 
 > **\* n8n License Note:** n8n uses the Sustainable Use License (fair-code, source-available,
 > not OSI-approved). DX-AgriMarket does NOT import, link, or bundle n8n source code.
@@ -372,7 +376,10 @@ affect the project's MIT licensing.
 | [SQLitePCLRaw.lib.e_sqlite3](https://github.com/ericsink/SQLitePCL.raw) | 3.53.3 | Apache-2.0 | Native SQLite build |
 | [Npgsql.EntityFrameworkCore.PostgreSQL](https://github.com/npgsql/efcore.pg) | 10.0.3 | PostgreSQL | Storage in the core schema `app_staff_work` |
 | Microsoft.AspNetCore.App (shared framework) | 10.0 | MIT | REST API for the mobile app |
-| xunit / xunit.runner.visualstudio (test) | 2.9.3 / 3.1.4 | Apache-2.0 | Unit tests |
+| xunit (test) | 2.9.3 | Apache-2.0 | Unit tests |
+| xunit.runner.visualstudio (test) | 3.1.4 | Apache-2.0 | Test runner for Visual Studio and `dotnet test` |
+| Microsoft.NET.Test.Sdk (test) | 17.14.1 | MIT | Test host |
+| coverlet.collector (test) | 6.0.4 | MIT | Code coverage collector |
 
 ## Staff Mobile App (`apps/staff-mobile`)
 
@@ -382,7 +389,8 @@ affect the project's MIT licensing.
 | Jetpack Compose BOM (ui, material3, icons-extended) | 2026.09.00 | Apache-2.0 | UI toolkit |
 | [kotlinx.serialization JSON](https://github.com/Kotlin/kotlinx.serialization) | 1.12.0 | Apache-2.0 | JSON models |
 | AndroidX ExifInterface | 1.4.2 | Apache-2.0 | Upright evidence photos |
-| Android Gradle Plugin / Kotlin / Gradle wrapper (build) | 9.5.1 / 2.4.21 / 9.9.0 | Apache-2.0 | Build toolchain |
+| Android Gradle Plugin / Kotlin (build) | 9.5.1 / 2.4.21 | Apache-2.0 | Build toolchain |
+| Gradle (build) | `gradle-wrapper.jar` is the official wrapper of Gradle 8.14 (SHA-256 `7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172`, checked in CI against Gradle's published value); the distribution it downloads is 9.9.0 (`gradle-wrapper.properties`) | Apache-2.0 | Build tool; see THIRD_PARTY_NOTICES.md section 2 |
 | [Robolectric](https://github.com/robolectric/robolectric) (test) | 4.17 | MIT | JVM UI tests |
 | JUnit 4 (test) | 4.13.2 | EPL-1.0 | Unit tests |
 
@@ -392,7 +400,10 @@ affect the project's MIT licensing.
 |---------|---------|---------|---------|
 | [MQTTnet](https://github.com/dotnet/MQTTnet) | 4.3.7.1207 | MIT | MQTT client publishing to the core broker |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | 8.4.2 | MIT | MVVM base classes |
-| xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet.collector (test) | 2.9.3, 3.1.4 / 17.14.1 / 6.0.4 | Apache-2.0 / MIT / MIT | Unit tests |
+| xunit (test) | 2.9.3 | Apache-2.0 | Unit tests |
+| xunit.runner.visualstudio (test) | 3.1.4 | Apache-2.0 | Test runner |
+| Microsoft.NET.Test.Sdk (test) | 17.14.1 | MIT | Test host |
+| coverlet.collector (test) | 6.0.4 | MIT | Code coverage collector |
 
 Full lists with notes: `apps/staff-desktop/DEPENDENCIES.md` and `apps/staff-mobile/DEPENDENCIES.md`.
 ## CI checks (`.github/workflows/ci.yml`, job "REUSE & Secret Scan")
