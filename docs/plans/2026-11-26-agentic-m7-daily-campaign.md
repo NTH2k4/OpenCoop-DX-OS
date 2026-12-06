@@ -387,4 +387,4 @@ Sourced by `smoke-agentic.sh` after `smoke-assistant.sh`; adds no PASS line to `
    - A9's scenario candidates go through the real candidates and creation routes' use cases;
    - approve-all runs through the real `DecideProposalUseCase`.
 3. Add the spec post-release notes (§21) and update the M7 row in #55.
-4. Open the PR. Merge when CI is green on the exact head and there are no AI trailers.
+4. Open the PR. Merge when CI is green on the exact head.

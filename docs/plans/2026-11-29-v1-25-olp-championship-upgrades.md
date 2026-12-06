@@ -18,7 +18,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - **Strict Tenant & PII Isolation:** Every query filters by `htx_profile_id` / `htx_code` from `requireTenant()`. Public endpoints (`/q/[lot_code]`, `/01/[gtin]/10/[lot_code]`, `/api/public/verify-key`) never expose farmer phone numbers, bank accounts, or household names when `public_show_names = false`.
 - **Poka-yoke Invariants Preserved:** Food safety (`harvest.approve`, `journal.approve`) and money actions remain `autonomy: 'never'`. Recall drills are strictly read-only simulations (`dry_run: true`) and never mutate `lots` or `sales_orders`.
 - **English-Only Identifiers:** All file names, TypeScript/Python identifiers, SQL tables/columns, and API field names use English only; user-facing UI copy and error messages use clear Vietnamese.
-- **Commits:** Conventional Commits in English, no AI attribution trailers. Update `docs/api-contract.md`, `docs/database-schema.md` (`python3 scripts/check-schema-doc.py`), `docs/rules-and-limits.md`, `CHANGELOG.md`, and `docs/timelines/YYYY-MM-DD.md`.
+- **Commits:** Conventional Commits in English. Update `docs/api-contract.md`, `docs/database-schema.md` (`python3 scripts/check-schema-doc.py`), `docs/rules-and-limits.md`, `CHANGELOG.md`, and `docs/timelines/YYYY-MM-DD.md`.
 
 ## Review Focus
 

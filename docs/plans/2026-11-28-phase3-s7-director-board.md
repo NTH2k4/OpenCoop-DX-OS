@@ -15,7 +15,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Contract: `apps/web/src/domain/board/views.ts` (already committed). Do not change it without asking.
 - Money: BigInt, sent as decimal strings. kg: integer tenths, sent as numbers with one decimal. Days: Vietnam days (`vnDayOf`, `vnDayStart` in `apps/web/src/application/agent/campaign/vn-day.ts`).
 - Tenant: every query filters by `htx_profile_id` (or the HTX's households/parcels).
-- No new dependency. English identifiers, Vietnamese copy. Commits: `git -c user.name=maiychrus25 commit`, English Conventional Commits, no AI attribution.
+- No new dependency. English identifiers, Vietnamese copy. Commits: `git -c user.name=maiychrus25 commit`, English Conventional Commits.
 
 ## Task B1 (Sonnet): use case and Prisma source
 

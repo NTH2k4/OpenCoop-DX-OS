@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # v2.5 Batch 4 Implementation Plan — graduate A8, A11, A12
 
-> For agentic workers: use superpowers:subagent-driven-development. Steps use checkbox syntax.
-
 **Goal:** A8, A11 and A12 run for every cooperative without `DXOS_LABS`:
 - A8 turns handed-off customer chats (complaints first) into tasks on a web "Việc của tôi" page;
 - A11 plans each quarter on goals that sector plugins declare, plus chat demand signals;
@@ -33,10 +31,10 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - G2 The staff-app contract is byte-for-byte unchanged: `GET /api/internal/staff/tasks`, `POST /api/internal/staff/tasks/{proposal_id}/ack`, `PUT .../roster`, `POST .../attendance`. The staff-app part of `platform/tests/smoke-staff.sh` (including lines 130-131, title "Hái chè thửa P-TC-910") must pass unedited.
 - G3 The core learns no new sector. Tea knowledge stays behind the `tea-core` pack. Other sectors come only through plugin manifests.
 - G4 `staff.task.create` keeps `risk: 'medium'`, `approverRoles: ['manager']`, `editableFields` and `repeatAfterHours: 24`. `strategy.adopt` is unchanged.
-- G5 English identifiers, Vietnamese user copy, an SPDX header on every new file, small English Conventional Commits made with `git -c user.name=maiychrus25 commit`. No Co-Authored-By, no AI line.
+- G5 English identifiers, Vietnamese user copy, an SPDX header on every new file, small English Conventional Commits made with `git -c user.name=maiychrus25 commit`.
 - G6 Implementers:
   - never run `git stash`, `./dxos` or `make`;
-  - never touch `/Users/maiychrus/OpenTea-DX-OS`, the `docker` compose project, or `docker_*` volumes and containers;
+  - never touch `<repo>`, the `docker` compose project, or `docker_*` volumes and containers;
   - follow `scratchpad/v25/b4-common.md`.
 - G7 Every route and query is scoped by the caller's `htx_code`. Keep every existing guard and test.
 - G8 No customer text leaves the core unredacted:

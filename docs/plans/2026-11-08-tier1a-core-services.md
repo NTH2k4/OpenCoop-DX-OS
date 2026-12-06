@@ -12,7 +12,7 @@
 
 - Do not modify anything under `apps/web/` (Tier 2 is out of scope).
 - Every new file starts with `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax (JSON files excepted).
-- Code identifiers, file names, commit messages: English. Commits: Conventional Commits, authored `maiychrus25`, no `Co-Authored-By` trailer. Never push without the owner's approval.
+- Code identifiers, file names, commit messages: English. Commits: Conventional Commits, authored `maiychrus25`. Never push without the owner's approval.
 - Pinned images (exact tags): `apache/apisix:3.19.0-debian`, `hasura/graphql-engine:v2.51.4.cli-migrations-v3`, `postgis/postgis:16-3.5` (base of `platform/postgres`), `chrislusf/seaweedfs:4.50`, `n8nio/n8n:2.47.2`, `rhasspy/wyoming-piper:2.5.2`, `mattermost/mattermost-team-edition:12.1.0`. No `latest` tag may remain in `docker/docker-compose.yml`.
 - Keycloak realm `agrimarket`; audience `dx-os-core`; organization claim `htx_code`; seed users `manager1`, `officer1` get `htx_code=MD2` (current seed HTX).
 - Hasura is read-only: no `insert`/`update`/`delete` permission for any role; console disabled; `HASURA_GRAPHQL_UNAUTHORIZED_ROLE` unset.

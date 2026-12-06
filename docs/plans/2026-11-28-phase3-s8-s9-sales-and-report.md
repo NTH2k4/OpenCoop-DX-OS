@@ -31,7 +31,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - 422 with a code: `UnprocessableError`.
 - Every new route uses `withErrorHandler` and zod `.strict()`, exports `dynamic = 'force-dynamic'` when it is a GET, and gets a `miniApp` entry in `apps/web/src/application/telegram/coverage.ts`. Routes `/api/internal/apps/*` get no coverage entry, matching the other internal routes.
 - No new dependency (tea-shop calls the core with Python's `urllib.request`).
-- English identifiers, Vietnamese copy. Commit with `git -c user.name=maiychrus25 commit`, English Conventional Commits, no AI attribution.
+- English identifiers, Vietnamese copy. Commit with `git -c user.name=maiychrus25 commit`, English Conventional Commits.
 - Before reporting: `npx tsc --noEmit --incremental false`, `npm run lint`, full `npx jest --ci`; tea-shop: `python -m pytest tests -q -W error` in `miniapps/tea-shop`.
 
 ## Review Focus

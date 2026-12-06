@@ -24,9 +24,9 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - **Role names:** never use the name `admin`. Human role names: `farmer`, `officer`, `accountant`, `manager`, `platform_admin`.
 - **Migrations:** the migration file commits normally. Add the audit trigger for `htx_memberships` both to the `03-audit-triggers.sql` array and inside the migration (syntax as in `apps/web/prisma/migrations/20261127190000_app_builder/migration.sql`).
 - **Shared S1 files:** another track (S1) edits `prisma/schema.prisma`, `app/officer/layout.tsx` and `app/manager/layout.tsx` at the same time. Keep your edits to those files minimal and self-contained (append your model; do not reorder). Do not touch journal, cycle, lot or pesticide code. The pesticide tables are created by S1: your `/platform/pesticides` page and its route read and write the Prisma models `PesticideProduct` (fields per S1 spec §4.1). Code against those names; until S1 merges, your tests mock Prisma.
-- **Commits:** `git -c user.name=maiychrus25 commit`; English Conventional Commits; no Co-Authored-By; no AI mention; no push.
+- **Commits:** `git -c user.name=maiychrus25 commit`; English Conventional Commits; no push.
 - **Secrets and Docker:** never open `.env*`; no Docker; do not run `./dxos`.
-- **Checks before reporting:** `cd apps/web && npx prisma generate && npm test -- --ci && npm run lint && npx tsc --noEmit && npx next build`; `python -m pytest -q platform/tests/test_realm_policy.py` with the venv `/private/tmp/claude-501/-Users-maiychrus-OpenTea-DX-OS/b292ad45-1d8d-4b4a-93e8-fa34276aacfc/scratchpad/venv-p0d`.
+- **Checks before reporting:** `cd apps/web && npx prisma generate && npm test -- --ci && npm run lint && npx tsc --noEmit && npx next build`; `python -m pytest -q platform/tests/test_realm_policy.py` in a scratch virtual environment outside the repository.
 
 ## Review Focus
 

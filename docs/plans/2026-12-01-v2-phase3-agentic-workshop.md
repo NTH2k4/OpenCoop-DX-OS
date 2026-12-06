@@ -71,7 +71,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - `X-DXOS-Requested-At`: ISO 8601 UTC ending in `Z`.
   - Trusted only next to `azp = dxos-apps-actor`; stripped by the gateway on every route except actor and check routes.
 - **G8. Isolation.** Every read, event and call is scoped by `htx_code`. A worker's `on` may name only `telemetry.reading.threshold_crossed` (delivered only for the app's own asset kinds) and `app.<own id>.*`.
-- **G9. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25`, English Conventional Commits, no AI attribution.
+- **G9. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25`, English Conventional Commits.
 - **G10. Owner's machine.**
   - One heavy run at a time.
   - Throwaway containers get a unique name, bind `127.0.0.1`, and are removed with `docker rm -f -v`.

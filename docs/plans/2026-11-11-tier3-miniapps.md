@@ -21,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- English-only identifiers, English Conventional Commits, author `maiychrus25`, no Co-Authored-By trailer, no push.
+- English-only identifiers, English Conventional Commits, author `maiychrus25`, no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Python 3.12 (`python:3.12.15-slim-bookworm`). Pin every dependency exactly. Reuse the existing pins: `psycopg[binary]==3.3.6`, `pytest==9.1.1`, `fastapi==0.162.2`, `uvicorn[standard]==0.54.0`, `python-multipart==0.0.33`. Record each new package and its licence in `DEPENDENCIES.md`.
 - The manifest `apiVersion` is `dxos/v1`.

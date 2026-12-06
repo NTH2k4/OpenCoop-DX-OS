@@ -21,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Pack names match `^[a-z][a-z0-9-]{1,30}$`. Phase 1 has exactly one pack: `tea-core`.
 - A cooperative without a pack that calls a pack's API gets 403 with code `PACK_NOT_ENABLED`; opening a pack's page redirects to `/<role>/dashboard`.
 - Code identifiers in English; user-facing copy in Vietnamese. No brand strings are changed (the rebrand is another branch's work).
-- Commits: `git -c user.name=maiychrus25`, English Conventional Commits, no `Co-Authored-By`, no AI attribution line.
+- Commits: `git -c user.name=maiychrus25`, English Conventional Commits.
 - Never read or print `.env*` files or anything under `docker/runtime/`. Do not run `docker compose`, `make` stack targets, the smokes or Playwright against a stack on the development machine; CI runs them.
 - New files carry the SPDX header (`MIT`, `2026 OpenTea Developers`).
 - Each task ends with its unit tests green, the suites of the areas it touched green (`npx jest`, `npx tsc --noEmit`, `npx next lint --quiet` in `apps/web`; `python -m pytest tests -q -W error` in `platform/cli`), `python3 scripts/check-schema-doc.py` when the Prisma schema changed, and an entry appended to `docs/timelines/<today>.md`.

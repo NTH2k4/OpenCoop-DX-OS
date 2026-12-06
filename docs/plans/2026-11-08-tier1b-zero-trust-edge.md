@@ -16,7 +16,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 - Do not modify tracked files under `apps/web/`.
 - New files: `SPDX-License-Identifier: MIT` + `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; never push without owner approval.
 - Pinned versions exactly: `clamav/clamav-debian:1.4.6`, `python:3.12.15-slim-bookworm`, `minio==7.2.20`, `psycopg[binary]==3.3.6`, `pytest==9.1.1` (dev only).
 - Audited tables exactly: `htx_profiles`, `households`, `parcels`, `parcel_crop_cycles`, `journal_entries`, `journal_activities`, `lots`, `lot_parcels`, `disease_reports`.
 - Scanner defaults: `DXOS_SCAN_BUCKETS=agrimarket-docs,agrimarket-private`, `DXOS_QUARANTINE_BUCKET=dxos-quarantine`, `DXOS_SCAN_INTERVAL_SECONDS=5`, clamd `StreamMaxLength 50M`.

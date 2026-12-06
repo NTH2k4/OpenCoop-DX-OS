@@ -21,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Farmers keep 6-digit PINs (product decision); only weak PINs are refused at registration.
 - Money and food-safety behaviour must not change.
 - Docs travel with code (repo rule): `CHANGELOG.md [1.46.0]`, `SYSTEM_DOCUMENTATION.md` version line + affected sections, README upgrade/rollback note, version bump to 1.46.0 everywhere the release checklist lists it (copy the 1.45.0 release commit `237da2e3` list of files).
-- Commits: English Conventional Commits, identity `maiychrus25`, no AI attribution trailers.
+- Commits: English Conventional Commits, identity `maiychrus25`.
 - No `make`, `./dxos`, `docker compose up` on the owner's stack; container experiments use throwaway `docker run --rm` only, removed afterwards.
 
 ## Review Focus

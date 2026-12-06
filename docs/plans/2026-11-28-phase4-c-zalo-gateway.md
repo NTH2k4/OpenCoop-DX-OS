@@ -63,7 +63,7 @@ Delivery goes through one platform OA. A stub makes every test run end to end wi
   - internal routes: `apps/web/src/app/api/internal/telegram/outbox/*`;
   - CLI: the `./dxos` telegram enable flow;
   - tests: `platform/tests/{lib-telegram.sh,smoke-telegram.sh}`.
-- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution. Before reporting run all suites, `platform/zalo` pytest and `platform/tests` pytest.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits. Before reporting run all suites, `platform/zalo` pytest and `platform/tests` pytest.
 
 ## Review Focus
 

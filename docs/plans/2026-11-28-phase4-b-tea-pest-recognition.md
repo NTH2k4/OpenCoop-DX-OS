@@ -36,7 +36,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - accuracy ≥ 0.75 on a field test split grouped by cooperative;
   - otherwise `BLOCKED` and exit 1.
 - The model file stays committed. `registry.json` = `{ version, file, sha256, classes, threshold, metrics, trained_on, sources }`.
-- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits.
 
 ## Review Focus
 

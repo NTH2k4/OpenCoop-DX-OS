@@ -24,7 +24,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   `n8n` (Sustainable Use License, fair-code, not OSI) and the Groq, OpenAI and Anthropic APIs are **optional HTTP integrations** that are never required.
 - **Mini-apps advertised:** `tea-shop` 0.4.0 (draws lot stock through the Core Action API), `tea-tour` 0.2.0, `custom-books` 0.3.0, `hello` 0.1.0. `leaf-purchase`, `farm-supply` and `htx-dashboard` are frozen and not advertised; they stay in the repo.
 - **Roles:** `platform_admin`, `manager`, `accountant`, `officer`, `farmer`, with role switching for a person who holds several roles.
-- **Commits:** identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution. Vietnamese only in user-facing copy and Vietnamese docs.
+- **Commits:** identity maiychrus25 / the maintainer's address, English Conventional Commits. Vietnamese only in user-facing copy and Vietnamese docs.
 
 ## Tracks
 

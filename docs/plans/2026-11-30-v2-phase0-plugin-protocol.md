@@ -20,7 +20,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Every existing manifest stays valid unchanged: all 12 apps under `miniapps/` pass `python -m dxos_cli validate` after every task. `apiVersion` stays `dxos/v1`.
 - A manifest that uses any new key (`requires.services`, `telemetry`, `workflows`, `agent.workers`, `dashboards`) must declare `requires.core` of at least `1.27.0`. An app with `generated: true` may not use `requires.services`, `telemetry`, `workflows` or `agent.workers`.
 - Code identifiers in English. User-facing copy and CLI messages in Vietnamese, as the surrounding code does.
-- Commits: `git -c user.name=maiychrus25`, English Conventional Commits, no `Co-Authored-By` and no AI attribution line.
+- Commits: `git -c user.name=maiychrus25`, English Conventional Commits.
 - Never read or print `docker/.env.local`, `.env.local`, `docker/.env` or any file under `docker/runtime/apps/*.env`. A test may load a secret into a shell variable; it never echoes it.
 - New files carry the SPDX header (`MIT`, `2026 OpenTea Developers`); `reuse lint` stays clean.
 - Each task ends with: its unit tests green, `cd platform/cli && python -m pytest tests -q -W error`, `cd apps/web && npx jest && npx tsc --noEmit && npx next lint --quiet`, and an entry appended to `docs/timelines/<today>.md`.

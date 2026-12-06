@@ -631,4 +631,4 @@ Sourced by `smoke-agentic.sh` after `smoke-agents.sh`. It adds no PASS line to `
    - A7's scenario intents go through the real `applyIntent`;
    - a journal card confirms into a real `journal_entries` row.
 3. Update the spec status line and add "Ghi chú sau phát hành" with the scope table above. Update the M5 row in issue #55.
-4. Open the PR. CI green on the exact head (Platform Smoke runs the new smoke), no AI trailers. Merge with `--no-ff`. Release v1.15.0 with M4 and M5.
+4. Open the PR. CI green on the exact head (Platform Smoke runs the new smoke). Merge with `--no-ff`. Release v1.15.0 with M4 and M5.

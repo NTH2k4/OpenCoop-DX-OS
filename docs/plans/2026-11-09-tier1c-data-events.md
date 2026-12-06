@@ -16,7 +16,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 - Do not modify tracked files under `apps/web/`. The only new files there are `apps/web/prisma/Dockerfile`, `database-url.js`, `.dockerignore` (Task 1).
 - New files carry `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; never push without owner approval.
 - Use the exact versions from **Tech Stack**. No `latest` tags.
 - Python tests run from `platform/dataops/` (`cd platform/dataops && python -m pytest tests -q -W error`), inside `python:3.12.15-slim-bookworm` on a host without Python 3.12. Never run pytest from the repo root: `platform/` shadows the stdlib module.
 - `DXOS_MQTT_DEVICES` and `DXOS_MQTT_INGEST_PASSWORD` reach containers through `env_file: .env.local`, not compose interpolation (issue #8). Same exposure as Hasura today, tracked by #16.

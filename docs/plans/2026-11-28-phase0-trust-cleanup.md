@@ -30,7 +30,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - **Migrations:** additive only, except the listed `market_data` deletions. Never run a migration against the owner's stack (compose project `docker`).
 - **Commits:**
   - Small Conventional Commits in English, as `git -c user.name=maiychrus25 commit`.
-  - No `Co-Authored-By` line and no AI mention.
   - Chain test, commit and push with `&&`.
 - **Shared docs:** tracks A to D do not edit `CHANGELOG.md` or anything in `docs/`. Task E owns them.
 - **Secrets:** never open or print `.env*` files or `docker/.env*`.
@@ -462,6 +461,6 @@ Content per spec §4.7.
   - every menu page of the three roles;
   - the deleted paths from Review Focus 1;
   - expect no 500, no overflow, no dead menu entry and no "Mẫu" badge.
-- [ ] Push the branch and open the PR (no AI trailer in the body). Wait for CI 10/10 green on the exact head.
+- [ ] Push the branch and open the PR. Wait for CI 10/10 green on the exact head.
 - [ ] Measure the RAM of the standard stack and record it in the timeline.
 - [ ] Merge with `--no-ff` into `main` after review. Release `v1.18.0` per the project's release flow.

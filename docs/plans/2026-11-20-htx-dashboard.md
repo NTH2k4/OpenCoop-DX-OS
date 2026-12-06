@@ -14,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25`; no trailer; no mention of any AI tool; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25`; no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print any `.env*` file. Never delete `docker_*` volumes. Never touch the owner's running stack; a full stack runs only in Task I, with `COMPOSE_PROJECT_NAME=dxos-clean`.
 - No JavaScript, no inline `style` attributes, no cookies in the app's pages. No new dependency. The app has no database and writes nothing.

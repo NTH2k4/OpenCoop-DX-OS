@@ -17,7 +17,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Application code in `apps/web` may change in this plan. Do not touch `apps/web/prisma/migrations/20260828134608_*`.
 - No new npm dependencies.
 - New files carry `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; never push without owner approval.
 - User-facing copy is Vietnamese.
 - Existing web tests may change only where an interface changed (for example a mocked `findFirst()`); never delete or skip one.
 - Never delete the owner's Docker volumes (`docker_*`). A clean-database run is: `make platform-down; COMPOSE_PROJECT_NAME=dxos-clean make platform-up && COMPOSE_PROJECT_NAME=dxos-clean make platform-smoke`, then `COMPOSE_PROJECT_NAME=dxos-clean docker compose -f docker/docker-compose.yml down -v`, and finally `make platform-up`. Realm changes only load on a new Keycloak database, so they need this run.

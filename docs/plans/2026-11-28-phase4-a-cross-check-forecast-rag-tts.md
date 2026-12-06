@@ -46,7 +46,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - Hasura: `platform/hasura/metadata/databases/default/tables/public_parcels.yaml`;
   - chatbot: `apps/web/src/application/chatbot/ChatbotUseCase.ts`;
   - TTS: `apps/web/src/app/api/tts/route.ts`, `ListenBulletinButton.tsx`.
-- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution. Before reporting run tsc, lint, full jest, `platform/agent` pytest and `platform/tests` pytest.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits. Before reporting run tsc, lint, full jest, `platform/agent` pytest and `platform/tests` pytest.
 
 ## Review Focus
 

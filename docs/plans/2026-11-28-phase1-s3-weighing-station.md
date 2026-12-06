@@ -14,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- Same rules as the S1 plan's Global Constraints: routes with `withErrorHandler`, zod and the envelope; English identifiers; Vietnamese copy verbatim; tokens; light and dark; 390 px; no inline style; commit identity `maiychrus25`; no AI trailer; no push; never open `.env*`; no `./dxos`.
+- Same rules as the S1 plan's Global Constraints: routes with `withErrorHandler`, zod and the envelope; English identifiers; Vietnamese copy verbatim; tokens; light and dark; 390 px; no inline style; commit identity `maiychrus25`; no push; never open `.env*`; no `./dxos`.
 - Money is an integer VND (`Int` per kg, `BigInt` amounts); kg is `Decimal(7,1)`. No floats for money.
 - Dates are Vietnam calendar days (`Asia/Ho_Chi_Minh`). Reuse the existing local-day helpers (search for `Asia/Ho_Chi_Minh` in `apps/web/src`).
 - Audit: every new table goes into the `03-audit-triggers.sql` array and gets its trigger inside the migration.

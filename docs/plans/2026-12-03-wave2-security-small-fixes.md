@@ -27,7 +27,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - from `platform/agent`: `$SCRATCH/venv-p0/bin/python -m pytest -q tests`;
   - from the worktree root: `$SCRATCH/venv-p0/bin/python -m pytest -q platform/tests/<file>`, `bash scripts/validate-structure.sh` and `bash scripts/check-domain-purity.sh`.
 - Forbidden: docker, `make`, `./dxos` and network access. Test output must have no new warnings. `document-namespace.test.ts` already logs `Membership sync failed`, a known effect of its prisma mock.
-- Commits use `git -c user.name=maiychrus25 commit`, as English Conventional Commits with no Co-Authored-By and no AI attribution. Never run `git stash`. Never open or read any `.env*` file except `*.example`.
+- Commits use `git -c user.name=maiychrus25 commit`, as English Conventional Commits. Never run `git stash`. Never open or read any `.env*` file except `*.example`.
 - New files carry the SPDX header of their neighbours: `// SPDX-License-Identifier: MIT` / `// SPDX-FileCopyrightText: 2026 OpenTea Developers` (TS), and the `#` form (Python).
 
 ## Review Focus

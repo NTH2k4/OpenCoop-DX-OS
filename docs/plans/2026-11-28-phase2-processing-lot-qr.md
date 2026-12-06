@@ -21,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Every new route: `withErrorHandler`, zod `.strict()`, `export const dynamic = 'force-dynamic'` when it is a GET, an entry in the `miniApp` group of `apps/web/src/application/telegram/coverage.ts`, a jest route test for each role refused.
 - Frozen paths use `labsOnly` / `isLabsEnabled()` from `apps/web/src/lib/labs.ts`; a gated route file also exports `dynamic = 'force-dynamic'` (enforced by `src/__tests__/lib/labs-routes-dynamic.test.ts`).
 - Names of people (`household_name`, `performed_by`, `master_name`) never reach the public page unless `htx_profiles.public_show_names` is true.
-- English identifiers, Vietnamese user copy with full diacritics. English Conventional Commits; commit as `git -c user.name=maiychrus25 commit`; no `Co-Authored-By` and no AI attribution anywhere.
+- English identifiers, Vietnamese user copy with full diacritics. English Conventional Commits; commit as `git -c user.name=maiychrus25 commit`.
 - Before each commit: `npx prisma generate` if the schema changed, `npx tsc --noEmit`, `npm run lint`, the touched jest suites. Before reporting: the full `npx jest --ci`.
 
 ## Review Focus

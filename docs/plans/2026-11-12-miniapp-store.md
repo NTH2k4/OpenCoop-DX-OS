@@ -30,7 +30,7 @@ Jobs B, C and D change files only under their own `miniapps/<id>/`. Shared files
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25` (`git -c user.name=maiychrus25 commit`); no Co-Authored-By trailer; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25` (`git -c user.name=maiychrus25 commit`); no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print `docker/.env.local` or the repo-root `.env.local`. Never delete `docker_*` volumes. Full-stack rounds use `COMPOSE_PROJECT_NAME=dxos-clean`.
 - Pin every dependency exactly. Mini-apps reuse the `miniapps/tea-tour` pins and add no new package.
