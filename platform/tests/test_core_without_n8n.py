@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 """ADR 0008: the Core starts without n8n (the one non-OSI component), and the release stack runs images only."""
 import os
+import re
 from pathlib import Path
 
 import yaml
@@ -52,7 +53,7 @@ def test_what_needs_n8n_turns_it_on_and_the_core_job_proves_it_runs_without():
     assert smoke.index("make up-workflow") < smoke.index("./dxos install miniapps/hello-node")
     # The Core job asserts the absence of n8n after the Quick Start commands, before the agentic smoke installs tea-shop.
     core = job("platform-smoke")
-    assert core.index("run: make demo-base-seed") < core.index("run: make web-up") < core.index("smoke-core-without-n8n.sh") < core.index("smoke-agentic.sh")
+    assert core.index("run: make demo-base-seed") < core.index("run: make web-up") < core.index("smoke-core-without-n8n.sh") < core.index("run: make up-workflow") < core.index("smoke-agentic.sh")
     proof = (ROOT / "platform" / "tests" / "smoke-core-without-n8n.sh").read_text(encoding="utf-8")
     for fact in ("docker ps -a", "docker images", "ANTHROPIC_API_KEY OPENAI_API_KEY GROQ_API_KEY", "user_token", "/manager/dashboard"):
         assert fact in proof, fact
@@ -62,7 +63,8 @@ def test_release_stack_runs_prebuilt_images_and_mounts_only_files_the_release_bu
     # Every service the base file builds takes an image and drops its build in the release stack, and every bind mount of a runtime
     # service is configuration or data that scripts/package-release.sh puts in the bundle, never application source (apps/, miniapps/).
     base, release = load_compose(COMPOSE), load_compose(RELEASE)
-    # dxos-cli is the operator's tool (./dxos, profile tools): built where it runs, it mounts the checkout read-only. The others are
+    # dxos-cli is the operator's tool (./dxos, profile tools). README block C builds it from the bundle, but its mounts ../miniapps and
+    # ../apps/web/package.json are not in BUNDLE_PATHS: a KNOWN GAP, recorded in the lane report and not fixed here. The others are
     # test stubs and the mini-app factory. None of them is a service of the running release stack.
     not_runtime = {"dxos-cli", "dxos-telegram-stub", "dxos-zalo-stub", "stt-test-stub", "llm-test-stub", "dxos-builder", "dxos-builder-proxy"}
     script = (ROOT / "scripts" / "package-release.sh").read_text(encoding="utf-8")
@@ -73,9 +75,19 @@ def test_release_stack_runs_prebuilt_images_and_mounts_only_files_the_release_bu
         if svc.get("build"):
             assert release.get(name, {}).get("image") and release[name].get("build") is None, f"{name} is built from source in the release stack"
         for volume in list(svc.get("volumes") or []) + list((release.get(name) or {}).get("volumes") or []):
+            volume = re.sub(r"\$\{[^}:]+:-([^}]*)\}", r"\1", volume)  # ${VAR:-default}: the default is what a plain checkout mounts
             host = volume.split(":", 1)[0]
-            if not host.startswith("."):
+            assert "${" not in host, f"{name} mounts {host}: an interpolated path with no default cannot be checked"
+            if not host.startswith((".", "/")):
                 continue  # a named volume
+            assert not host.startswith("/"), f"{name} mounts the absolute host path {host}"
             path = os.path.normpath(os.path.join("docker", host))
             assert not path.startswith(("apps/", "miniapps/")), f"{name} mounts application source {path}"
             assert any(path == p or path.startswith(p + "/") for p in bundle), f"{name} mounts {path}, which the release bundle does not ship"
+
+
+def test_down_targets_take_the_workflow_profile_down_too():
+    # Compose takes down only the services whose profile is active: without the flag a make down after make up-workflow leaves n8n running.
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    for target in ("platform-down", "down"):
+        assert "$(COMPOSE) --profile workflow down" in recipe(makefile, target), target

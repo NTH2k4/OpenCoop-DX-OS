@@ -209,7 +209,7 @@ up-workflow: gateway-sync
 	@i=0; until $(COMPOSE) --profile workflow exec -T n8n sh -c 'n8n list:workflow --active=true --onlyId | grep -qx mattermost-push-wf && n8n export:workflow --id=mattermost-push-wf | grep -q outbox-notification'; do \
 		i=$$((i+1)); \
 		if [ $$i -ge 10 ]; then \
-			echo "Workflow mattermost-push mới (có webhook outbox-notification) chưa được nhập và bật trong n8n nên chưa đăng ký n8n nhận sự kiện (Mattermost vẫn được đẩy theo lịch 15 phút). Nhập và bật: docker cp workflows/mattermost-push.json opentea-n8n:/tmp/ && docker exec opentea-n8n n8n import:workflow --input=/tmp/mattermost-push.json && docker exec opentea-n8n n8n publish:workflow --id=mattermost-push-wf. Sau khi bật bằng CLI phải khởi động lại n8n (docker compose -f docker/docker-compose.yml restart n8n) thì webhook mới được đăng ký; rồi chạy lại make up-workflow." >&2; \
+			echo "Workflow mattermost-push mới (có webhook outbox-notification) chưa được nhập và bật trong n8n nên chưa đăng ký n8n nhận sự kiện (Mattermost vẫn được đẩy theo lịch 15 phút). Nhập và bật: docker cp workflows/mattermost-push.json opentea-n8n:/tmp/ && docker exec opentea-n8n n8n import:workflow --input=/tmp/mattermost-push.json && docker exec opentea-n8n n8n publish:workflow --id=mattermost-push-wf. Sau khi bật bằng CLI phải khởi động lại n8n (docker compose -f docker/docker-compose.yml --profile workflow restart n8n) thì webhook mới được đăng ký; rồi chạy lại make up-workflow." >&2; \
 			exit 0; \
 		fi; \
 		sleep 3; \
@@ -241,13 +241,13 @@ apps-smoke:
 	bash platform/tests/smoke-apps.sh
 
 platform-down:
-	$(COMPOSE) down
+	$(COMPOSE) --profile workflow down
 
 up: gateway-sync
 	$(COMPOSE) up -d
 
 down:
-	$(COMPOSE) down
+	$(COMPOSE) --profile workflow down
 
 build:
 	$(COMPOSE) build

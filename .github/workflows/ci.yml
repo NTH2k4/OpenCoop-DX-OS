@@ -590,6 +590,9 @@ jobs:
       # make ./dxos pull n8n for a one-off import).
       - name: Core Without n8n
         run: bash platform/tests/smoke-core-without-n8n.sh
+      # The agentic smoke installs tea-shop, whose n8n workflows need a running n8n: turn it on through the documented option.
+      - name: Turn On n8n
+        run: make up-workflow
       - name: Agentic Smoke With Web
         # Platform Smoke runs before the web starts, so it skips the agent and Telegram web checks; run them now.
         run: bash platform/tests/smoke-agentic.sh
@@ -945,7 +948,7 @@ jobs:
           E2E_BASE_URL: http://localhost:3000
         run: npx playwright test tests/e2e/visual/screens.spec.ts --project=chromium --no-deps --reporter=list --trace retain-on-failure --grep 'htx-dashboard'
       # The plugin acceptance app: it registers tanks through the core in user mode, which the bash smoke cannot do. Its n8n workflow loads into the
-      # n8n that make platform-up started; the apps-smoke job runs the rest of the acceptance (spec 2026-11-30, section 7).
+      # n8n that make up-workflow started; the apps-smoke job runs the rest of the acceptance (spec 2026-11-30, section 7).
       - name: Install Hello Node App
         run: ./dxos install miniapps/hello-node
       - name: Hello Node Story Browser Test

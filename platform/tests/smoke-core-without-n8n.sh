@@ -11,8 +11,11 @@ source platform/tests/tokens.sh
 source platform/tests/lib-telegram.sh  # web_status_as: a call to the web as a signed-in manager (a session cookie, as a browser)
 
 echo "[core without n8n]"
-assert_eq "$(docker ps -a --format '{{.Image}}' | grep -ci 'n8n' || true)" 0 "no container, running or stopped, uses an n8n image"
-assert_eq "$(docker images --format '{{.Repository}}' | grep -ci 'n8n' || true)" 0 "no n8n image is present on this machine"
+# The docker command is run on its own first: a pipe into grep would turn a docker failure into a count of 0.
+containers="$(docker ps -a --format '{{.Image}}')" || fail "docker ps failed"
+images="$(docker images --format '{{.Repository}}')" || fail "docker images failed"
+assert_eq "$(grep -ci 'n8n' <<<"$containers" || true)" 0 "no container, running or stopped, uses an n8n image"
+assert_eq "$(grep -ci 'n8n' <<<"$images" || true)" 0 "no n8n image is present on this machine"
 
 # A key counts when it is set and is not the placeholder of the example file (your_..._here).
 real_value() { [ -n "${1:-}" ] && ! [[ "$1" =~ ^your_.*_here$ ]]; }

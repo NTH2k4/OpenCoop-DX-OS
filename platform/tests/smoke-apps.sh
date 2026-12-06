@@ -276,7 +276,7 @@ assert_eq "$(psql_app "select count(*) from pg_roles where rolname='app_db_app'"
 
 echo "[n8n workflow]"
 # The app's workflow is a webhook that calls the app's public route /hooks/ping, which counts the call in the app's own table.
-# n8n is reached on the compose network like the gateway: through hasura's curl (n8n is part of make platform-up).
+# n8n is reached on the compose network like the gateway: through hasura's curl (n8n is optional: turned on above through make up-workflow).
 HOOK_URL="http://n8n:5678/webhook/app-workflow-app/ping"
 hook_status() { app_curl -s -o /dev/null -w '%{http_code}' -X POST "$HOOK_URL"; }
 hook_calls() { psql_app "select count(*) from app_workflow_app.hook_calls"; }
