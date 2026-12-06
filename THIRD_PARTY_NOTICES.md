@@ -130,6 +130,10 @@ second table.
   otherwise it talks to the local model. No key is stored in the repository.
 - **`@anthropic-ai/claude-code`** (proprietary) is installed into the optional `dxos-builder` image at build time only, when the
   operator asks for it; it is never committed.
+- **Map and data web services** (Esri ArcGIS Online tiles and geocoding, OpenStreetMap Nominatim, Open-Meteo, the unpkg CDN, and,
+  in the optional n8n workflows, exchangerate-api.com and the UN Comtrade API) are called at run time, by the user's browser or by the web server. No file of theirs is in the repository or in an
+  image. The Esri services are proprietary and are used under Esri's terms with the attribution "Tiles © Esri". The table
+  "External services" in `DEPENDENCIES.md` lists each one, where it is called and its terms.
 - **Weather data** under `platform/demo/reference/*/weather.csv` is from Open-Meteo (CC-BY-4.0, attribution in each folder's `SOURCES.md`).
 
 ## 9. Software bill of materials
