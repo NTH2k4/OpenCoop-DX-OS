@@ -45,6 +45,8 @@ Thư mục `docs/` là nguồn sự thật về nghiệp vụ, kiến trúc 3 t�
 - [0004-external-llm-providers.md](./adr/0004-external-llm-providers.md) — Tích hợp tùy chọn LLM bên ngoài với lớp che PII và ngân sách HTX.
 - [0005-multi-tenant-tea-value-chain-dxos.md](./adr/0005-multi-tenant-tea-value-chain-dxos.md) — Định hướng SaaS đa HTX, chuỗi giá trị chè khép kín chuẩn DX-OS & rào chắn Poka-yoke cho con người.
 - [0006-opencoop-multi-coop-agentic-dxos.md](./adr/0006-opencoop-multi-coop-agentic-dxos.md) — Chuyển hóa lên **OpenCoop DX-OS v2.0**: Lõi dùng chung đa HTX, Xưởng AI Agentic và bộ công cụ mở rộng đa ngành.
+- [0007-core-upstream-workspace-downstream.md](./adr/0007-core-upstream-workspace-downstream.md) — Lớp giao diện Workspace và Lõi: repo chuẩn, nhánh tích hợp, rollback (một phần đã được thay thế; xem ghi chú cuối ADR). Mô tả phạm vi lớp Workspace: [workspace-layer.md](./workspace-layer.md).
+- [0008-n8n-optional-component.md](./adr/0008-n8n-optional-component.md) — n8n là thành phần tuỳ chọn, mặc định tắt (profile `workflow`).
 
 ### Thư mục Lịch sử, Nhật ký & Mẫu (`docs/specs/`, `docs/plans/`, `docs/timelines/`, `docs/templates/`)
 - `docs/specs/` — Đặc tả thiết kế theo từng mốc triển khai (giữ nguyên nội dung lịch sử; chỉ cập nhật dòng `Trạng thái` và phụ lục định hướng khi có thay đổi).

@@ -1,6 +1,6 @@
 # Hướng dẫn Đóng góp (Contributing Guide)
 
-Chào mừng bạn đến với **DX-AgriMarket**! Chúng tôi rất vui vì bạn quan tâm và muốn đóng góp cho dự án — một hệ điều hành số nông nghiệp phục vụ các Hợp tác xã (HTX) tại Việt Nam.
+Chào mừng bạn đến với **OpenCoop DX-OS**! Chúng tôi rất vui vì bạn quan tâm và muốn đóng góp cho dự án — một hệ điều hành số nông nghiệp phục vụ các Hợp tác xã (HTX) tại Việt Nam.
 
 Để quá trình cộng tác diễn ra trơn tru, vui lòng đọc kỹ các quy tắc dưới đây trước khi gửi Pull Request (PR).
 
@@ -17,9 +17,9 @@ Trước khi code, hãy chắc chắn bạn đã đọc qua các tài liệu c�
 | **[AGENTS.md](./AGENTS.md)** | Rules cho AI agents và developers — architecture, naming, security |
 | **[database-schema.md](./docs/database-schema.md)** | Cấu trúc database (khi làm task liên quan DB) |
 | **[api-contract.md](./docs/api-contract.md)** | API endpoint specs (khi làm task liên quan API) |
-| **[DESIGN.md](./docs/DESIGN.md)** | Design tokens, component patterns (khi làm task FE/UI) |
+| **[DESIGN.md](./DESIGN.md)** | Design tokens, component patterns (khi làm task FE/UI) |
 
-> **Quy tắc vàng:** DX-AgriMarket tuân thủ 100% mã nguồn mở (MNM). Không sử dụng API keys trả phí, không bundle binary proprietary, không hardcode credentials.
+> **Quy tắc vàng:** OpenCoop DX-OS tuân thủ 100% mã nguồn mở (MNM) ở phần lõi; thành phần tuỳ chọn không phải OSI (n8n) được tách riêng và mặc định tắt ([ADR 0008](./docs/adr/0008-n8n-optional-component.md)). Không sử dụng API keys trả phí, không bundle binary proprietary, không hardcode credentials.
 
 ---
 
@@ -33,18 +33,32 @@ Trước khi code, hãy chắc chắn bạn đã đọc qua các tài liệu c�
    git clone https://github.com/<your-username>/OpenCoop-DX-OS.git
    cd OpenCoop-DX-OS
    ```
-3. Cài đặt dependencies:
+3. Dựng stack theo phần "Bắt đầu nhanh" của [README.md](./README.md) (cần Docker Compose ≥ 2.24, `make`, `bash`, `git`, `curl`; không cần Node.js hay Python trên máy):
    ```bash
-   cp .env.example .env
-   cd apps/web && npm install
+   cp .env.example .env.local
+   cp docker/.env.local.example docker/.env.local
+   bash download-model.sh
+   make platform-up && make web-up
    ```
-4. Chạy hệ thống (cần Docker):
-   ```bash
-   cd docker && docker compose up -d
-   cd ../apps/web && npm run dev
-   ```
-   Khi chạy `npm run dev` trên máy (ngoài Docker), đặt `CORE_GATEWAY_URL=http://localhost:9080`, vì `apisix:9081` chỉ truy cập được bên trong mạng Docker. Route của mini-app chỉ khớp ở cổng `9081` (R23), nên trong cách chạy này `/apps/...` trả 404; làm việc với mini-app thì dùng container `web`.
-   Làm việc với mini-app thì khởi chạy bằng `make platform-up` (hoặc `make up`) từ thư mục gốc: `docker compose up` trực tiếp không nạp route của app nào.
+   Đừng chạy `docker compose up` trần: nó không có migration và không nạp route của mini-app. n8n (thành phần tuỳ chọn) chỉ bật bằng `make up-workflow`. Chi tiết: [docs/dev-setup.md](./docs/dev-setup.md).
+4. Chỉ khi cần chạy kiểm thử hoặc lint trên máy (Node.js 20+, Python 3.11+): `cd apps/web && npm install`. Khi chạy `npm run dev` ngoài Docker, đặt `CORE_GATEWAY_URL=http://localhost:9080`, vì `apisix:9081` chỉ truy cập được bên trong mạng Docker. Route của mini-app chỉ khớp ở cổng `9081` (R23), nên trong cách chạy này `/apps/...` trả 404; làm việc với mini-app thì dùng container `web`.
+
+### 2.1a Chạy kiểm thử trước khi gửi PR
+
+```bash
+cd apps/web && npm run check     # schema, ESLint, TypeScript, contract test, build
+cd apps/web && npm test          # Jest
+pytest platform/tests -q         # kiểm thử platform (cần pip install -r platform/cli/requirements-dev.txt)
+bash scripts/validate-structure.sh
+python3 scripts/check-doc-links.py   # không có liên kết tài liệu nào hỏng
+python3 scripts/check-dependencies-doc.py   # DEPENDENCIES.md nêu mọi thư viện trực tiếp
+```
+
+### 2.1b Báo lỗi và lỗ hổng
+
+- Lỗi và đề xuất: tạo issue tại [GitHub Issues](https://github.com/maiychrus25/OpenCoop-DX-OS/issues).
+- Lỗ hổng bảo mật: không mở issue công khai; làm theo [SECURITY.md](./SECURITY.md).
+- Nếu thêm hoặc đổi thư viện: cập nhật [DEPENDENCIES.md](./DEPENDENCIES.md) (CI kiểm); nếu thêm tệp không phải do dự án viết (phông chữ, mã sao chép), ghi vào [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) và giữ giấy phép gốc của nó.
 
 ### 2.2 Tạo Branch
 
@@ -150,12 +164,14 @@ refactor(lot): extract withdrawal calculation to service
 
 ### 4.6 License Header
 
-Mọi file mới tạo ra (`.ts`, `.tsx`, `.css`, `.py`, `.yml`) **phải** có license header:
+Mọi file mới do dự án viết **phải** có header SPDX (kiểm bằng `reuse lint` trong CI, theo [REUSE 3.3](https://reuse.software/)). [REUSE.toml](./REUSE.toml) điền bản quyền và giấy phép cho tệp không ghi được header (ảnh, JSON...) và ghi riêng giấy phép của tệp bên thứ ba. Ví dụ cho `.ts` / `.tsx`:
 
 ```typescript
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 ```
+
+Dùng kiểu chú thích đúng với loại tệp (xem một tệp cùng loại bên cạnh). Giấy phép của dự án là [MIT](./LICENSE); văn bản các giấy phép dùng trong cây nằm trong `LICENSES/`. Tệp của bên thứ ba giữ bản quyền và giấy phép gốc của nó.
 
 ---
 
@@ -230,7 +246,9 @@ PR của bạn sẽ được kiểm tra tự động qua các bước:
 | **Production Build** | `next build` thành công |
 | **Lint FastAPI** | Ruff + mypy cho Python code |
 | **Lint n8n Workflows** | Validate JSON workflow format |
-| **Docker Compose Smoke** | Build tất cả Docker images |
+| **Validate Scripts & Structure** | Cấu trúc, tên tài liệu, `DEPENDENCIES.md`, liên kết tài liệu |
+| **REUSE & Secret Scan** | `reuse lint` và gitleaks trên toàn bộ lịch sử |
+| **Docker Compose Smoke** | Khởi động `postgres` và `keycloak`, chạy `scripts/smoke-test.sh` |
 | **Browser Smoke** | Playwright kiểm tra login flow |
 
 Tất cả checks phải **PASS** trước khi PR được review.
@@ -244,8 +262,8 @@ Tất cả checks phải **PASS** trước khi PR được review.
 
 ---
 
-Cảm ơn bạn đã đóng góp cho DX-AgriMarket! Mỗi đóng góp, dù lớn hay nhỏ, đều giúp cải thiện nền nông nghiệp số Việt Nam.
+Cảm ơn bạn đã đóng góp cho OpenCoop DX-OS! Mỗi đóng góp, dù lớn hay nhỏ, đều giúp cải thiện nền nông nghiệp số Việt Nam.
 
-**Dự án:** DX-AgriMarket — Hệ điều hành số Nông nghiệp  
+**Dự án:** OpenCoop DX-OS — Hệ điều hành chuyển đổi số mã nguồn mở đa hợp tác xã  
 **Giấy phép:** MIT License  
 **Copyright (c) 2026 OpenTea Developers**

@@ -1,6 +1,6 @@
 # Hướng dẫn Cài đặt Môi trường Phát triển (Local Dev Setup)
 
-Dự án **OpenTea DX-OS** sử dụng kiến trúc Monorepo và Docker Compose để đồng bộ môi trường phát triển cho tất cả các thành viên (xem thêm mục lục tài liệu tại [docs/README.md](./README.md) và hướng dẫn chạy stack nhẹ tại [README.md](../README.md)).
+Dự án **OpenCoop DX-OS** sử dụng kiến trúc Monorepo và Docker Compose để đồng bộ môi trường phát triển cho tất cả các thành viên (xem thêm mục lục tài liệu tại [docs/README.md](./README.md) và hướng dẫn chạy stack nhẹ tại [README.md](../README.md)).
 
 ## Yêu cầu Hệ thống
 - Docker & Docker Compose ≥ 2.24, `make`, `bash`, `git`, `curl` (đủ để làm theo Bắt đầu nhanh: dựng ảnh, migration và nạp dữ liệu mẫu chạy trong container, không cần `node_modules`, Prisma client hay biến môi trường ở shell của máy)
@@ -32,7 +32,7 @@ make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong contai
 ### Cài đặt Ollama Model
 Ollama container khởi chạy trống. Bạn cần tự pull các models theo cấu hình trong `.env`:
 ```bash
-docker exec -it opentea-ollama ollama pull phi3:mini
+docker exec -it opentea-ollama ollama pull qwen2.5:0.5b   # model mặc định; `make platform-up` đã tự kéo nó bằng ollama-init
 ```
 *Lưu ý: Tên model phải khớp với biến `OLLAMA_MODEL` trong `.env.local`.*
 
