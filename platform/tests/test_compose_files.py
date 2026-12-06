@@ -698,6 +698,8 @@ def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums
     workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     assert '"dist/opencoop-dx-os-${VERSION}-source.tar.gz" "dist/opencoop-dx-os-${VERSION}-deploy.tar.gz"' in workflow
     assert "dist/SHA256SUMS dist/source.spdx.json" in workflow and "opentea-dx-os-${VERSION}" not in workflow
+    # From 2.0.1 the release also attaches one image SBOM per published image, named <service>.spdx.json.
+    assert "dist/{web,api,postgres,scanner,migrate,dataops,agent,telegram,zalo,outbox}.spdx.json" in workflow
     for line in ("`opencoop-dx-os-${VERSION}-source.tar.gz`: the source", "`opencoop-dx-os-${VERSION}-deploy.tar.gz`: the deployment bundle"):
         assert line.replace("`", "\\`") in workflow, line
     # The SBOM checksum is appended to SHA256SUMS before the release is created, and the notes point at docs/upgrading.md.
