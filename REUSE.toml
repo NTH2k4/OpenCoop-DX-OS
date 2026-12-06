@@ -69,3 +69,12 @@ path = ["apps/hub-mobile/ios/Runner.xcodeproj/project.pbxproj", "apps/hub-mobile
 precedence = "override"
 SPDX-FileCopyrightText = ["2014 The Flutter Authors", "2026 OpenTea Developers"]
 SPDX-License-Identifier = "BSD-3-Clause"
+
+# GNU licence texts shipped inside every container image (docker/image-notices, copied by scripts/image-notices-sync.sh): verbatim FSF
+# documents taken from Debian base-files 12.4+deb12u15 (/usr/share/common-licenses); checksums in docs/olp-2026/license-compliance.md.
+# They are third-party texts, not the project's MIT material, and may be copied verbatim only (LICENSES/LicenseRef-FSF-verbatim.txt).
+[[annotations]]
+path = "**/image-notices/licenses/*.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Free Software Foundation, Inc."
+SPDX-License-Identifier = "LicenseRef-FSF-verbatim"

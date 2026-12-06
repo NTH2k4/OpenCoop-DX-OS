@@ -1,0 +1,8 @@
+Licence texts of the Free Software Foundation, Inc. (GNU GPL 2.0 and 3.0, GNU LGPL 2.1 and 3.0), kept as verbatim copies
+under docker/image-notices/licenses and in the copy of that folder in each image build context.
+
+Each of these documents states: "Copyright (C) <years> Free Software Foundation, Inc." and "Everyone is permitted to copy and
+distribute verbatim copies of this license document, but changing it is not allowed."
+
+Verbatim copying is therefore the only permission. The files are not modified, and the project's own licence (MIT) does not
+apply to them.
