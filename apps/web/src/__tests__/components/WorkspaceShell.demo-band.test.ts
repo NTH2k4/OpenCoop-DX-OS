@@ -25,7 +25,7 @@ describe('Workspace demo band height', () => {
 })
 
 describe('Workspace window with an open dialog', () => {
-  it('rises above the system bar and the Dock while a modal dialog is open', () => {
+  it('keeps the rule that lifts a window holding an open aria-modal dialog to z-index 700 (text only; the stacking is proved by the HPDI-Mini release probe)', () => {
     expect(/\.osWindow:has\(\[aria-modal='true'\]\) \{\s*z-index: 700 !important;/.test(css)).toBe(true)
   })
 })
