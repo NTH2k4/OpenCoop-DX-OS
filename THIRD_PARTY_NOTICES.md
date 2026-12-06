@@ -129,4 +129,4 @@ second table.
 ## 9. Software bill of materials
 
 `scripts/sbom.sh` writes an SPDX JSON bill of materials of the tracked source tree (and of any image named on its command
-line) with a pinned Syft. The release workflow attaches `source.spdx.json` to every GitHub Release.
+line) with a pinned Syft. The release workflow attaches `source.spdx.json` to GitHub Releases from 2.0.0 on; none of the 51 releases published so far carries it.
