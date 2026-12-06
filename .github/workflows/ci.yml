@@ -370,9 +370,9 @@ jobs:
         run: python3 scripts/check-dependencies-doc.py
       - name: Check relative links in the Markdown documents
         run: python3 scripts/check-doc-links.py
-      - name: Check the Gradle wrapper jar against Gradle's published checksum
-        # Value of https://services.gradle.org/distributions/gradle-8.14-wrapper.jar.sha256 (the tracked jar is the 8.14 wrapper; the properties download 9.9.0).
-        run: echo "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172  apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+      - name: Check that no Gradle wrapper jar is tracked
+        # The wrapper is written by `gradle wrapper` on the builder's machine (apps/staff-mobile/README.md); see THIRD_PARTY_NOTICES.md section 2.
+        run: test -z "$(git ls-files '*gradle-wrapper.jar' '*/gradlew' '*/gradlew.bat')"
 
   # ─── Licensing and secrets: REUSE 3.3 and gitleaks over the whole history ───
   licensing-secrets:

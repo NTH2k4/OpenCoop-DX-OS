@@ -55,11 +55,12 @@ Get `TeaWork-1.2.0.apk` from the [**Releases** page of the former repository](ht
 
 ## Build from source
 
-Requirements: JDK 17+ and the Android SDK with platform 37 (the command-line tools are enough; no IDE is required). Gradle and all libraries are downloaded by the wrapper.
+Requirements: JDK 17+, [Gradle](https://gradle.org/install/) 9.9.0 (the version named in `gradle/wrapper/gradle-wrapper.properties`; install it with SDKMAN, Homebrew or your distribution's package manager) and the Android SDK with platform 37 (the command-line tools are enough; no IDE is required). The repository tracks no Gradle binary: `gradle wrapper` writes `gradlew` and its jar, which are not tracked. Android Studio reads the same properties file and needs neither step.
 
 ```bash
 git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
 cd OpenCoop-DX-OS/apps/staff-mobile
+gradle wrapper                   # once: writes ./gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar
 ./gradlew assembleRelease        # app/build/outputs/apk/release/app-release.apk
 ./gradlew testDebugUnitTest      # unit + UI walkthrough tests (Robolectric)
 ```

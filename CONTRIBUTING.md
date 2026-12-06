@@ -254,7 +254,7 @@ PR của bạn sẽ được kiểm tra tự động bởi `.github/workflows/ci
 | **Wave 6 Layout Screens** | Playwright, spec bố cục Wave 6 |
 | **Story 0.1 Browser Smoke** | Playwright, luồng Story 0.1 |
 | **Production Build** | `npm run build` (Next.js) |
-| **Validate Scripts & Structure** | Cấu trúc và tên tài liệu, `DEPENDENCIES.md`, liên kết tài liệu, độ thuần của domain, checksum Gradle wrapper |
+| **Validate Scripts & Structure** | Cấu trúc và tên tài liệu, `DEPENDENCIES.md`, liên kết tài liệu, độ thuần của domain, không có jar Gradle wrapper nào được theo dõi |
 | **REUSE & Secret Scan** | `reuse lint`, `scripts/license-header-check.py`, gitleaks trên toàn bộ lịch sử |
 | **Docker Compose Smoke Test** | Khởi động `postgres` và `keycloak`, chạy `scripts/smoke-test.sh` |
 | **Platform Unit Tests** | Test của outbox (Go), scanner, dataops, agent, telegram, zalo, CLI, appkit và mini-app; `platform/tests`; kiểm manifest |
