@@ -184,5 +184,6 @@ python3 scripts/check-dependencies-doc.py
 - [docs/README.md](./docs/README.md) — Role-based documentation map (Vietnamese).
 - [docs/miniapps.md](./docs/miniapps.md) · [docs/api-contract.md](./docs/api-contract.md) · [docs/database-schema.md](./docs/database-schema.md) — Plugin SDK, API contracts, and database architecture.
 - [CHANGELOG.md](./CHANGELOG.md) — Release history.
+- [docs/olp-2026/POF-EVIDENCE.md](./docs/olp-2026/POF-EVIDENCE.md) — Proof of Freedom evidence (21 conditions, evidence and limits).
 - [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
 - Bugs and suggestions: [GitHub Issues](https://github.com/maiychrus25/OpenCoop-DX-OS/issues). Vulnerabilities: do not open a public issue; use GitHub private vulnerability reporting as described in [SECURITY.md](./SECURITY.md).
