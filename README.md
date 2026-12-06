@@ -253,6 +253,7 @@ Không cần chỉ tin vào phần mô tả sản phẩm. Các tài liệu và l
 | Tính mở và khả năng cắm ứng dụng | [Manifest schema](./platform/apps/manifest.schema.json), [SDK](./platform/cli), [mini-app smoke](./platform/tests/smoke-sectors.sh) |
 | AI, bằng chứng và kiểm toán | [Agent](./platform/agent), [PostgreSQL init scripts](./platform/postgres/init), [API contract](./docs/api-contract.md) |
 | Chất lượng và cộng đồng | [CI Quality Gate](https://github.com/maiychrus25/OpenCoop-DX-OS/actions/workflows/ci.yml), [Testing strategy](./docs/testing-strategy.md), [Contribution guide](./CONTRIBUTING.md) |
+| Proof of Freedom | [Hồ sơ Proof of Freedom (21 điều kiện, bằng chứng và giới hạn)](./docs/olp-2026/POF-EVIDENCE.md) |
 
 Các lệnh kiểm thử tiêu biểu (đọc điều kiện môi trường trong tài liệu kiểm thử trước khi chạy):
 
