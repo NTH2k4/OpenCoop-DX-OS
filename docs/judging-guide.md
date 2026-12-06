@@ -46,7 +46,7 @@ Tài liệu này giúp Ban Giám khảo kiểm chứng trong **5 phút** toàn b
 make up-headless
 bash scripts/smoke-test.sh
 ```
-- **Kết quả mong đợi:** Các dịch vụ lõi (`postgres`, `keycloak`, `apisix`, `hasura`, `seaweedfs`, `clamav`, `dxos-outbox`, `mosquitto`) khởi động và vượt kiểm tra sức khỏe khi không bật container giao diện hay `n8n`.
+- **Kết quả mong đợi:** Các dịch vụ lõi (`postgres`, `keycloak`, `apisix`, `hasura`, `seaweedfs`, `clamav`, `dxos-outbox`, `mosquitto`) khởi động và vượt kiểm tra sức khỏe khi không bật container giao diện hay `n8n` (`n8n` mặc định không được tải).
 
 ### Nguyên lý 2: Đa đơn vị (Multi-Tenant RLS) & Zero-Trust Fail-Closed
 - **Ý nghĩa:** Mọi dữ liệu cô lập theo `htx_code` từ JWT Keycloak qua Hasura RLS và cổng APISIX (`fail-closed`); bảng lõi nằm ở schema `core`, tách khỏi schema miền `app_tea` và schema từng plugin `app_<sector>`.
@@ -86,7 +86,7 @@ docker compose -f docker/docker-compose.yml exec dxos-agent python -m dxos_agent
 | **Lõi dữ liệu & API** | PostgreSQL 16, pgvector, Hasura 2.51, Apache APISIX 3.19, SeaweedFS 4.50, Keycloak 24 | PostgreSQL License / Apache-2.0 (**OSI**) | **Bắt buộc** |
 | **Lõi mở rộng & bảo mật** | PostGIS 3.7, ClamAV 1.4, Mosquitto 2.1, `dxos-outbox`, `dxos-scanner`, `dxos-ingest`, `dxos-cli` | GPL-2.0 / EPL-2.0 / MIT (**OSI**) | **Bắt buộc** (tắt ClamAV/MQTT được ở cấu hình ít RAM) |
 | **AI cục bộ trong Lõi** | Ollama 0.40, `qwen2.5:0.5b`, Piper TTS, whisper.cpp, FastAPI `disease-api` | MIT / Apache-2.0 (**OSI**) | Tùy chọn bật hồ sơ AI |
-| **Tích hợp ngoài (Non-OSI)** | **n8n** (`workflows/`), API Groq / OpenAI / Anthropic | **Sustainable Use License** (Non-OSI) / Dịch vụ ngoài | **Không bắt buộc** — Lõi và toàn bộ 5 ngành dọc chạy đầy đủ khi tắt `n8n` và không có API key ngoài |
+| **Tích hợp ngoài (Non-OSI)** | **n8n** (`workflows/`), API Groq / OpenAI / Anthropic | **Sustainable Use License** (Non-OSI) / Dịch vụ ngoài | **Không bắt buộc** — Lõi và toàn bộ 5 ngành dọc chạy đầy đủ khi không bật `n8n` (mặc định tắt, thuộc profile `workflow`, bật bằng `make up-workflow`; xem [ADR 0008](./adr/0008-n8n-optional-component.md)) và không có API key ngoài |
 
 ---
 

@@ -149,7 +149,7 @@ Danh sách đầy đủ, kèm phiên bản và giấy phép từng gói, nằm t
 
 ## 🚀 Bắt đầu nhanh
 
-**Yêu cầu:** Docker và Docker Compose ≥ 2.24, khoảng 4 GB RAM cho stack đầy đủ (xem bảng RAM bên dưới để chạy phần lõi).
+**Yêu cầu:** Docker và Docker Compose ≥ 2.24, `make`, `bash`, `git` và `curl` (Windows: dùng WSL 2); khoảng 4 GB RAM cho stack đầy đủ (xem bảng RAM bên dưới để chạy phần lõi). Không cần Node.js, Python hay `npm install` trên máy: dựng ảnh, migration và nạp dữ liệu mẫu đều chạy trong container. Không cần khoá API ngoài và không tải n8n (thành phần tuỳ chọn, không phải OSI; bật bằng `make up-workflow`, xem [ADR 0008](./docs/adr/0008-n8n-optional-component.md)).
 
 1. **Lấy mã nguồn và tạo file cấu hình:**
    ```bash
@@ -174,8 +174,8 @@ Danh sách đầy đủ, kèm phiên bản và giấy phép từng gói, nằm t
 
 3. **Nạp dữ liệu demo cho HTX Tân Cương (TC) và tạo tài khoản:**
    ```bash
-   cd apps/web && npm run seed          # dữ liệu mẫu hai HTX TC và LB (cần DATABASE_URL, xem docs/dev-setup.md)
-   cd ../.. && make demo-seed           # dữ liệu cho buổi trình diễn: giá hôm nay, phiếu cân, mẻ, lô A3, kỳ quyết toán, cảnh báo đối soát
+   make demo-base-seed                  # dữ liệu mẫu hai HTX TC và LB, chạy trong container (không cần Node hay biến môi trường ở máy)
+   make demo-seed                       # dữ liệu cho buổi trình diễn: giá hôm nay, phiếu cân, mẻ, lô A3, kỳ quyết toán, cảnh báo đối soát
    ./dxos demo accounts                 # đưa năm tài khoản demo về trạng thái dùng được, không yêu cầu hành động lần đầu
    ```
    `make demo-seed` và `./dxos demo accounts` được thêm trong v1.24.0. Năm tài khoản của TC là `platform_admin`, `manager_tc`, `accountant_tc`, `officer_tc` và `farmer_tc`; từ v1.29.0 có thêm ba tài khoản `manager_st`, `officer_st`, `farmer_st` của HTX tôm mẫu ST, do `make demo-seed-shrimp` tạo (xem docs/dev-setup.md), và ba tài khoản `manager_bt`, `officer_bt`, `farmer_bt` của HTX thanh long mẫu BT, do `make demo-seed-dragon-fruit` tạo (xem miniapps/dragon-fruit/README.md). Lệnh không đổi mật khẩu trừ khi có `--password`, và `--reset-otp` xoá mã OTP đã đăng ký. Trước mỗi buổi trình diễn trên sân khấu, chạy lại `./dxos demo accounts`. Các bước bấm theo từng vai trò nằm trong [docs/dev-setup.md](./docs/dev-setup.md).
@@ -378,13 +378,13 @@ cp "$OLD/.env.local" .env.local                 # không tệp compose nào đ�
 bash download-model.sh                 # model không nằm trong gói
 export OPENTEA_VERSION=1.46.0
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
-$COMPOSE stop web n8n                  # web cũ không được chạy khi migrate
+$COMPOSE --profile workflow stop web n8n   # web cũ không được chạy khi migrate
 $COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
 $COMPOSE up -d --wait postgres
 $COMPOSE run --rm platform-init
 $COMPOSE --profile tools run --rm migrate
 $COMPOSE run --rm platform-init
-$COMPOSE up -d --no-build              # khởi động mọi dịch vụ không có profile, kể cả n8n và các dịch vụ tuỳ chọn
+$COMPOSE up -d --no-build              # khởi động mọi dịch vụ không có profile (n8n thuộc profile `workflow`, không được bật; muốn có lại thì chạy `make up-workflow`)
 $COMPOSE restart hasura apisix         # Hasura chỉ nạp metadata lúc khởi động; nếu container không bị tạo lại, nó còn giữ metadata cũ
 ```
 
@@ -465,7 +465,7 @@ set -e
 [ -d "../opentea-dx-os-$PREV" ] || { echo "Không thấy ../opentea-dx-os-$PREV: giải nén gói $PREV cạnh gói này trước" >&2; false; }
 export OPENTEA_VERSION=1.46.0          # tệp release bắt buộc biến này, kể cả khi chỉ dừng dịch vụ
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
-$COMPOSE stop web n8n
+$COMPOSE --profile workflow stop web n8n
 case "$PREV" in
   1.29.*|1.30.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-tea.sql ;;   # 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x và 1.31.x giữ nguyên bố cục schema: không SQL
 esac
@@ -476,7 +476,7 @@ case "$PREV" in 1.29.*|1.30.*|1.31.*) docker rm -f opentea-outbox ;; esac   # b�
 cd "../opentea-dx-os-$PREV"
 export OPENTEA_VERSION="$PREV"
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
-$COMPOSE up -d --no-build              # cũng bật lại n8n và các dịch vụ tuỳ chọn; dừng lại nếu bạn giữ chúng tắt
+$COMPOSE up -d --no-build              # cũng bật lại các dịch vụ tuỳ chọn không có profile; dừng lại nếu bạn giữ chúng tắt. n8n thuộc profile `workflow`: bật lại bằng `make up-workflow`
 $COMPOSE restart hasura apisix         # nạp metadata của bản cũ
 )
 ```
