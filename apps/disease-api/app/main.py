@@ -1,5 +1,5 @@
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 # Disease detection model: leaf_disease_model.keras
 # Source: CuongKenn/ICTU-OpenAgri (https://github.com/CuongKenn/ICTU-OpenAgri)

@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 import { DiseaseDetectionPort } from '@/domain/disease/ports/disease-detection.port'
 import { StoragePort } from '@/domain/disease/ports/storage.port'

@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 import { GetLotTraceDataUseCase } from '@/application/useCases/get-lot-trace-data-usecase'
 import { NotFoundError } from '@/domain/errors'

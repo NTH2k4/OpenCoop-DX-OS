@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 /**
  * Care queue screen (WP09-03): 390 and 1440 wide, light and dark, no page-level horizontal overflow, and the pause dialog works from the keyboard.

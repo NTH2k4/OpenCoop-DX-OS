@@ -1,5 +1,5 @@
-/* Copyright (c) 2026 OpenTea Developers
-   Licensed under the MIT License. See LICENSE file in the project root for full license information. */
+/* SPDX-License-Identifier: MIT
+   SPDX-FileCopyrightText: 2026 OpenTea Developers */
 
 .shortcuts { display: flex; flex-wrap: wrap; gap: 12px; }
 .shortcut { flex: 1 1 300px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: inherit; text-decoration: none; }

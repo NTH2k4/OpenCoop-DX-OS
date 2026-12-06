@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 // WP09-03 slice K: the proof dialog on a conversation with a live care ticket, at 390 and 1440, light and dark, by keyboard.
 // The CI job "Wave 6 Layout Screens" runs it with the switch on. By hand: The switch is read by the close route, which this spec mocks, so it is set for realism:

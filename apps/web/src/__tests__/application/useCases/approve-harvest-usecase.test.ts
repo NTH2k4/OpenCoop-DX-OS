@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 import { ApproveHarvestUseCase } from '@/application/farm/approve-harvest-usecase'
 import { ParcelPort } from '@/domain/farm/ports/ParcelPort'

@@ -1,5 +1,5 @@
-﻿-- Copyright (c) 2026 OpenTea Developers
--- Licensed under the MIT License. See LICENSE file in the project root for full license information.
+﻿-- SPDX-License-Identifier: MIT
+-- SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 -- =============================================================================
 -- Story 7.0a: Data Backfill -- Set htx_profile_id for existing Household & Lot rows

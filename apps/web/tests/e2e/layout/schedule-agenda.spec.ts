@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 // The CI job "Wave 6 Layout Screens" runs it with the switch on. By hand: It needs a dev server started with DXOS_QUICK_NOTES=true (the switch is read on the
 // server) and a database for the session and tenant lookup, so it cannot run on a machine without one. Command:
