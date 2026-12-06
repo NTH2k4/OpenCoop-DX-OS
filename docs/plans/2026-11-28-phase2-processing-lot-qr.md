@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ2 Processing Batches, Lots from Batches, Certificates and One QR Page — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Fresh-leaf tickets go into processing batches; finished batches become dry-tea stock by grade; lots are made only from that stock; the one public QR page proves the lot's tickets, batches, withdrawal safety and real certificates.
 
 **Architecture:** Same hexagonal layout as GĐ1 (route → zod → `requireTenant` + `requireRole` + `TenantGuard` → use case → port → Prisma repository, envelope `{data}` / `{error:{code,message}}`). Money-like quantities (kg) are integer tenths. Concurrency is settled by conditional `updateMany` writes and row locks, as in S3/S4.
@@ -23,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Every new route: `withErrorHandler`, zod `.strict()`, `export const dynamic = 'force-dynamic'` when it is a GET, an entry in the `miniApp` group of `apps/web/src/application/telegram/coverage.ts`, a jest route test for each role refused.
 - Frozen paths use `labsOnly` / `isLabsEnabled()` from `apps/web/src/lib/labs.ts`; a gated route file also exports `dynamic = 'force-dynamic'` (enforced by `src/__tests__/lib/labs-routes-dynamic.test.ts`).
 - Names of people (`household_name`, `performed_by`, `master_name`) never reach the public page unless `htx_profiles.public_show_names` is true.
-- English identifiers, Vietnamese user copy with full diacritics. English Conventional Commits; commit as `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`; no `Co-Authored-By` and no AI attribution anywhere.
+- English identifiers, Vietnamese user copy with full diacritics. English Conventional Commits; commit as `git -c user.name=maiychrus25 commit`; no `Co-Authored-By` and no AI attribution anywhere.
 - Before each commit: `npx prisma generate` if the schema changed, `npx tsc --noEmit`, `npm run lint`, the touched jest suites. Before reporting: the full `npx jest --ci`.
 
 ## Review Focus

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M9: mini-app actions and business campaigns — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a mini-app declares in `app.yaml` what an agent may suggest and do in it.
 - Its suggestions become ordinary proposals that a person approves.
 - Approving runs the app's own endpoint on behalf of the approver.

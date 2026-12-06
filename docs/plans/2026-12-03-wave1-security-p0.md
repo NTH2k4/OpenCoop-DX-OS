@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Wave 1 — Pilot-blocking security and AI fixes (P0) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Close the pilot blockers F-00..F-03 from WP22-01 and the two P0 AI gaps from WP19-01 (unpriced model fail-open, prompt-fence break-out), released as Core 1.46.0.
 
 **Architecture:** Configuration-first fixes. Keycloak gets a policy-hardened realm and a generated production realm (no demo users, secret from env) used by the release overlay in `start` mode; demo stacks opt back into demo users explicitly. Two small code fixes (public QR gate, weak-PIN denylist), one SQL trigger change (audit redaction), two agent fixes (unpriced model, fence escaping).

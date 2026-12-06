@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ3 S8 Sales Linked to Lots and S9 Season Report — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:**
 - Wholesale and retail sales draw from the stock of QR-exported lots in one place, the core.
 - Trader receivables show on the director board.
@@ -33,7 +31,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - 422 with a code: `UnprocessableError`.
 - Every new route uses `withErrorHandler` and zod `.strict()`, exports `dynamic = 'force-dynamic'` when it is a GET, and gets a `miniApp` entry in `apps/web/src/application/telegram/coverage.ts`. Routes `/api/internal/apps/*` get no coverage entry, matching the other internal routes.
 - No new dependency (tea-shop calls the core with Python's `urllib.request`).
-- English identifiers, Vietnamese copy. Commit with `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`, English Conventional Commits, no AI attribution.
+- English identifiers, Vietnamese copy. Commit with `git -c user.name=maiychrus25 commit`, English Conventional Commits, no AI attribution.
 - Before reporting: `npx tsc --noEmit --incremental false`, `npm run lint`, full `npx jest --ci`; tea-shop: `python -m pytest tests -q -W error` in `miniapps/tea-shop`.
 
 ## Review Focus

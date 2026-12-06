@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Mini-app Store Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A cooperative's manager installs and removes mini-apps for their own HTX from an App Store page; the plan also ships three business mini-apps: `leaf-purchase`, `tea-shop` and `farm-supply`.
 
 **Architecture:**
@@ -32,7 +30,7 @@ Jobs B, C and D change files only under their own `miniapps/<id>/`. Shared files
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>` (`git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`); no Co-Authored-By trailer; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25` (`git -c user.name=maiychrus25 commit`); no Co-Authored-By trailer; no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print `docker/.env.local` or the repo-root `.env.local`. Never delete `docker_*` volumes. Full-stack rounds use `COMPOSE_PROJECT_NAME=dxos-clean`.
 - Pin every dependency exactly. Mini-apps reuse the `miniapps/tea-tour` pins and add no new package.

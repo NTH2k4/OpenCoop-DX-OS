@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Tier 1c — Data & Events Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ingest sensor data over authenticated MQTT, age it from PostgreSQL to verified Parquet with lineage and quality records, expose an in-house LLM through the gateway, and fix deploy issues #15 and #17, without changing application code in `apps/web`.
 
 **Architecture:** One new Python image `dxos-dataops` runs as two containers (`ingest`, `lifecycle`) plus a demo-only simulator, following the `dxos-scanner` pattern. Mosquitto enforces per-HTX topic isolation; a `telemetry` schema holds hot data and lineage; Parquet files live in the `dxos-lake` bucket. Ollama sits behind a single allow-listed APISIX route.
@@ -18,7 +16,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 - Do not modify tracked files under `apps/web/`. The only new files there are `apps/web/prisma/Dockerfile`, `database-url.js`, `.dockerignore` (Task 1).
 - New files carry `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
 - Use the exact versions from **Tech Stack**. No `latest` tags.
 - Python tests run from `platform/dataops/` (`cd platform/dataops && python -m pytest tests -q -W error`), inside `python:3.12.15-slim-bookworm` on a host without Python 3.12. Never run pytest from the repo root: `platform/` shadows the stdlib module.
 - `DXOS_MQTT_DEVICES` and `DXOS_MQTT_INGEST_PASSWORD` reach containers through `env_file: .env.local`, not compose interpolation (issue #8). Same exposure as Hasura today, tracked by #16.

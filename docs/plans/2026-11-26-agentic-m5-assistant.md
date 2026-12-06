@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M5: Telegram chat assistant — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a linked farmer, officer or manager uses the bot as an assistant in a private chat. They can:
 - use a button menu, typed commands or free Vietnamese text, and send photos and a location;
 - read answers that come from the web's own use cases, with the asker's rights;

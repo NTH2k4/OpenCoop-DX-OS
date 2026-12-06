@@ -33,7 +33,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - G2 The staff-app contract is byte-for-byte unchanged: `GET /api/internal/staff/tasks`, `POST /api/internal/staff/tasks/{proposal_id}/ack`, `PUT .../roster`, `POST .../attendance`. The staff-app part of `platform/tests/smoke-staff.sh` (including lines 130-131, title "Hái chè thửa P-TC-910") must pass unedited.
 - G3 The core learns no new sector. Tea knowledge stays behind the `tea-core` pack. Other sectors come only through plugin manifests.
 - G4 `staff.task.create` keeps `risk: 'medium'`, `approverRoles: ['manager']`, `editableFields` and `repeatAfterHours: 24`. `strategy.adopt` is unchanged.
-- G5 English identifiers, Vietnamese user copy, an SPDX header on every new file, small English Conventional Commits made with `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`. No Co-Authored-By, no AI line.
+- G5 English identifiers, Vietnamese user copy, an SPDX header on every new file, small English Conventional Commits made with `git -c user.name=maiychrus25 commit`. No Co-Authored-By, no AI line.
 - G6 Implementers:
   - never run `git stash`, `./dxos` or `make`;
   - never touch `/Users/maiychrus/OpenTea-DX-OS`, the `docker` compose project, or `docker_*` volumes and containers;

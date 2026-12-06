@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M14: MCP for outside agents, the lot verification line, the public benchmark — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** three outward-facing parts of the agentic layer.
 1. A person connects any MCP client (Claude Desktop, Claude Code, Codex or another) with their own Keycloak account. The client gets the assistant's read tools and exactly one write tool, "create a proposal". The person still confirms every proposal on the web or Telegram (test 38).
 2. The public lot trace page shows `AI đề xuất, <vai trò> đã duyệt ngày …, kiểm chứng trong sổ audit` only when the decision is in an intact audit chain and the evidence hash matches (test 39).

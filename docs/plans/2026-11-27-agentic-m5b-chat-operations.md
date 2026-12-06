@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M5 follow-up (issue #80): the remaining Telegram chat operations — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** every row of the two "in chat" groups of `apps/web/src/application/telegram/coverage.ts` is answered in chat.
 - Each `chatRead` row has a read tool.
 - Each `chatConfirm` row has an action that ends in a confirmation card.

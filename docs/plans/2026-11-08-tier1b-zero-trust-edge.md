@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Tier 1b — Zero-Trust Edge Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Quarantine malicious user uploads automatically and keep a tamper-evident audit log of business-table changes, without changing `apps/web`.
 
 **Architecture:** An `audit` schema in Postgres holds an append-only, SHA-256 hash-chained `audit.events` table fed by row triggers on 9 business tables, plus `audit.file_scans`. A new team-written service `dxos-scanner` (Python) polls the S3 buckets every 5 s, streams new objects to ClamAV `clamd`, and moves infected/unscannable objects to `dxos-quarantine`, recording each decision in the audit schema.
@@ -18,7 +16,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 - Do not modify tracked files under `apps/web/`.
 - New files: `SPDX-License-Identifier: MIT` + `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
 - Pinned versions exactly: `clamav/clamav-debian:1.4.6`, `python:3.12.15-slim-bookworm`, `minio==7.2.20`, `psycopg[binary]==3.3.6`, `pytest==9.1.1` (dev only).
 - Audited tables exactly: `htx_profiles`, `households`, `parcels`, `parcel_crop_cycles`, `journal_entries`, `journal_activities`, `lots`, `lot_parcels`, `disease_reports`.
 - Scanner defaults: `DXOS_SCAN_BUCKETS=agrimarket-docs,agrimarket-private`, `DXOS_QUARANTINE_BUCKET=dxos-quarantine`, `DXOS_SCAN_INTERVAL_SECONDS=5`, clamd `StreamMaxLength 50M`.

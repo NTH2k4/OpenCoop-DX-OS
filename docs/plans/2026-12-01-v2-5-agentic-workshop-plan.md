@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # OpenCoop DX-OS v2.5 Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans task-by-task. Steps use checkbox (`- [ ]`) syntax.
-
 **Goal:** Deliver Step 0 (`PR #184` dragon-fruit events) and Batch 1 of OpenCoop DX-OS v2.5 (Anthropic-compatible primary provider, `platform.chat_sessions` / `platform.chat_messages` with rolling summaries, and multi-turn conversational intake v2 on Telegram & Zalo), laying the session seam for Batches 2–4.
 
 **Architecture:** Place conversation memory and channel normalization in Core (`apps/web` + `dxos-agent`) via idempotent SQL tables (`08-agent.sql`, `09-telegram.sql`) and raw parameterized `$queryRaw` repositories (preserving the Prisma core-model access ratchet), normalize `ANTHROPIC_BASE_URL` with `"stream": false` in `AnthropicProvider`, and fall back from fast deterministic slot matching to A7 conversational merging on plugin intake flows.

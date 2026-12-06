@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # v1.25.0 — OLP 2026 Championship Upgrades (Smart Workflow, Lineage Recall, HPDI Telemetry & Open Standards) — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Deliver five surgical, zero-new-container upgrades on top of `v1.24.0` that eliminate remaining Agentic/UX workflow friction and add verifiable lineage recall, live 0–100 H-P-D-I maturity telemetry, GS1/NGSI-LD open standards, and MQTT batch roasting thermal verification for the OLP 2026 national open-source finals.
 
 **Architecture:** All five upgrades build strictly inside existing Hexagonal boundaries (`apps/web/src/{domain,application,infrastructure,app}` and `platform/dataops`) with zero new Docker containers and zero new third-party npm/pip dependencies. Live cooperative AI Q&A, lineage traversal, HPDI scoring, and roasting-curve evaluation live as pure TypeScript domain functions backed by thin Prisma/Postgres read ports; cryptographic evidence bundles use Node's built-in `node:crypto` Ed25519 primitives; workshop thermal readings extend the existing `mosquitto` -> `dxos-ingest` -> `dxos-lifecycle` Parquet pipeline.

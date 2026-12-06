@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M10: staff tasks A8 — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** every morning, agent A8 proposes work for the cooperative's staff (`staff.task.create`), with a suggested assignee, from what the other agents found.
 - A manager approves the proposal on the web or Telegram.
 - The staff desktop app pulls approved tasks from the core every minute, creates them in its own database, and reports the new task id. The proposal is then `executed`.

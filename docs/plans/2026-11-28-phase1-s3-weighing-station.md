@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Phase 1 S3 — Daily Leaf Price and Weighing Station Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The cooperative head publishes today's leaf price per grade in one tap. The accountant writes fresh-leaf tickets tied to household, parcel and flush. The server refuses any ticket for a parcel inside its withdrawal period.
 
 **Architecture:** Track BE (Sonnet) and track FE (Codex) run in parallel in separate worktrees. BE implements the API contract below and FE codes against it with mocked `fetch`. Both branch from `feat/phase1-value-chain` after S1 and S2 have merged.

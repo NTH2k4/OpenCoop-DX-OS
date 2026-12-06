@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # OpenCoop DX-OS v2.0 Phase 3 (Agentic Workshop: policy, low-risk autopilot, event workers, multimodal intake, two-way Zalo) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Close the DoD loop "Tin nhắn/Ảnh/MQTT → AI tạo Draft → Guardrails → Duyệt 1 chạm → Ghi DB Plugin + Audit SHA-256 + Phản hồi Zalo" for the shrimp cooperative `ST`, with one policy module in front of every decision, a low-risk-only autopilot out of labs, and `TC` unchanged.
 
 **Architecture:**
@@ -73,7 +71,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - `X-DXOS-Requested-At`: ISO 8601 UTC ending in `Z`.
   - Trusted only next to `azp = dxos-apps-actor`; stripped by the gateway on every route except actor and check routes.
 - **G8. Isolation.** Every read, event and call is scoped by `htx_code`. A worker's `on` may name only `telemetry.reading.threshold_crossed` (delivered only for the app's own asset kinds) and `app.<own id>.*`.
-- **G9. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25 <ninhkhuongpl7@gmail.com>`, English Conventional Commits, no AI attribution.
+- **G9. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25`, English Conventional Commits, no AI attribution.
 - **G10. Owner's machine.**
   - One heavy run at a time.
   - Throwaway containers get a unique name, bind `127.0.0.1`, and are removed with `docker rm -f -v`.

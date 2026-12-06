@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Sổ tự tạo (Custom Books) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A cooperative manager builds a record-keeping app ("sổ") on the web without code, from a template or from scratch; it then appears in the menu of the roles allowed to use it and works like any mini-app (entry, list, summary, CSV, print, optional approval).
 
 **Architecture:** One generic mini-app `custom-books` hosts every user-made book of every cooperative (definitions and records as JSONB in its own schema). A new generic manifest key `feed` lets any mini-app publish per-user "sub-apps"; the web app fetches it with the user's token, validates it, and shows the entries in the sidebar and in the App Store. No JavaScript in mini-app pages: the book designer is a set of server-rendered forms.
@@ -16,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>` (`git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`); no Co-Authored-By trailer; no mention of any AI tool; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25` (`git -c user.name=maiychrus25 commit`); no Co-Authored-By trailer; no mention of any AI tool; no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print `docker/.env.local` or the repo-root `.env.local`. Never delete `docker_*` volumes. Never run `docker compose up` by hand: only `make …` and `./dxos …`. Full-stack rounds use `COMPOSE_PROJECT_NAME=dxos-clean`.
 - No new dependency. No JavaScript, no inline `style` attributes in mini-app pages; the CSP of `/apps/` does not change.

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # HTX Dashboard Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A read-only mini-app `htx-dashboard` that gives a cooperative manager one overall, monitoring view of the cooperative: scale, production, lots, crop health, sensors with a per-parcel digital twin, data lifecycle, and what needs attention.
 
 **Architecture:** A stateless FastAPI + Jinja2 mini-app without a database. Every figure comes from the core through Hasura with the viewer's token (`core_client`), is computed by pure functions (`metrics`), and is rendered server-side with the shared kit plus SVG line charts. One shared, read-only platform change: the view `telemetry.sensor_daily` tracked by Hasura.
@@ -16,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>`; no trailer; no mention of any AI tool; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25`; no trailer; no mention of any AI tool; no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print any `.env*` file. Never delete `docker_*` volumes. Never touch the owner's running stack; a full stack runs only in Task I, with `COMPOSE_PROJECT_NAME=dxos-clean`.
 - No JavaScript, no inline `style` attributes, no cookies in the app's pages. No new dependency. The app has no database and writes nothing.

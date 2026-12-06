@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M7: daily campaign A9 and outcome tracking — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** every morning, agent A9 turns the cooperative's open proposals into one daily campaign.
 - The campaign is a list of at most 15 actions, each with a measurable goal, ordered by fixed rules.
 - At 06:00 managers get it on Telegram and in the web inbox. They approve the whole campaign, approve items one by one, or drop it.

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # v1.24.0 — OLP 2026 & Pilot Polish — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** Bring the public face of the project up to v1.23, without new business features:
 - the OSI-first README and site;
 - a closed demo dataset for HTX Tân Cương (TC) with five demo accounts;
@@ -26,7 +24,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   `n8n` (Sustainable Use License, fair-code, not OSI) and the Groq, OpenAI and Anthropic APIs are **optional HTTP integrations** that are never required.
 - **Mini-apps advertised:** `tea-shop` 0.4.0 (draws lot stock through the Core Action API), `tea-tour` 0.2.0, `custom-books` 0.3.0, `hello` 0.1.0. `leaf-purchase`, `farm-supply` and `htx-dashboard` are frozen and not advertised; they stay in the repo.
 - **Roles:** `platform_admin`, `manager`, `accountant`, `officer`, `farmer`, with role switching for a person who holds several roles.
-- **Commits:** identity maiychrus25 / ninhkhuongpl7@gmail.com, English Conventional Commits, no AI attribution. Vietnamese only in user-facing copy and Vietnamese docs.
+- **Commits:** identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution. Vietnamese only in user-facing copy and Vietnamese docs.
 
 ## Tracks
 

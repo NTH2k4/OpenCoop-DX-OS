@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Phase 0 Trust Cleanup Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make OpenTea DX-OS honest before real tea cooperatives use it. Remove every fake screen and every fake data source, close the known tenant and security holes, keep food-safety and money decisions human-only, freeze the out-of-scope features behind one switch, and replace rice wording with tea wording.
 
 **Architecture:**
@@ -31,7 +29,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - **Assets:** delete a static file under `apps/web/public` only when `grep -r` finds no remaining reference outside tests.
 - **Migrations:** additive only, except the listed `market_data` deletions. Never run a migration against the owner's stack (compose project `docker`).
 - **Commits:**
-  - Small Conventional Commits in English, as `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`.
+  - Small Conventional Commits in English, as `git -c user.name=maiychrus25 commit`.
   - No `Co-Authored-By` line and no AI mention.
   - Chain test, commit and push with `&&`.
 - **Shared docs:** tracks A to D do not edit `CHANGELOG.md` or anything in `docs/`. Task E owns them.

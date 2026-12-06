@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # App Store Detail, Preview, Progress and History Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** A manager can read what a mini-app does and what installing it adds, watch the install step by step, open the app when it is ready, filter the store and see who installed or removed what.
 
 **Architecture:** Everything shown comes from an optional `store` block of `app.yaml`, synced by the CLI into `platform.app_catalog` (text as jsonb, screenshots as bytes in their own table). The host worker reports the install phase into `platform.app_requests.phase`. The web app reads these tables through the existing store repository and adds a detail page, filters and a history view.
@@ -16,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- English-only identifiers; English Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>` (`git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`); no Co-Authored-By trailer; no mention of any AI tool; no push.
+- English-only identifiers; English Conventional Commits; author `maiychrus25` (`git -c user.name=maiychrus25 commit`); no Co-Authored-By trailer; no mention of any AI tool; no push.
 - SPDX header (`MIT`, `2026 OpenTea Developers`) on every new text file.
 - Never read or print `docker/.env.local` or the repo-root `.env.local`. Never delete `docker_*` volumes. Full-stack rounds use `COMPOSE_PROJECT_NAME=dxos-clean`.
 - No new dependency in the CLI, the web app or the mini-apps. Image type is detected from magic bytes, not with an image library.

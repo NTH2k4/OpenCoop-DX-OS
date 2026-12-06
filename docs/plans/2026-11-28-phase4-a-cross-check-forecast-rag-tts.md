@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ4-A Cross-check Agent, Yield Forecast, PDF RAG and Farmer TTS — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:**
 - Rule-based alerts on real operating data reach officers and heads for review: pesticide advanced but no spraying, leaf weighed above the area norm.
 - The workshop sees a 14-day fresh/dry forecast.
@@ -48,7 +46,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - Hasura: `platform/hasura/metadata/databases/default/tables/public_parcels.yaml`;
   - chatbot: `apps/web/src/application/chatbot/ChatbotUseCase.ts`;
   - TTS: `apps/web/src/app/api/tts/route.ts`, `ListenBulletinButton.tsx`.
-- Commits: identity maiychrus25 / ninhkhuongpl7@gmail.com, English Conventional Commits, no AI attribution. Before reporting run tsc, lint, full jest, `platform/agent` pytest and `platform/tests` pytest.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits, no AI attribution. Before reporting run tsc, lint, full jest, `platform/agent` pytest and `platform/tests` pytest.
 
 ## Review Focus
 

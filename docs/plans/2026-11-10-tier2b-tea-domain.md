@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Tier 2b — Tea Domain Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Turn the app into a tea-cooperative product: a tea leaf disease model trained on CC BY 4.0 data, multi-round tea harvests, tea demo data and accounts, a working journal photo upload, and a tokenised light/dark design.
 
 **Architecture:** A reproducible training script in `ai-models/tea/` produces a second Keras model that `apps/disease-api` serves next to the existing one, selected by the parcel's crop. Web changes stay inside the existing ports, use cases and routes. Design tokens in `globals.css` drive both themes, and a test blocks hard-coded colours.
@@ -18,7 +16,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 - Do not touch existing migrations. No new npm dependencies. New Python dependencies only in `apps/disease-api/requirements*.txt` and `ai-models/tea/requirements.txt`, all pinned exactly.
 - New files carry `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; no `Co-Authored-By`; never push without owner approval.
 - User-facing copy is Vietnamese. Product name is exactly `OpenTea DX-OS`.
 - Datasets are never committed. Credit every dataset in `ai-models/ATTRIBUTION.md` with authors, title, DOI and `CC BY 4.0`.
 - Values from the spec: confidence threshold default `0.6`; stop and report to the owner if overall test accuracy is below `0.80`; upload content types `image/jpeg`, `image/png`, `image/webp`; upload URL lifetime `900` seconds; journal photo key `para/<htxCode>/Areas/Journal/<yyyy>/<uuid>-<safe name>`; season label `Lứa <n>/<year>`; demo HTXs `TC` (Tân Cương) and `LB` (La Bằng).

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M11: season strategy A11 and `strategy.adopt` — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** at the start of each quarter, agent A11 drafts the cooperative's season plan:
 - measurable goals set from last year's same quarter;
 - priorities and development initiatives in Vietnamese.

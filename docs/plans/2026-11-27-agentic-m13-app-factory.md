@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M13: mini-app factory A12 — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a manager writes "cần app theo dõi kho phân bón" on Telegram or the web. Agent A12 takes the cheapest path that does the job:
 1. enable an app the store already has;
 2. propose a Sổ tự tạo book;

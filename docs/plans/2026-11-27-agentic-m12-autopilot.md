@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M12: autonomous mode — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a manager can switch a cooperative to autonomous mode.
 - Agent proposals of the allowed kinds then run without a person's approval, after a blocking window in which anyone may block them.
 - People supervise: reports, a Block button, and `/dung` to stop at once.
