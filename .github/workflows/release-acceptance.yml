@@ -696,9 +696,9 @@ jobs:
 
   # Condition 4.5 (WP06): the published release must run from its downloaded bundle, outside any source checkout. Pull mode only; the job has
   # no actions/checkout on purpose. It downloads the release assets, checks them against the release's own SHA256SUMS, unpacks the deployment bundle
-  # under RUNNER_TEMP and starts it with the published images, with the commands a first deployment of the package uses. Known gap, not fixed here:
-  # ./dxos and the dxos-cli compose service need a source checkout, so this proves that the Core and the web run from the bundle, not that
-  # mini-apps can be installed from it.
+  # under RUNNER_TEMP and starts it with the published images, with the commands a first deployment of the package uses. From 2.0.2 the bundle
+  # also ships ./dxos and miniapps/, and a step validates a mini-app with them; the bundle of 2.0.1 and older has no ./dxos, and that step
+  # is then skipped with a notice. Installing a mini-app on this stack is not run here.
   bundle-outside-source:
     name: Run the published release from its downloaded bundle (no checkout)
     needs: prepare
@@ -822,6 +822,23 @@ jobs:
           } >> "$RUNNER_TEMP/proof.md"
           if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then echo "::error::the bundle folder is inside a git work tree"; exit 1; fi
 
+      # The bundle of 2.0.2 and later ships ./dxos and miniapps/: validate a mini-app with them, from the bundle folder. dxos-cli is built from
+      # the bundle's own platform/cli (needs the network for pip). A bundle without ./dxos (2.0.1 and older) is reported as skipped on the
+      # log and in the summary, never as a pass; a bundle with ./dxos that fails the validation fails the job.
+      - name: Run ./dxos from the bundle folder
+        shell: bash
+        run: |
+          cd "$BUNDLE_DIR"
+          if [ ! -f dxos ]; then
+            echo "::notice::the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.0.2): ./dxos validate is skipped"
+            echo "- ./dxos validate miniapps/hello: SKIPPED, the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.0.2)" >> "$RUNNER_TEMP/proof.md"
+            exit 0
+          fi
+          set -o pipefail
+          ./dxos validate miniapps/hello | tee "$RUNNER_TEMP/dxos-validate.txt"
+          grep -qF "miniapps/hello: hợp lệ" "$RUNNER_TEMP/dxos-validate.txt"  # the CLI prints the path it has inside the container, /repo/miniapps/hello
+          echo "- ./dxos validate miniapps/hello from the bundle folder: valid (dxos-cli built from the bundle's platform/cli)" >> "$RUNNER_TEMP/proof.md"
+
       # The probe script ships in the bundle (platform/tests, whole directory) and needs only docker/.env.local, curl, jq and python3 (its totp helper
       # sits beside it), so it runs from the unpacked folder: the strongest proof.
       - name: Run the bundle's own release-acceptance.sh
@@ -841,7 +858,6 @@ jobs:
           {
             cat "$RUNNER_TEMP/proof.md" 2>/dev/null || echo "## no proof lines were written"
             echo "- probe lines of the bundle script: ${PASS:-0} PASS, ${FAIL:-0} FAIL"
-            echo "- known gap: \`./dxos\` and the \`dxos-cli\` service need a source checkout, so this proves that the Core and the web run from the bundle, not that mini-apps can be installed from it"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Collect compose logs
