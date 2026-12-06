@@ -2,7 +2,7 @@
 
 ## Cam kết của chúng tôi
 
-Là những người đóng góp và duy trì dự án **DX-AgriMarket**, chúng tôi cam kết tạo ra một cộng đồng cởi mở, thân thiện và không phân biệt đối xử. Chúng tôi cam kết rằng việc tham gia vào dự án sẽ là một trải nghiệm tích cực cho tất cả mọi người, bất kể tuổi tác, giới tính, bản dạng và biểu hiện giới tính, khuyết tật, ngoại hình, dân tộc, quốc tịch, kinh nghiệm, trình độ giáo dục, tình trạng kinh tế xã hội, hoặc tôn giáo.
+Là những người đóng góp và duy trì dự án **OpenCoop DX-OS**, chúng tôi cam kết tạo ra một cộng đồng cởi mở, thân thiện và không phân biệt đối xử. Chúng tôi cam kết rằng việc tham gia vào dự án sẽ là một trải nghiệm tích cực cho tất cả mọi người, bất kể tuổi tác, giới tính, bản dạng và biểu hiện giới tính, khuyết tật, ngoại hình, dân tộc, quốc tịch, kinh nghiệm, trình độ giáo dục, tình trạng kinh tế xã hội, hoặc tôn giáo.
 
 ---
 
@@ -50,7 +50,7 @@ Tiêu chuẩn Đạo đức này áp dụng trong tất cả các không gian c�
 
 Các trường hợp vi phạm Tiêu chuẩn Đạo đức có thể được báo cáo bằng cách liên hệ người quản lý dự án qua:
 
-- **Nhóm phụ trách**: OpenTea Developers
+- **Nhóm phụ trách**: OpenCoop Developers
 - **GitHub Issue**: Tạo issue với label `conduct-report` (sẽ được xử lý bảo mật).
 
 Tất cả các báo cáo sẽ được xem xét và điều tra kịp thời, công bằng. Người quản lý dự án cam kết bảo mật danh tính của người báo cáo.
@@ -68,10 +68,10 @@ Tất cả các báo cáo sẽ được xem xét và điều tra kịp thời, c
 
 ## 5. Ghi nhận
 
-Tiêu chuẩn Đạo đức này được tham khảo và điều chỉnh từ [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), phù hợp với bối cảnh dự án DX-AgriMarket — một hệ thống quản trị nông nghiệp số phục vụ các Hợp tác xã (HTX) tại Việt Nam.
+Tiêu chuẩn Đạo đức này được tham khảo và điều chỉnh từ [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), phù hợp với bối cảnh dự án OpenCoop DX-OS — một hệ điều hành chuyển đổi số mã nguồn mở phục vụ các Hợp tác xã (HTX) tại Việt Nam.
 
 ---
 
-**Dự án:** DX-AgriMarket — Hệ điều hành số Nông nghiệp  
+**Dự án:** OpenCoop DX-OS — Hệ điều hành chuyển đổi số mã nguồn mở đa hợp tác xã  
 **Giấy phép:** MIT License  
 **Copyright (c) 2026 OpenTea Developers**

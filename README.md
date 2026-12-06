@@ -80,6 +80,8 @@ OpenCoop DX-OS là hệ điều hành chuyển đổi số mã nguồn mở (**M
 
 ![Mô hình 3 tầng OpenCoop DX-OS](./docs/diagrams/platform-layers.svg)
 
+**Giao diện Workspace OS.** Giao diện web là một "hệ điều hành màn hình": màn khoá, Dock, trình khởi chạy, tìm kiếm nhanh và cửa sổ ứng dụng cho từng vai trò, nằm ở `apps/web/src/components/layout/WorkspaceShell/` và được các trang `/manager`, `/officer`, `/accountant`, `/farmer` dùng qua `AppShell`. Phạm vi và các điểm móc vào Lõi được mô tả trong [docs/workspace-layer.md](./docs/workspace-layer.md); quyết định tổ chức mã ở [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (một phần đã được thay thế, xem ghi chú cuối ADR).
+
 > 📋 **Dành cho Giám khảo OLP PMNM 2026:** Xem đối chiếu đầy đủ **6 tiêu chí PoF (50 điểm)**, **4 lệnh kiểm chứng 4 nguyên lý**, **giấy phép OSI vs tùy chọn** tại [`docs/judging-guide.md`](./docs/judging-guide.md) và kịch bản trình diễn + Q&A tại [`docs/demo-and-qa.md`](./docs/demo-and-qa.md).
 
 ## 🌱 Vì sao mã nguồn mở
@@ -237,21 +239,24 @@ Tài sản chưa đăng ký thì số đo vào `telemetry.ingest_rejects`. Nhậ
 
 ## 🧩 Mini-app
 
-Mini-app là app cài thêm qua `app.yaml` và `./dxos`, không sửa lõi. Bản đang được quảng bá trong v1.24.0:
+Mini-app là app cài thêm qua `app.yaml` và `./dxos`, không sửa lõi. Phiên bản dưới đây là số trong `miniapps/<id>/app.yaml` của cây mã này (danh sách đầy đủ: `ls miniapps/*/app.yaml`):
 
 | App | Phiên bản | Việc làm |
 | --- | --- | --- |
-| `tea-shop` (Cửa hàng chè) | 0.4.1 | Bán lẻ; lấy hàng từ tồn kho lô qua Core Action API |
+| `tea-shop` (Cửa hàng chè) | 0.5.0 | Bán lẻ; lấy hàng từ tồn kho lô qua Core Action API |
 | `tea-tour` (Đặt tour đồi chè) | 0.2.1 | Tour và đặt chỗ trên đồi chè |
 | `custom-books` (Sổ tự tạo) | 0.3.0 | Sổ ghi chép trưởng HTX tự tạo từ mẫu, không cần lập trình |
-| `lychee-orchard` (Vải thiều xuất khẩu) | 0.1.0 | Plugin Go ngành thứ tư: khối vườn, danh mục thuốc, nhật ký phun, khoá thời gian cách ly khi ghi lô thu hoạch (chạy dưới khoá dòng khối vườn) và lô xuất khẩu có hồ sơ chiếu xạ cho Hoa Kỳ và Úc; HTX mẫu `LN` (`make demo-seed-lychee`); bật theo HTX |
-| `rice-coop` (Lúa gạo) | 0.1.0 | Plugin Go ngành thứ năm: thửa ruộng (lúa thuần hoặc luân canh lúa–tôm), vụ và lịch sáu mốc thời vụ, nhật ký vật tư, mực nước AWD mỗi thửa một số đo mỗi ngày kèm ảnh ống đo làm bằng chứng không sửa được (kiểm toán `AWD_RECORDED`), lô thu hoạch; HTX mẫu `MX` (`make demo-seed-rice`); bật theo HTX |
+| `lychee-orchard` (Vải thiều xuất khẩu) | 0.2.0 | Plugin Go ngành thứ tư: khối vườn, danh mục thuốc, nhật ký phun, khoá thời gian cách ly khi ghi lô thu hoạch (chạy dưới khoá dòng khối vườn) và lô xuất khẩu có hồ sơ chiếu xạ cho Hoa Kỳ và Úc; HTX mẫu `LN` (`make demo-seed-lychee`); bật theo HTX |
+| `rice-coop` (Lúa gạo) | 0.2.0 | Plugin Go ngành thứ năm: thửa ruộng (lúa thuần hoặc luân canh lúa–tôm), vụ và lịch sáu mốc thời vụ, nhật ký vật tư, mực nước AWD mỗi thửa một số đo mỗi ngày kèm ảnh ống đo làm bằng chứng không sửa được (kiểm toán `AWD_RECORDED`), lô thu hoạch; HTX mẫu `MX` (`make demo-seed-rice`); bật theo HTX |
 | `hello` (Xin chào) | 0.1.0 | App mẫu tối giản để bắt đầu |
 | `hello-node` (Xin chào, Node.js) | 0.2.0 | App mẫu bằng Node.js cho người không dùng Python |
-| `shrimp-farm` (Nuôi tôm) | 0.7.0 | Plugin Go đầu tiên và ngành thứ hai: tuyến kênh, lịch thả, trại giống và lô giống có giấy kiểm dịch, nhật ký ao, báo bệnh, bán chung, nhật ký cho ăn (cả bằng một câu nhắn Telegram, người duyệt bấm một chạm), lô thu hoạch có trang truy xuất công khai, worker báo oxy thấp; chỉ bật cho HTX tôm (`ST`) |
-| `dragon-fruit` (HTX Thanh long) | 0.1.0 | Plugin Go ngành thứ ba: vườn và số trụ, nhiều đợt hoa chồng nhau, chong đèn, thị trường xuất khẩu, mã vùng trồng (PUC) và cơ sở đóng gói (PHC) có chứng nhận qua kho tệp của lõi; bật theo HTX (`BT`) |
-| `coop-finance` (Mua chung và cho vay nội bộ) | 0.1.0 | Plugin Go ngang cho mọi HTX: mua chung vật tư có so giá và cho vay nội bộ theo trần vốn |
-| `coop-ledger` (Sổ cái và quyết toán HTX) | 0.1.0 | Plugin Go ngang cho mọi HTX: sổ cái tách giao dịch nội bộ và bên ngoài, quyết toán vụ, phân phối thu nhập cuối năm |
+| `shrimp-farm` (Nuôi tôm) | 0.8.0 | Plugin Go đầu tiên và ngành thứ hai: tuyến kênh, lịch thả, trại giống và lô giống có giấy kiểm dịch, nhật ký ao, báo bệnh, bán chung, nhật ký cho ăn (cả bằng một câu nhắn Telegram, người duyệt bấm một chạm), lô thu hoạch có trang truy xuất công khai, worker báo oxy thấp; chỉ bật cho HTX tôm (`ST`) |
+| `dragon-fruit` (HTX Thanh long) | 0.3.0 | Plugin Go ngành thứ ba: vườn và số trụ, nhiều đợt hoa chồng nhau, chong đèn, thị trường xuất khẩu, mã vùng trồng (PUC) và cơ sở đóng gói (PHC) có chứng nhận qua kho tệp của lõi; bật theo HTX (`BT`) |
+| `coop-finance` (Mua chung và cho vay nội bộ) | 0.2.0 | Plugin Go ngang cho mọi HTX: mua chung vật tư có so giá và cho vay nội bộ theo trần vốn |
+| `coop-ledger` (Sổ cái và quyết toán HTX) | 0.3.0 | Plugin Go ngang cho mọi HTX: sổ cái tách giao dịch nội bộ và bên ngoài, quyết toán vụ, phân phối thu nhập cuối năm |
+| `ocop-dossier`, `tea-cupping`, `workshop-hygiene` | 0.4.1 · 0.3.1 · 0.1.1 | Ba plugin của ngành chè: hồ sơ OCOP, sổ thử nếm trà, sổ vệ sinh xưởng |
+| `org-hrm` (Nhân sự và phòng ban) | 0.1.0 | Plugin dùng chung cho tổ chức: phòng ban, danh bạ nhân sự, hồ sơ cá nhân |
+| `org-erp` (Tài sản tổ chức) | 0.1.0 | Plugin dùng chung cho tổ chức: đăng ký tài sản cố định, tra cứu tài sản được bàn giao, tem QR kiểm kê công khai |
 
 Các app `leaf-purchase`, `farm-supply`, `htx-dashboard` và `hub-mobile` đã đóng băng: vẫn nằm trong repo, không được quảng bá, và kho app ẩn chúng khi `DXOS_LABS` tắt. Nghiệp vụ của ba app đầu đã chuyển vào lõi; `hub-mobile` là trang tải app điện thoại, cũng đang đóng băng.
 
@@ -501,10 +506,17 @@ cd apps/web
 npm run check        # schema → ESLint → TypeScript → contract test → build
 npm test             # unit test (Jest)
 npm run test:e2e     # end-to-end (Playwright)
+cd ../..             # về thư mục gốc của repo cho các lệnh dưới đây
 
 make platform-smoke  # kiểm tra nền tảng trên stack đang chạy
 make apps-smoke      # kiểm tra mini-app đã cài (sau npm run seed)
+
+pip install -r platform/cli/requirements-dev.txt && python -m pytest platform/tests -q   # kiểm thử platform, không cần stack
+bash scripts/validate-structure.sh && python3 scripts/check-doc-links.py                # cấu trúc tài liệu, liên kết tương đối
+python3 scripts/check-dependencies-doc.py                                                 # DEPENDENCIES.md khớp manifest
 ```
+
+`make test` chạy Jest và `make lint` chạy ESLint cùng `actionlint` và vài script Python (xem `Makefile`) trên máy; chúng cần Node.js 20+, `actionlint` và `python3` (Python 3.11+ cho `pytest`).
 
 Mọi Pull Request vào `main` đi qua **CI Quality Gate** trên GitHub Actions: lint, type-check, unit test, smoke trình duyệt, production build và smoke Docker Compose. Chiến lược chi tiết: [docs/testing-strategy.md](./docs/testing-strategy.md).
 
@@ -547,6 +559,8 @@ OpenCoop-DX-OS/
 - 📝 **[Deviation register](./docs/deviation-register.md)** — các sai lệch kỹ thuật đã ghi nhận.
 - 🤝 **[Lớp AI vận hành có người duyệt](./docs/specs/2026-11-23-agentic-layer-design.md)** — agent đề xuất, người duyệt, bằng chứng SHA-256.
 - 🎨 **[DESIGN.md](./DESIGN.md)** — hệ thiết kế giao diện.
+- 🖥️ **[Workspace OS](./docs/workspace-layer.md)** — lớp giao diện Workspace: phạm vi, mã chỉ có ở lớp này và điểm móc vào Lõi.
+- ⚖️ **[Thông báo bên thứ ba](./THIRD_PARTY_NOTICES.md)** — những gì kho mang mà dự án không viết, nguồn và giấy phép.
 
 ## 🐛 Báo lỗi và đóng góp
 
@@ -561,7 +575,8 @@ OpenCoop-DX-OS/
 - Repo đạt chuẩn [REUSE 3.3](https://reuse.software/): mọi tệp có thông tin bản quyền và giấy phép (header SPDX, hoặc `REUSE.toml` cho tệp không ghi được header), văn bản giấy phép nằm trong `LICENSES/`. CI chạy `reuse lint` và quét bí mật bằng gitleaks trên toàn bộ lịch sử.
 - Các thành phần lõi đều có giấy phép OSI (MIT, Apache-2.0, PostgreSQL License, BSD, GPL): PostgreSQL với PostGIS và pgvector, Keycloak, APISIX, Hasura, SeaweedFS, Ollama với `qwen2.5:0.5b`, Piper, whisper.cpp, và các dịch vụ `dxos-agent`, `dxos-telegram`, `dxos-zalo`.
 - **Không phải OSI và không bắt buộc:** n8n (Sustainable Use License). Groq, OpenAI và Anthropic là tích hợp HTTP tuỳ chọn, cần khoá API riêng.
-- Giấy phép từng gói, kèm phiên bản: [DEPENDENCIES.md](./DEPENDENCIES.md).
+- Giấy phép từng gói, kèm phiên bản: [DEPENDENCIES.md](./DEPENDENCIES.md); thành phần bên thứ ba không do dự án viết (phông chữ, Gradle wrapper...) và nguồn gốc của chúng: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); khai báo REUSE: [REUSE.toml](./REUSE.toml).
+- SBOM: `bash scripts/sbom.sh <thư mục>` ghi SBOM SPDX JSON của mã nguồn; workflow phát hành đính kèm tệp đó vào bộ tệp của các bản phát hành từ bản kế tiếp (chưa có bản đã phát hành nào mang SBOM).
 
 ---
 
