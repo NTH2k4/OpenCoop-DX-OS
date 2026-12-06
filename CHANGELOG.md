@@ -11,8 +11,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-07
+
+Why 2.1.0: new optional settings and a wider deployment package, with no change to stored data. Values that were fixed in the code (the Keycloak realm name, the private bucket, the Zalo image hosts, the core address the Python mini-apps call) can now be set in the environment, each with a default equal to the old value. The deployment package carries the operator command `./dxos` and the mini-app sources. The rest is licence and documentation work: every file that can hold a comment states its licence, the dependency list says how each licence class is used and names the web services the software calls, and the two staff apps describe this repository.
+
+### Upgrade notes
+
+- No migration, and nothing an operator must change: every new variable is optional and its default is the behaviour of 2.0.1. `docker/docker-compose.yml` gains one environment line (`ZALO_MEDIA_HOSTS` on `dxos-zalo`). See "Từ 2.0.1 lên 2.1.0" in `docs/upgrading.md`.
+- `GET /api/debug/session` answers 404 in a production build. A development build is unchanged.
+
 ### Added
 
+- **`KEYCLOAK_REALM` (web, default `agrimarket`).** The realm name used for token refresh, the admin API, the service token and the agent token check is read from the environment in one place (`apps/web/src/lib/auth/token-refresh.ts`). Limit: the realm URLs in the compose files and the realm import file still say `agrimarket`, so this variable alone does not rename a realm.
+- **`MINIO_PRIVATE_BUCKET_NAME` (web, default `agrimarket-private`).** The bucket of private documents and mini-app files. It is a new name on purpose: `MINIO_BUCKET_NAME` already names the public documents bucket in both example files.
+- **`ZALO_MEDIA_HOSTS` (`dxos-zalo`, default empty).** Comma-separated exact host names the relay may download user images from. Empty refuses every image, as before; the list was a constant in `platform/zalo/dxos_zalo/media.py`.
+- **`DXOS_CORE_INTERNAL_URL` (eight Python mini-apps, default `http://apisix:9081`).** The base address for GraphQL and, in `tea-cupping` and `ocop-dossier`, the assistant call.
+- **The deployment package ships `dxos`, `miniapps/` and `apps/web/package.json`.** From the unpacked package `./dxos validate miniapps/<app>` checks a mini-app; Release Acceptance runs that step on a published version from 2.1.0 on and skips it with a notice on an older one. Not proven: `./dxos install` from the package on a release stack (it needs `POSTGRES_PASSWORD` in the environment and a gateway started with `DXOS_GATEWAY_FILE`), and `./dxos para seed`, which still needs files only the source archive has.
 - **Mini-app `dragon-fruit` (0.4.0): a look of its own.** The pages now take their colours from the fruit (pink skin, green scale tips, white flesh with faint seeds, one orange-red for every refusal), with a dark-mode palette of its own. A header with the fruit drawn in inline SVG and a saw-tooth edge; orchards as cards with a slice badge per variety; flowering cycles, lighting totals and cold rooms as tiles with a big number and an edge by state (a cold room out of range gets a strong orange-red band); market badges on tickets and lots; a wider gate banner; a label with a pink frame and a slice in the corner. The public trace page becomes a product page: a journey from bloom to cold room and an SVG temperature bar whose green band is the thresholds of the lot's own cold room (the band and its sentence are left out when the room is unknown). Be Vietnam Pro (OFL-1.1, the same files as in `apps/web`) is served by the plugin to signed-in pages only, through two new handlers (`/field/dragon-fruit-fonts.css` and `/field/fonts/<file>`, the three woff2 files; the licence text is embedded with them and never served); the public page keeps system fonts so a visitor spends no request on them. No script and no style attribute, as the proxy's CSP asks. Besides CSS, templates and static files, the plugin gains three template helpers (`thousands`, `tempX`, `tempW`) and the two font routes; the E2E story follows the new markup.
 
 ### Changed
@@ -22,6 +36,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The HPDI-Mini legend cells are boxed**, wherever the HPDI-Mini card is shown.
 - **The DTI · HPDI · Vitality studio no longer carries demo or judging-panel wording.** The heading, the toolbar label, the methodology note, the Vitality note and one archetype badge now describe a comparison of digital capability instead of a presentation to a panel. No score or formula changes.
 - **Four switch-gated read routes are marked `force-dynamic`.** `GET /api/care/tickets`, `/api/care/tickets/stats`, `/api/care/tickets/summary` and `/api/staff-tasks/orphans` read their switch (`DXOS_CARE_TICKETS`, `DXOS_STAFF_TASK_HANDOVER`) when a request arrives, so the answer always follows the switch as it is at that moment and a build cannot keep an answer made while the switch was off. Their answers do not otherwise change.
+
+### Fixed
+
+- **`GET /api/debug/session` is closed in production.** It returned the caller's own session with no environment check; it now answers 404 when `NODE_ENV` is `production`.
+- **`DEPENDENCIES.md` no longer contradicts its own tables.** The licence summary said every dependency was permissive; it now has four groups (linked libraries including the weak-copyleft ones, separate GPL and EPL programs, the two optional non-OSI components and when they are installed, web services) and a table of the services called at run time: map tiles and geocoding (Esri), Nominatim, Open-Meteo, exchangerate-api.com and UN Comtrade (both only through the optional n8n workflows), unpkg.
+- **The README files of `apps/staff-desktop` and `apps/staff-mobile` describe this repository.** Clone steps, links, versions and the list of what builds on which operating system pointed at the two former repositories; the changelogs keep the links to those repositories as history, and the download sections say that prebuilt installers exist only there.
+
+### Removed
+
+- `docker/keycloak/themes/agrimarket/login/resources/css/styles.css`: not listed in `theme.properties`, so never loaded, and it imported a font from a web service.
+
+### Documentation
+
+- **Licence stated inside more files.** An SPDX line now opens 90 Markdown documents, the seven `go.mod` files, the ignore, attribute and example environment files, two requirements files, `robots.txt` and two SVG diagrams. Files of `apps/staff-desktop`, `apps/staff-mobile` and `apps/tea-iot` name their own copyright holder, and `REUSE.toml` says so for the three folders. The Flutter template launcher icons are labelled BSD-3-Clause. `CODE_OF_CONDUCT.md` is labelled CC-BY-4.0 like the Contributor Covenant text it adapts.
+- **`ai-models/ATTRIBUTION.md` credits the Vietnamese Piper voice** and the VAIS-1000 corpus it was trained on (CC BY 4.0).
+- `README.md` and `README.en.md` say which parts build with open tools on any operating system and which optional apps need Windows or Xcode. `docs/dev-setup.md` and `docs/api-contract.md` say which Zalo steps are unfinished development and which are operator settings.
+- Work logs and plans under `docs/` were trimmed to this project: entries about other infrastructure, copy-paste prompt sections, local machine paths and a personal address were removed, and links that pointed at another repository now point at the same files here.
+- `docs/olp-2026/POF-EVIDENCE.md` was brought up to date with the re-cut `v2.0.0` tag and this release.
 
 ## [2.0.1] - 2026-12-07
 

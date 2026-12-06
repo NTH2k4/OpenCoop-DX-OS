@@ -65,6 +65,6 @@ def test_job_runs_dxos_validate_from_the_bundle_and_skips_loudly_on_a_release_wi
     assert names.index("Start the stack from the bundle folder") < names.index("Run ./dxos from the bundle folder") < names.index("Job summary")
     assert "cd \"$BUNDLE_DIR\"" in run and "./dxos validate miniapps/hello" in run
     # A bundle of an older release has no ./dxos: the step says so on the log and in the summary, it neither passes silently nor fails.
-    assert "[ ! -f dxos ]" in run and "::notice::" in run and "needs >= 2.0.2" in run and "proof.md" in run
+    assert "[ ! -f dxos ]" in run and "::notice::" in run and "needs >= 2.1.0" in run and "proof.md" in run
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "Known gap" not in text and "known gap" not in text

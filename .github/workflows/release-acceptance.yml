@@ -696,7 +696,7 @@ jobs:
 
   # Condition 4.5 (WP06): the published release must run from its downloaded bundle, outside any source checkout. Pull mode only; the job has
   # no actions/checkout on purpose. It downloads the release assets, checks them against the release's own SHA256SUMS, unpacks the deployment bundle
-  # under RUNNER_TEMP and starts it with the published images, with the commands a first deployment of the package uses. From 2.0.2 the bundle
+  # under RUNNER_TEMP and starts it with the published images, with the commands a first deployment of the package uses. From 2.1.0 the bundle
   # also ships ./dxos and miniapps/, and a step validates a mini-app with them; the bundle of 2.0.1 and older has no ./dxos, and that step
   # is then skipped with a notice. Installing a mini-app on this stack is not run here.
   bundle-outside-source:
@@ -822,7 +822,7 @@ jobs:
           } >> "$RUNNER_TEMP/proof.md"
           if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then echo "::error::the bundle folder is inside a git work tree"; exit 1; fi
 
-      # The bundle of 2.0.2 and later ships ./dxos and miniapps/: validate a mini-app with them, from the bundle folder. dxos-cli is built from
+      # The bundle of 2.1.0 and later ships ./dxos and miniapps/: validate a mini-app with them, from the bundle folder. dxos-cli is built from
       # the bundle's own platform/cli (needs the network for pip). A bundle without ./dxos (2.0.1 and older) is reported as skipped on the
       # log and in the summary, never as a pass; a bundle with ./dxos that fails the validation fails the job.
       - name: Run ./dxos from the bundle folder
@@ -830,8 +830,8 @@ jobs:
         run: |
           cd "$BUNDLE_DIR"
           if [ ! -f dxos ]; then
-            echo "::notice::the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.0.2): ./dxos validate is skipped"
-            echo "- ./dxos validate miniapps/hello: SKIPPED, the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.0.2)" >> "$RUNNER_TEMP/proof.md"
+            echo "::notice::the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.1.0): ./dxos validate is skipped"
+            echo "- ./dxos validate miniapps/hello: SKIPPED, the bundle of v$OPENTEA_VERSION has no ./dxos (needs >= 2.1.0)" >> "$RUNNER_TEMP/proof.md"
             exit 0
           fi
           set -o pipefail
