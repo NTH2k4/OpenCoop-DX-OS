@@ -98,13 +98,17 @@ flowchart TB
     T3 -.->|"core.outbox & /api/internal/app-core/*"| T2
 ```
 
+**Workspace OS.** The web interface is a desktop-style "operating system" (lock screen, Dock, launcher, quick search, app windows per role) in `apps/web/src/components/layout/WorkspaceShell/`, used by the `/manager`, `/officer` and `/farmer` pages through `AppShell`. Its scope and its hooks into the Core are described in [docs/workspace-layer.md](./docs/workspace-layer.md) (Vietnamese); the code-organisation decision is [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (partly superseded, see the note at its end).
+
+Besides the five sectors, the tree has two organisation-wide plugins, `org-hrm` (departments and staff directory) and `org-erp` (fixed assets and QR inventory labels), plus `tea-shop`, `tea-tour` and two sample apps. The full list is `ls miniapps/*/app.yaml`; four apps (`leaf-purchase`, `farm-supply`, `htx-dashboard`, `hub-mobile`) are frozen and hidden unless `DXOS_LABS` is on.
+
 ---
 
 ## Licensing Transparency: 100% OSI Core vs Optional Add-ons
 
 - **Project license:** [MIT](./LICENSE) with full [REUSE 3.3](./REUSE.toml) SPDX compliance (`reuse lint` + `gitleaks` enforced in CI).
 - **100% OSI Core:** PostgreSQL 16 (PostgreSQL License), PostGIS (GPL-2.0-or-later), pgvector (PostgreSQL License), Keycloak 24, Apache APISIX 3.19, Hasura 2.51, SeaweedFS 4.50 (Apache-2.0), ClamAV (GPL-2.0), Mosquitto (EPL-2.0), Ollama + `qwen2.5:0.5b` (MIT / Apache-2.0), Piper & whisper.cpp (MIT), and custom services `dxos-outbox`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (MIT).
-- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md).
+- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to each release.
 
 ---
 
@@ -130,7 +134,13 @@ make demo-up OPENTEA_VERSION=1.46.0
 
 # 4. Run headless Core only (no web UI)
 make up-headless
+
+# Optional parts are off by default: n8n (non-OSI) with `make up-workflow`; voice with `make up-voice`; the other
+# groups (`up-docs`, `up-sensors`, `up-ai`, `up-chat`, `up-agent`) are listed in README.md (Vietnamese).
+# Features added after 1.46.0 sit behind `DXOS_*` switches that are off; see the "Unreleased" part of CHANGELOG.md.
 ```
+
+Do not run a bare `docker compose up`: it has no migration and loads no mini-app routes. Step-by-step setup: [docs/dev-setup.md](./docs/dev-setup.md) (Vietnamese).
 
 ### Build, Test & Structure Verification
 
@@ -146,6 +156,15 @@ bash platform/tests/smoke-sectors.sh
 
 # Test 3-language plugin SDK (Go / Python / Node)
 pytest platform/cli/tests/test_sdk.py
+
+# Platform tests (no stack needed): pip install -r platform/cli/requirements-dev.txt
+python -m pytest platform/tests -q
+
+# Web unit tests (Node.js 20+): cd apps/web && npm test; full local check: npm run check
+
+# Documentation: no broken relative link, DEPENDENCIES.md names every direct dependency
+python3 scripts/check-doc-links.py
+python3 scripts/check-dependencies-doc.py
 ```
 
 ---
@@ -157,3 +176,4 @@ pytest platform/cli/tests/test_sdk.py
 - [docs/product-roadmap-v2.md](./docs/product-roadmap-v2.md) & [ADR 0006](./docs/adr/0006-opencoop-multi-coop-agentic-dxos.md) — v2.0 Multi-Cooperative Core architecture.
 - [CHANGELOG.md](./CHANGELOG.md) — Release history up to `v1.46.0`.
 - [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+- Bugs and suggestions: [GitHub Issues](https://github.com/maiychrus25/OpenCoop-DX-OS/issues). Vulnerabilities: do not open a public issue; use GitHub private vulnerability reporting as described in [SECURITY.md](./SECURITY.md).
