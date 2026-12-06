@@ -8,7 +8,8 @@ import 'package:hub_mobile/data/auth/appauth_oidc_client.dart';
 
 void main() {
   // Keycloak refuses a client whose redirect URI has a scheme outside RFC 3986 (an underscore, for example), which
-  // makes the whole realm import fail. The same scheme must appear in the Dart constant, Android and iOS.
+  // makes the whole realm import fail. The same scheme must appear in the Dart constant and in the Android build file
+  // (the ios/ folder is not tracked; README, "Bản iOS").
   final scheme = Uri.parse(keycloakRedirectUri).scheme;
 
   test('the redirect scheme is a valid RFC 3986 scheme', () {
@@ -16,10 +17,8 @@ void main() {
     expect(keycloakRedirectUri, '$scheme:/oauth2redirect');
   });
 
-  test('Android and iOS register the same scheme', () {
+  test('Android registers the same scheme', () {
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
     expect(gradle, contains('manifestPlaceholders["appAuthRedirectScheme"] = "$scheme"'));
-    final plist = File('ios/Runner/Info.plist').readAsStringSync();
-    expect(plist, contains('<string>$scheme</string>'));
   });
 }
