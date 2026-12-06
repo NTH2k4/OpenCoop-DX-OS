@@ -13,7 +13,7 @@ export class MinioDocumentAdapter implements DocumentStoragePort {
   private bucketCreated: boolean = false
 
   constructor() {
-    this.bucketName = 'agrimarket-private'
+    this.bucketName = process.env.MINIO_PRIVATE_BUCKET_NAME || 'agrimarket-private'
     
     const internal = minioEndpoint()
     

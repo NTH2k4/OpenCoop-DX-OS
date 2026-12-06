@@ -6,7 +6,7 @@ import { prisma } from '@/infrastructure/db/prisma.client'
 import { APP_FILE_URL_SECONDS } from '@/lib/api/app-files'
 import { MinioDocumentAdapter } from '@/infrastructure/storage/minio-document.adapter'
 
-const BUCKET = 'agrimarket-private' // the bucket MinioDocumentAdapter writes to and dxos-scanner polls
+const BUCKET = process.env.MINIO_PRIVATE_BUCKET_NAME || 'agrimarket-private' // the bucket MinioDocumentAdapter writes to and dxos-scanner polls
 
 /**
  * dxos-scanner writes audit.file_scans.status 'clean', 'infected' or 'unscannable' and moves the latter two to the
