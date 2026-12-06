@@ -11,6 +11,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-07
+
+Why 2.1.1: nothing in the running system changes. The repository stops tracking things a strict reading of the Proof of Freedom conditions counts against it: a binary of another project (the Gradle wrapper jar), a project that only a closed tool can build (the Xcode folder of the mobile app), a third party's logo used as an app icon, and source files whose licence was stated only in a central file.
+
+### Upgrade notes
+
+- No migration, no new setting, no change in any image. See "Từ 2.1.0 lên 2.1.1" in `docs/upgrading.md`.
+- Building `apps/staff-mobile` from source now starts with `gradle wrapper` (Gradle 9.9.0 installed by the builder); `gradlew` and its jar are no longer tracked.
+- The `ios/` folder of `apps/hub-mobile` is no longer tracked; its README says how to create it again.
+
+### Changed
+
+- The five Android launcher icons of `apps/hub-mobile` are the project's own mark (resized from `apps/web/public/icon-512x512.png`) instead of the Flutter template's placeholder logo.
+- `README.md` and `README.en.md` state the product scope: the main system (Core, web, mini-apps, the `dxos` tool) is what a release ships and what open tools build; the four apps under `apps/` are optional companions.
+- CI (job "Validate Scripts & Structure") fails if a Gradle wrapper jar or script is tracked again; the old step compared the tracked jar with a checksum.
+
+### Removed
+
+- `apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar`, `gradlew` and `gradlew.bat`. The jar was the unmodified wrapper of Gradle 8.14 while the properties file asked for 9.9.0; `gradle wrapper` writes all three again. `apps/hub-mobile` already tracked only its properties file.
+- `apps/hub-mobile/ios/` (41 files: the Xcode project, storyboards, icons and launch images of the `flutter create` template, with the project's redirect scheme and permission texts in `Info.plist`). The iOS target was never built; `flutter create --platforms ios .` writes the folder again and the README lists what to add. The Flutter test of the redirect scheme now checks Android only.
+
+### Documentation
+
+- `THIRD_PARTY_NOTICES.md`: the 21 font files were compared with their upstream. The four TTF files equal the files of `google/fonts`, the six site files equal the npm package `@fontsource/be-vietnam-pro` 5.3.0, and the converted woff2 files of the web hold the same 527 glyphs with no outline changed.
+- Nine Android template files of `apps/hub-mobile` and the wrapper properties file of `apps/staff-mobile` state their licence in a comment of their own. The list of source files without an inline licence line (`scripts/license-header-allowlist.txt`) goes from 26 entries to 2, both files that a tool rewrites.
+- `docs/olp-2026/POF-EVIDENCE.md` and `docs/olp-2026/license-compliance.md` carry the figures measured after these changes.
+
 ## [2.1.0] - 2026-12-07
 
 Why 2.1.0: new optional settings and a wider deployment package, with no change to stored data. Values that were fixed in the code (the Keycloak realm name, the private bucket, the Zalo image hosts, the core address the Python mini-apps call) can now be set in the environment, each with a default equal to the old value. The deployment package carries the operator command `./dxos` and the mini-app sources. The rest is licence and documentation work: every file that can hold a comment states its licence, the dependency list says how each licence class is used and names the web services the software calls, and the two staff apps describe this repository.
