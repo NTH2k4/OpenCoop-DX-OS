@@ -91,4 +91,4 @@ SOFTWARE.
 - Model is loaded by `apps/disease-api/` FastAPI service
 - Used for crop disease classification (image → disease name + confidence)
 - **AI Invariant:** Response contains disease name + confidence ONLY — NO treatment recommendations
-- Model weights are git-ignored; download via `download-model.ps1` script
+- Model weights are git-ignored; download via the `download-model.sh` (or `download-model.ps1`) script
