@@ -91,7 +91,7 @@ Tệp `.bak`/`-v2` không được tạo. Tệp tiêu đề cũ ở 3 tệp side
 | `apps/staff-desktop/src/TeaStaff.Desktop/AssemblyInfo.cs` | .NET Foundation and Contributors | MIT | Toàn bộ tệp là khối `ThemeInfo` của khuôn WPF (`dotnet new wpf`), không có dòng nào của tác giả ứng dụng; các tệp cùng thư mục ghi `Vu Dinh Dat`. Giấy phép MIT của kho `dotnet/wpf`: https://raw.githubusercontent.com/dotnet/wpf/main/LICENSE.TXT, đọc ngày 2026-12-06, `Copyright (c) .NET Foundation and Contributors`. Chưa so tệp này với một tệp khuôn cụ thể: "theo cấu trúc, chưa so" |
 | `apps/staff-mobile/gradlew`, `apps/staff-mobile/gradlew.bat` | the original authors (Gradle) | Apache-2.0 | `apps/staff-mobile/gradlew:4,18`, `apps/staff-mobile/gradlew.bat:16` |
 | `apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar`, `.properties` | the original authors (Gradle), 2015-2021 | Apache-2.0 | `REUSE.toml:43-47` |
-| Be Vietnam Pro (4 thư mục, mục 7) | The Be Vietnam Pro Project Authors, 2021 | OFL-1.1 | `REUSE.toml:36-40` |
+| Be Vietnam Pro (5 thư mục, mục 7; thư mục thứ năm là `miniapps/dragon-fruit/static/fonts`) | The Be Vietnam Pro Project Authors, 2021 | OFL-1.1 | `REUSE.toml:36-40` |
 | `piper-voices/vi_VN-vais1000-medium.onnx.json` | Rhasspy contributors; tác giả kho VAIS-1000 | CC-BY-4.0 | `REUSE.toml:29-33`; thẻ mô hình https://huggingface.co/rhasspy/piper-voices/raw/main/vi/vi_VN/vais1000/medium/MODEL_CARD (đọc ngày 2026-12-06) ghi `License: https://creativecommons.org/licenses/by/4.0/` |
 | `ai-models/class_names.txt` | CuongKenn và ICTU-OpenAgri Contributors | MIT | `REUSE.toml:22-26`, `ai-models/ATTRIBUTION.md:19-23`; `LICENSE` của kho gốc (https://raw.githubusercontent.com/CuongKenn/ICTU-OpenAgri/main/LICENSE, đọc ngày 2026-12-06) ghi `MIT License` và `Copyright (c) 2025 CuongKenn and ICTU-OpenAgri Contributors` |
 | `platform/demo/reference/*/weather.csv` (3 tệp) | Open-Meteo.com | CC-BY-4.0 | `REUSE.toml:51-55`; ghi công trong `SOURCES.md` từng thư mục |
@@ -269,6 +269,8 @@ Phông chữ Be Vietnam Pro, OFL-1.1: bốn thư mục (`apps/hub-mobile/assets/
 `site/assets/fonts`) đều có tệp giấy phép (`OFL.txt` hoặc `OFL-1.1.txt`) mở đầu bằng `Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)` và
 câu `This Font Software is licensed under the SIL Open Font License, Version 1.1.` Dòng bản quyền này khớp `OFL.txt` ở upstream (`bettergui/BeVietnamPro`, nhánh main, kiểm ngày 2026-12-06).
 Trước khi sửa, `REUSE.toml:39` ghi `2019`: sai so với các tệp OFL đi kèm, nay là `2021`. `LICENSES/OFL-1.1.txt` có mặt.
+
+Bổ sung ngày 2026-12-07: có thêm bản sao thứ năm, `miniapps/dragon-fruit/static/fonts` (ba tệp woff2 Regular, SemiBold, Bold trùng từng byte với bản trong `apps/web/src/app/fonts`, cùng `OFL.txt` mở đầu bằng cùng dòng bản quyền 2021), được `REUSE.toml` gắn OFL-1.1.
 
 ## 8. Phát hiện cần chủ dự án quyết định
 
