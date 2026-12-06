@@ -30,6 +30,8 @@ case "${1:-}" in
   *) echo "usage: $0 [--check]" >&2; exit 2 ;;
 esac
 
+[ -d "$SOURCE" ] || { echo "missing $SOURCE" >&2; exit 2; }
+
 stale=0
 for context in "${CONTEXTS[@]}"; do
   target="$ROOT/$context/image-notices"
