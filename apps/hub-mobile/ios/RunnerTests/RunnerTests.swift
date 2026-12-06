@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: BSD-3-Clause
 // SPDX-FileCopyrightText: 2014 The Flutter Authors
-// SPDX-FileCopyrightText: 2026 OpenTea Developers
 import Flutter
 import UIKit
 import XCTest

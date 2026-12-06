@@ -34,7 +34,7 @@ SOURCE_EXTENSIONS = {
 }
 SOURCE_NAMES = {"Dockerfile", "Containerfile", "Makefile", "dxos", "gradlew"}
 MAX_PATTERN_MATCHES = 100  # an allowlist line that covers more tracked files than this is a blanket, not an exception
-STATES_LICENSE = re.compile(rb"SPDX-License-" rb"Identifier:[ \t]*[A-Za-z0-9]")  # split so reuse does not read it as a tag
+STATES_LICENSE = re.compile(rb"SPDX-License-" rb"Identifier:[ \t]*\(?[ \t]*[A-Za-z0-9]")  # split so reuse does not read it as a tag
 CATEGORIES = {"binary", "generated", "data", "lockfile", "third-party", "origin-unknown"}
 
 
@@ -72,7 +72,7 @@ def load_allowlist(path: Path) -> list[tuple[str, re.Pattern[str], str]]:
         if len(parts) != 3 or not all(parts) or parts[0] not in CATEGORIES:
             raise SystemExit(f"{path}:{number}: expected `category | pattern | reason`, category one of {sorted(CATEGORIES)}")
         first = parts[1].split("/", 1)[0]
-        if "/" in parts[1] and "*" in first or parts[1] in ("*", "**"):
+        if "*" in first:
             raise SystemExit(f"{path}:{number}: pattern `{parts[1]}` must start with a literal folder name, not a wildcard")
         rules.append((parts[0], glob_to_regex(parts[1]), parts[1]))
     return rules

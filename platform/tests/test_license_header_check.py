@@ -79,7 +79,7 @@ def test_empty_sidecar_does_not_count(tmp_path: Path) -> None:
 
 
 def test_blanket_allowlist_patterns_are_refused(tmp_path: Path) -> None:
-    for pattern in ("**", "*", "*/**", "**/*.ts"):
+    for pattern in ("**", "*", "*/**", "**/*.ts", "*.ts", "**.xml"):
         sub = tmp_path / pattern.replace("*", "s").replace("/", "_")
         sub.mkdir()
         assert _run(_repo(sub, f"generated | {pattern} | hides everything\n")).returncode != 0, pattern
@@ -100,4 +100,10 @@ def test_xml_and_properties_files_are_source(tmp_path: Path) -> None:
     (repo / "b.properties").write_text("k=v\n", encoding="utf-8")
     result = _run(repo)
     assert result.returncode == 1 and "  a.xml" in result.stdout and "  b.properties" in result.stdout
+
+
+def test_expression_in_parentheses_counts(tmp_path: Path) -> None:
+    repo = _repo(tmp_path)
+    (repo / "dual.go").write_text("// SPDX-License-Identifier: (MIT OR Apache-2.0)\npackage x\n", encoding="utf-8")
+    assert _run(repo).returncode == 0
 # REUSE-IgnoreEnd

@@ -3,6 +3,8 @@ SPDX-License-Identifier: MIT
 SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 
+<!-- REUSE-IgnoreStart -->
+
 # Báo cáo tuân thủ giấy phép (WP01)
 
 Giấy phép của dự án là MIT (`LICENSE:1`). Báo cáo này ghi lại hiện trạng của nhánh `pof/license-compliance`: mỗi tệp git theo dõi
@@ -15,7 +17,7 @@ copyleft nào được dùng và cách dùng, mô hình AI và giọng đọc, p
 |----------|------|---------------------|
 | REUSE 3.3 | `reuse lint` (reuse 6.3.0) | `Files with copyright information: 5082 / 5082`, `Files with license information: 5082 / 5082`, compliant |
 | Tệp nguồn tự khai báo giấy phép | `python3 scripts/license-header-check.py --by-folder` | thoát 0, không vi phạm |
-| Kiểm thử | `python -m pytest platform/tests -q` | 410 đạt (`platform/tests/test_license_header_check.py`: 10 ca) |
+| Kiểm thử | `python -m pytest platform/tests -q` | 411 đạt (`platform/tests/test_license_header_check.py`: 11 ca) |
 
 `reuse lint` đã đạt trước khi sửa vì `REUSE.toml:7-11` có chú thích phủ toàn bộ (`path = "**"`, MIT, `2026 OpenTea Developers`): mọi tệp
 đều được "phân loại" mà không cần tự nói gì. Vì thế thêm kiểm tra thứ hai, `scripts/license-header-check.py`, **không** chấp nhận
@@ -28,7 +30,7 @@ py, go, sh, bash, zsh, ps1, bat, cs, kt, kts, gradle, java, dart, swift, h, m, c
 yml, yaml, xaml, prisma, Dockerfile, Containerfile, Makefile, `dxos`, `gradlew`; và các định dạng markup/cấu hình có thể mang chú thích: xml, plist,
 xcconfig, properties, storyboard, pbxproj, xcscheme, xcworkspacedata, xcsettings, toml, csproj, props. JSON không có chú thích nên không tính là nguồn; markdown, ảnh,
 phông, tệp khoá và tệp nhị phân cũng không (chúng nằm dưới `REUSE.toml`, xem mục 2, lớp c). Mỗi tệp thuộc các đuôi trên phải tự khai báo (trong tệp hoặc `.license`)
-hoặc nằm trong danh sách cho phép kèm loại và lý do; kiểm tra từ chối mẫu `*`/`**`, mẫu bắt đầu bằng ký tự đại diện, và mẫu khớp quá 100 tệp. Một dòng
+hoặc nằm trong danh sách cho phép kèm loại và lý do; kiểm tra từ chối mọi mẫu có ký tự đại diện ở đoạn đường dẫn đầu tiên (kể cả `*`, `**`, `*.ts`, `**.xml`) và mẫu khớp quá 100 tệp tracked. Một dòng
 mã định danh SPDX để trống, hay một tệp `.license` rỗng, không được tính.
 
 ## 2. Phân loại tệp theo thư mục cấp cao nhất
@@ -71,7 +73,7 @@ Trước khi sửa: 602 tệp nguồn không tự khai báo. 575 chỉ có dòng
 | `.github/workflows/ci.yml`, `docker/docker-compose.yml`, `docker/docker-compose.release.yml` | 3 | Tệp `.license` đi kèm, giữ nguyên byte (các nhánh khác đang sửa ba tệp này) |
 | `apps/hub-mobile/ios/Runner/Runner-Bridging-Header.h` | 1 | Tệp `.license`: `BSD-3-Clause`, `2014 The Flutter Authors`; thêm `LICENSES/BSD-3-Clause.txt` (`reuse download BSD-3-Clause`) |
 | `apps/web/next-env.d.ts` | 1 | Danh sách cho phép, loại `generated` |
-| Tệp khuôn `flutter create` khác của `apps/hub-mobile` (mục 4) | 37 | 8 tệp có tiêu đề MIT/OpenTea cũ: đổi sang `BSD-3-Clause` và `2014 The Flutter Authors` (thêm `2026 OpenTea Developers` ở 5 tệp dự án đã sửa); 29 tệp không tiêu đề (trong đó `.metadata` chưa so được): hai chú thích `REUSE.toml` (`override`); 24 tệp thuộc đuôi nguồn nằm trong danh sách cho phép loại `third-party` |
+| Tệp khuôn `flutter create` khác của `apps/hub-mobile` (mục 4) | 37 | 8 tệp có tiêu đề MIT/OpenTea cũ: đổi sang `BSD-3-Clause` và `2014 The Flutter Authors` (thêm `2026 OpenTea Developers` ở 4 tệp dự án đã sửa); 29 tệp không tiêu đề (trong đó `.metadata` chưa so được): hai chú thích `REUSE.toml` (`override`); 24 tệp thuộc đuôi nguồn nằm trong danh sách cho phép loại `third-party` |
 | `apps/staff-desktop/src/TeaStaff.Desktop/AssemblyInfo.cs` | 1 | Khối `ThemeInfo` của khuôn WPF; chủ bản quyền đổi từ `OpenTea Developers` sang `.NET Foundation and Contributors`, giấy phép MIT (mục 4, chưa so với khuôn) |
 | `docker/keycloak/themes/agrimarket/login/theme.properties`, `messages/messages_{en,vi}.properties` | 3 | Tệp của dự án: tiêu đề SPDX (`theme.properties` đổi từ dòng văn xuôi) |
 | `docs/masterplan/uiux-v1.0/Design-Review.html`, `prototype/index.template.html`, `prototype/index.html` | 3 | Chú thích SPDX đặt sau `<!doctype html>`; `index.html` dựng lại bằng `build.py` |
@@ -85,7 +87,7 @@ Tệp `.bak`/`-v2` không được tạo. Tệp tiêu đề cũ ở 3 tệp side
 | Tệp | Chủ bản quyền | Giấy phép | Nguồn / bằng chứng |
 |-----|---------------|-----------|--------------------|
 | `apps/hub-mobile/ios/Runner/Runner-Bridging-Header.h` | The Flutter Authors (2014) | BSD-3-Clause | Nội dung (một dòng `#import "GeneratedPluginRegistrant.h"`) trùng từng byte với `packages/flutter_tools/templates/app/ios.tmpl/Runner/Runner-Bridging-Header.h` của Flutter tại commit `cc0734ac716fbb8b90f3f9db8020958b1553afa7`, đúng commit ghi ở `apps/hub-mobile/.metadata:7`; ID `74858FAD1ED2DC5600515810` ở `apps/hub-mobile/ios/Runner.xcodeproj/project.pbxproj:49` là ID của khuôn; `LICENSE` của Flutter cùng commit (https://raw.githubusercontent.com/flutter/flutter/cc0734ac716fbb8b90f3f9db8020958b1553afa7/LICENSE, đọc ngày 2026-12-06) mở đầu bằng `Copyright 2014 The Flutter Authors. All rights reserved.` (BSD-3-Clause) |
-| Mọi tệp khác do `flutter create` viết trong `apps/hub-mobile` (37 tệp; danh sách đầy đủ ở `REUSE.toml` và `scripts/license-header-allowlist.txt`, cộng 8 tệp có tiêu đề trong tệp) | The Flutter Authors (2014); tệp dự án đã sửa hoặc khuôn đã điền giá trị (`project.pbxproj`, `Runner.xcscheme`, `Info.plist`, `AndroidManifest.xml` chính, `gradle-wrapper.properties`, `RunnerTests.swift`, `MainActivity.kt`, `settings.gradle.kts`, `app/build.gradle.kts`, `analysis_options.yaml`, `.metadata`) thêm `2026 OpenTea Developers` | BSD-3-Clause | Một quy tắc cho cả nhóm: so từng tệp với khuôn của Flutter tại commit `cc0734ac716fbb8b90f3f9db8020958b1553afa7` (`packages/flutter_tools/templates/app/...`, lấy từ raw.githubusercontent.com ngày 2026-12-06, sau khi bỏ hai dòng SPDX). 25 tệp trùng từng byte với khuôn (ví dụ `ios/Flutter/Debug.xcconfig`, `ios/Runner/AppDelegate.swift`, `ios/Runner/SceneDelegate.swift`, `android/build.gradle.kts`, các `styles.xml`, `launch_background.xml`, hai `.gitignore`, hai `Contents.json`) và 1 tệp (`LaunchImage.imageset/README.md`) chỉ khác dấu xuống dòng cuối, nên chỉ ghi Flutter Authors. 10 tệp khác khuôn ở chỗ khuôn dùng biến (`{{androidIdentifier}}`, `{{projectName}}`, phiên bản Gradle/AGP/Kotlin, điều kiện) hoặc dự án thêm dòng (quyền INTERNET/CAMERA, `appAuthRedirectScheme`, `CFBundleURLTypes`, `formatter: page_width: 120`) nên ghi cả hai chủ. `.metadata`: không so với khuôn, phân loại "theo cấu trúc, chưa so" (tệp do công cụ `flutter` ghi). Biểu tượng PNG (`AppIcon.appiconset`, `mipmap-*`) không so được (khuôn dùng `.img.tmpl`), vẫn nằm dưới chú thích MIT phủ toàn bộ: chưa xác minh |
+| Mọi tệp khác do `flutter create` viết trong `apps/hub-mobile` (37 tệp; danh sách đầy đủ ở `REUSE.toml` và `scripts/license-header-allowlist.txt`, cộng 8 tệp có tiêu đề trong tệp) | The Flutter Authors (2014); tệp dự án đã sửa hoặc khuôn đã điền giá trị (`project.pbxproj`, `Runner.xcscheme`, `Info.plist`, `AndroidManifest.xml` chính, `gradle-wrapper.properties`, `MainActivity.kt`, `settings.gradle.kts`, `app/build.gradle.kts`, `analysis_options.yaml`, `.metadata`) thêm `2026 OpenTea Developers` | BSD-3-Clause | Một quy tắc cho cả nhóm: so từng tệp với khuôn của Flutter tại commit `cc0734ac716fbb8b90f3f9db8020958b1553afa7` (`packages/flutter_tools/templates/app/...`, lấy từ raw.githubusercontent.com ngày 2026-12-06, sau khi bỏ hai dòng SPDX). 25 tệp trùng từng byte với khuôn (ví dụ `ios/Flutter/Debug.xcconfig`, `ios/Runner/AppDelegate.swift`, `ios/Runner/SceneDelegate.swift`, `android/build.gradle.kts`, các `styles.xml`, `launch_background.xml`, hai `.gitignore`, hai `Contents.json`) và 2 tệp chỉ khác khuôn ở dấu xuống dòng cuối (`LaunchImage.imageset/README.md`) hoặc ở các khối điều kiện của khuôn mà công cụ đã giải (`ios/RunnerTests/RunnerTests.swift`, không có sửa của dự án, không có giá trị điền vào), nên chỉ ghi Flutter Authors. 9 tệp khác khuôn ở chỗ khuôn dùng biến (`{{androidIdentifier}}`, `{{projectName}}`, phiên bản Gradle/AGP/Kotlin, điều kiện) hoặc dự án thêm dòng (quyền INTERNET/CAMERA, `appAuthRedirectScheme`, `CFBundleURLTypes`, `formatter: page_width: 120`) nên ghi cả hai chủ. `.metadata`: không so với khuôn, phân loại "theo cấu trúc, chưa so" (tệp do công cụ `flutter` ghi). Biểu tượng PNG (`AppIcon.appiconset`, `mipmap-*`) không so được (khuôn dùng `.img.tmpl`), vẫn nằm dưới chú thích MIT phủ toàn bộ: chưa xác minh |
 | `apps/staff-desktop/src/TeaStaff.Desktop/AssemblyInfo.cs` | .NET Foundation and Contributors | MIT | Toàn bộ tệp là khối `ThemeInfo` của khuôn WPF (`dotnet new wpf`), không có dòng nào của tác giả ứng dụng; các tệp cùng thư mục ghi `Vu Dinh Dat`. Giấy phép MIT của kho `dotnet/wpf`: https://raw.githubusercontent.com/dotnet/wpf/main/LICENSE.TXT, đọc ngày 2026-12-06, `Copyright (c) .NET Foundation and Contributors`. Chưa so tệp này với một tệp khuôn cụ thể: "theo cấu trúc, chưa so" |
 | `apps/staff-mobile/gradlew`, `apps/staff-mobile/gradlew.bat` | the original authors (Gradle) | Apache-2.0 | `apps/staff-mobile/gradlew:4,18`, `apps/staff-mobile/gradlew.bat:16` |
 | `apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar`, `.properties` | the original authors (Gradle), 2015-2021 | Apache-2.0 | `REUSE.toml:43-47` |
@@ -95,7 +97,7 @@ Tệp `.bak`/`-v2` không được tạo. Tệp tiêu đề cũ ở 3 tệp side
 | `platform/demo/reference/*/weather.csv` (3 tệp) | Open-Meteo.com | CC-BY-4.0 | `REUSE.toml:51-55`; ghi công trong `SOURCES.md` từng thư mục |
 | `apps/staff-desktop`, `apps/staff-mobile`, `apps/tea-iot` (tệp có `SPDX-FileCopyrightText: 2026 Vu Dinh Dat`) | Vu Dinh Dat | MIT | `apps/*/LICENSE:3`; tiêu đề trong tệp, ví dụ `apps/staff-desktop/src/TeaStaff.Core/Domain/Enums.cs:2`. Khác chủ bản quyền với `LICENSE` gốc (`OpenTea Developers`) nhưng cùng MIT |
 
-Mã định danh SPDX duy nhất xuất hiện trong tiêu đề tệp ngoài `MIT` là `Apache-2.0` ở hai tệp `gradlew`/`gradlew.bat` (quét tay bằng một đoạn Python đọc 3000 byte đầu mỗi tệp theo dõi).
+Mã định danh SPDX ngoài `MIT` trong tiêu đề tệp: `Apache-2.0` ở hai tệp `gradlew`/`gradlew.bat`, và `BSD-3-Clause` ở 8 tệp của `apps/hub-mobile` (4 chỉ Flutter Authors: `AppDelegate.swift`, `SceneDelegate.swift`, `RunnerTests.swift`, `android/build.gradle.kts`; 4 thêm OpenTea Developers: `MainActivity.kt`, `settings.gradle.kts`, `app/build.gradle.kts`, `analysis_options.yaml`). Số 8 đếm bằng lệnh: tìm các tệp theo dõi có dòng `BSD-3-Clause` ở đầu tệp, trừ các tệp `.license`. Quét bằng một đoạn Python đọc 3000 byte đầu mỗi tệp theo dõi.
 
 ## 5. Copyleft
 
@@ -154,8 +156,10 @@ Trước khi sửa, `REUSE.toml:39` ghi `2019`: sai so với các tệp OFL đi 
 - Giấy phép upstream của `qwen2.5:0.5b`, ba mô hình ggml và tập Hi-Fi TTS (mô hình nền của giọng Piper): chỉ biết như `DEPENDENCIES.md` ghi, chưa đối chiếu nguồn gốc (cần mở trang mô hình của từng cái).
 - Hành vi của Prisma khi thư mục migration có thêm tệp `.license`: Prisma chỉ đọc `migration.sql`, nhưng chưa chạy `prisma migrate deploy` ở đây (cần một PostgreSQL); các tệp `.license` ở cạnh `migration.sql`, không đổi byte của nó.
 - Các bài kiểm thử Jest của `apps/web` và việc dựng Docker, Flutter, Gradle, .NET: không chạy (không có `node_modules` và không được dựng image trên máy này). Phần đổi chỉ là dòng chú thích ở đầu tệp; đã kiểm bằng
-  `bash -n` cho các script shell, `py_compile` cho hai tệp Python, `reuse lint` và toàn bộ `platform/tests` (410 đạt) cùng `platform/cli/tests` (1316 đạt, 3 bỏ qua).
+  `bash -n` cho các script shell, `py_compile` cho hai tệp Python, `reuse lint` và toàn bộ `platform/tests` (411 đạt) cùng `platform/cli/tests` (1316 đạt, 3 bỏ qua).
 - Có `espeak-ng` (GPL-3.0) trong image `rhasspy/wyoming-piper:2.5.2` hay không: kho này không nói, nên không khẳng định theo hướng nào (cần kiểm nội dung image; máy này không được chạy docker).
 - `AssemblyInfo.cs` của `apps/staff-desktop` có đúng là tệp khuôn của `dotnet new wpf` hay không: xếp "theo cấu trúc, chưa so". Biểu tượng PNG và `.metadata` của `apps/hub-mobile`: chưa so với khuôn (mục 4).
 - Bước CI mới chưa chạy trên GitHub Actions (kho riêng tư/không có Actions); tương đương cục bộ là lệnh ở mục 1.
 - Giấy phép của các gói npm/pip/go/nuget phụ thuộc, tổng kiểm Gradle wrapper, SBOM: thuộc nhánh khác.
+
+<!-- REUSE-IgnoreEnd -->
