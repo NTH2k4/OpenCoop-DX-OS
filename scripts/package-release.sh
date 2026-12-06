@@ -2,21 +2,28 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 #
-# Build the deployment bundle for a release from tracked files at HEAD.
+# Build the two archives of a release from tracked files at HEAD.
 # Usage: scripts/package-release.sh <version> <output-dir>
-# Produces <output-dir>/opentea-dx-os-<version>.tar.gz and <output-dir>/SHA256SUMS.
+# Produces in <output-dir>:
+#   opencoop-dx-os-<version>-source.tar.gz  every tracked file (the source to build from); unpacks into opencoop-dx-os-<version>-source/
+#   opencoop-dx-os-<version>-deploy.tar.gz  the deployment bundle (BUNDLE_PATHS); unpacks into opencoop-dx-os-<version>-deploy/
+#   SHA256SUMS                              the checksums of both archives
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="${1:?usage: package-release.sh <version> <output-dir>}"
 OUT_DIR="${2:?usage: package-release.sh <version> <output-dir>}"
-NAME="opentea-dx-os-${VERSION}"
+SOURCE_NAME="opencoop-dx-os-${VERSION}-source"
+DEPLOY_NAME="opencoop-dx-os-${VERSION}-deploy"
 
-# Everything the release compose stack mounts or needs at deploy time; no application source.
+# Everything the release compose stack mounts or needs at deploy time; no web application source.
 BUNDLE_PATHS=(
   LICENSE
   README.md
   CHANGELOG.md
+  THIRD_PARTY_NOTICES.md
+  DEPENDENCIES.md
+  docs/upgrading.md
   .env.example
   download-model.sh
   download-model.ps1
@@ -42,13 +49,14 @@ BUNDLE_PATHS=(
 mkdir -p "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"
 
-git -C "$ROOT" archive --format=tar.gz --prefix="${NAME}/" \
-  -o "${OUT_DIR}/${NAME}.tar.gz" HEAD -- "${BUNDLE_PATHS[@]}"
+git -C "$ROOT" archive --format=tar.gz --prefix="${SOURCE_NAME}/" \
+  -o "${OUT_DIR}/${SOURCE_NAME}.tar.gz" HEAD
 
-if command -v sha256sum >/dev/null 2>&1; then
-  (cd "$OUT_DIR" && sha256sum "${NAME}.tar.gz" > SHA256SUMS)
-else
-  (cd "$OUT_DIR" && shasum -a 256 "${NAME}.tar.gz" > SHA256SUMS)
-fi
+git -C "$ROOT" archive --format=tar.gz --prefix="${DEPLOY_NAME}/" \
+  -o "${OUT_DIR}/${DEPLOY_NAME}.tar.gz" HEAD -- "${BUNDLE_PATHS[@]}"
 
-echo "Created ${OUT_DIR}/${NAME}.tar.gz"
+if command -v sha256sum >/dev/null 2>&1; then SUM=(sha256sum); else SUM=(shasum -a 256); fi
+(cd "$OUT_DIR" && "${SUM[@]}" "${SOURCE_NAME}.tar.gz" "${DEPLOY_NAME}.tar.gz" > SHA256SUMS)
+
+echo "Created ${OUT_DIR}/${SOURCE_NAME}.tar.gz"
+echo "Created ${OUT_DIR}/${DEPLOY_NAME}.tar.gz"
