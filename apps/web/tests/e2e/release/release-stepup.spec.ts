@@ -9,6 +9,7 @@
 // Close and payout are covered by Jest only (a payout needs a closed period with a weigh ticket, which no release fixture has).
 import { test, expect, type Page } from '@playwright/test'
 import { ADMIN_USERNAME, COOPS, ageSession, answerOtp, dropWebSession, loginAs, readSession, releasePassword, settleTemporaryPassword, ssoRelogin, watchInFlight, withAuthTime } from './release-helpers'
+import { setFullInterfaceScale } from '../helpers/workspace-menu'
 
 test.describe.configure({ mode: 'serial' })
 
@@ -136,6 +137,7 @@ for (const probe of W3_28_HOUSEHOLDS) {
     try {
       await page.setViewportSize({ width: probe.width, height: probe.height })
       await page.goto('/accountant/inputs')
+      await setFullInterfaceScale(page) // ruling 97: the shell draws at 80% by default, and this probe measures control sizes
       await section.getByLabel('Hộ', { exact: true }).fill(householdName)
       await section.getByRole('button', { name: new RegExp(householdName) }).click()
       await section.getByRole('combobox').selectOption('970436')
