@@ -9,12 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **The manager dashboard shows one HPDI section.** When the Showcase mode and the HPDI-Mini switch are both on, `/manager/dashboard` no longer shows the separate tea H-P-D-I card above the board. The HPDI-Mini card and the Vitality panel now sit together in one section titled "Trục H–P–D–I & Sức sống số", placed after the operations board, and the legacy tea HPDI figures are not loaded in that case. The HPDI-Mini card names the standard formula (`hpdi-formula@1.0.0`, `H = 100 − (P + D + I)`) in place of the "not yet opened" line, and its legend cells are boxed.
+- **The HPDI block on `/manager/dashboard` moves below the operations board and the link row, for every manager.** It is now a `<section id="dashboard-hpdi">` after those two blocks; before, a `<div>` above them. This holds with any switch setting, a fresh install included.
+- **With Showcase mode and the HPDI-Mini switch both on, the dashboard shows one HPDI section.** The separate tea H-P-D-I card is not shown and its data is not loaded; the HPDI-Mini card and the Vitality panel sit together under the title "Trục H–P–D–I & Sức sống số". When Action Hub is also on, the HPDI-Mini card names the standard formula (`hpdi-formula@1.0.0`, `H = 100 − (P + D + I)`) in place of the "not yet opened" line and points to the Studio bar above it.
+- **The HPDI-Mini legend cells are boxed**, wherever the HPDI-Mini card is shown.
 - **The DTI · HPDI · Vitality studio no longer carries demo or judging-panel wording.** The heading, the toolbar label, the methodology note, the Vitality note and one archetype badge now describe a comparison of digital capability instead of a presentation to a panel. No score or formula changes.
-
-### Fixed
-
-- **Four switch-gated read routes are no longer cached at build time.** `GET /api/care/tickets`, `/api/care/tickets/stats`, `/api/care/tickets/summary` and `/api/staff-tasks/orphans` read their switch (`DXOS_CARE_TICKETS`, `DXOS_STAFF_TASK_HANDOVER`) when called; they are now `force-dynamic`, so a build made with the switch off cannot keep answering 404 after the switch is turned on.
+- **Four switch-gated read routes are marked `force-dynamic`.** `GET /api/care/tickets`, `/api/care/tickets/stats`, `/api/care/tickets/summary` and `/api/staff-tasks/orphans` read their switch (`DXOS_CARE_TICKETS`, `DXOS_STAFF_TASK_HANDOVER`) when a request arrives, so the answer always follows the switch as it is at that moment and a build cannot keep an answer made while the switch was off. Their answers do not otherwise change.
 
 ## [2.0.0] - 2026-12-06
 
