@@ -137,8 +137,8 @@ make platform-up && make web-up
 make demo-base-seed && make demo-seed && make demo-seed-shrimp && make demo-seed-lychee && make demo-seed-rice
 ./dxos demo accounts
 
-# 3. Or run prebuilt release images (v2.0.0)
-make demo-up OPENTEA_VERSION=2.0.0
+# 3. Or run prebuilt release images (v2.0.1)
+make demo-up OPENTEA_VERSION=2.0.1
 
 # 4. Run headless Core only (no web UI)
 make up-headless
