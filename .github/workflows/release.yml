@@ -126,6 +126,9 @@ jobs:
       - name: Build deployment bundle
         run: bash scripts/package-release.sh "$VERSION" dist
 
+      - name: Write software bill of materials (SPDX JSON)
+        run: bash scripts/sbom.sh dist
+
       - name: Write release notes
         run: |
           prefix="ghcr.io/${GITHUB_REPOSITORY,,}"
@@ -161,4 +164,4 @@ jobs:
           flags=(--verify-tag --title "OpenCoop DX-OS v${VERSION}" --notes-file dist/notes.md)
           [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
           gh release create "$GITHUB_REF_NAME" \
-            "dist/opentea-dx-os-${VERSION}.tar.gz" dist/SHA256SUMS "${flags[@]}"
+            "dist/opentea-dx-os-${VERSION}.tar.gz" dist/SHA256SUMS dist/source.spdx.json "${flags[@]}"
