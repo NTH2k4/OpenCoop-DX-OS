@@ -730,6 +730,8 @@ services:
       # The OA's app id and secret refresh the OA token; the tokens themselves live in the web (platform.zalo_credentials).
       ZALO_APP_ID: ${ZALO_APP_ID:-}
       ZALO_APP_SECRET: ${ZALO_APP_SECRET:-}
+      # Exact host names the relay may download user images from, comma-separated; empty refuses every image (dxos_zalo/media.py).
+      ZALO_MEDIA_HOSTS: ${ZALO_MEDIA_HOSTS:-}
       DXOS_GATEWAY_URL: http://apisix:9081
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080/realms/agrimarket
       DXOS_ZALO_ENV_DIR: /run/dxos-zalo

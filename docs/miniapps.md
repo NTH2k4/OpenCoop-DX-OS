@@ -757,7 +757,7 @@ cd .. && dxos dev my-app                                        # mở http://12
    - Gửi một lời nhắn: form đi qua web, gateway, tới app, rồi app chuyển hướng 303 về trang có lời nhắn.
    - Đổi giao diện sáng/tối ở thanh trên rồi mở lại trang: khung nhận `?theme=`.
 5. **Chạy test của app:** `cd miniapps/hello && python3 -m unittest`.
-6. **Viết app của anh:**
+6. **Viết app của anh:** cách nhanh nhất là `dxos init my-app --template python` ở đầu mục này, lệnh này dựng sẵn một app chạy được với mọi tên đã điền. Muốn bắt đầu từ app mẫu thì chép nó rồi đổi tên trong mã của app mới (đây là mã nguồn của chính app anh viết, không phải cấu hình của nền tảng):
    ```bash
    cp -R miniapps/hello miniapps/my-app
    ```
