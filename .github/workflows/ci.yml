@@ -586,8 +586,8 @@ jobs:
           # Every browser spec comes from one IP, so a Playwright retry must not hit the public 10/min limit.
           DXOS_APP_PUBLIC_LIMIT: "1000"
         run: make web-up
-      # The Quick Start is done and nothing has asked for n8n (ADR 0008). Before the agentic smoke, which installs tea-shop (its n8n workflows
-      # make ./dxos pull n8n for a one-off import).
+      # The Quick Start is done and nothing has asked for n8n (ADR 0008). Before the agentic smoke, which installs tea-shop: n8n is turned on
+      # in the step after this one, so that install imports into a running n8n.
       - name: Core Without n8n
         run: bash platform/tests/smoke-core-without-n8n.sh
       # The agentic smoke installs tea-shop, whose n8n workflows need a running n8n: turn it on through the documented option.

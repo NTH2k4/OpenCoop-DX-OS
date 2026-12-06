@@ -16,7 +16,7 @@ n8n phát hành theo Sustainable Use License, không nằm trong danh sách OSI.
 ## Quyết định
 
 1. Dịch vụ `n8n` thuộc profile compose `workflow`. Không lệnh mặc định nào (`make platform-up`, `make up-core`, `make up-headless`, `make up`, `docker compose up`) tải ảnh hay khởi động n8n. `make platform-up` không còn nêu tên `n8n`.
-2. Cách duy nhất được tài liệu hoá để bật n8n là `make up-workflow` (nhóm `EXTRAS_WORKFLOW`); `make stop-extras` tắt nó và gỡ đăng ký sự kiện `n8n-notifications`. Mọi lệnh trong repository nêu tên `n8n` đều truyền `--profile workflow` (`ps`, `exec`, `restart`, `stop`, `down`, `run`). Tài liệu Docker chỉ nói profile tự bật cho `up` và `run`; với các lệnh khác chưa xác nhận, nên cờ được truyền rõ.
+2. Cách duy nhất được tài liệu hoá để bật n8n là `make up-workflow` (nhóm `EXTRAS_WORKFLOW`); `make stop-extras` tắt nó và gỡ đăng ký sự kiện `n8n-notifications`. Mọi lệnh nêu tên `n8n` chạy với tệp compose của phiên bản này đều truyền `--profile workflow` (riêng `$COMPOSE stop n8n` ở bước lùi bản trong README chạy với tệp compose của bản cũ, không có profile, nên không cần cờ) (`ps`, `exec`, `restart`, `stop`, `down`, `run`). Tài liệu Docker chỉ nói profile tự bật cho `up` và `run`; với các lệnh khác chưa xác nhận, nên cờ được truyền rõ.
 3. Khởi động lại sau migrate không đổi: n8n đang chạy thì được khởi động lại, n8n đang tắt thì không bao giờ bị bật.
 
 ## Cái gì cần n8n
@@ -28,7 +28,7 @@ n8n phát hành theo Sustainable Use License, không nằm trong danh sách OSI.
 
 ## Cái gì chạy khi không có n8n
 
-Đăng nhập (Keycloak), bảng điều hành, Kho ứng dụng (trừ các app mang workflow nói trên), mini-app không có workflow, gateway, Hasura, dữ liệu mẫu, `dxos-outbox` (khi chưa cài app nào đăng ký tới n8n và chưa chạy `make up-workflow`, không có đăng ký nào tới n8n), agent với Ollama cục bộ, cảm biến, tài liệu. Không cần khoá API ngoài. CI chứng minh bằng bước "Core Without n8n" của job `Platform Smoke Test`: không có container n8n, không có ảnh n8n trên máy chạy, không đặt khoá API mô hình ngoài, Keycloak cấp token (password grant) cho một quản lý và trang bảng điều hành trả lời 200 với phiên dựng từ token đó. Luồng đăng nhập bằng trình duyệt của web không được bước này thử (đã có Browser Smoke riêng); chưa chạy trên CI tại thời điểm viết ADR.
+Đăng nhập (Keycloak), bảng điều hành, Kho ứng dụng (trừ các app mang workflow nói trên), mini-app không có workflow, gateway, Hasura, dữ liệu mẫu, `dxos-outbox` (khi chưa cài app nào đăng ký tới n8n và chưa chạy `make up-workflow`, không có đăng ký nào tới n8n), agent với Ollama cục bộ, cảm biến, tài liệu. Không cần khoá API ngoài. CI chứng minh bằng bước "Core Without n8n" của job `Platform Smoke Test`: không có container n8n, không có ảnh n8n trên máy chạy, không đặt khoá API mô hình ngoài, Keycloak cấp token (password grant) cho một quản lý và trang bảng điều hành trả lời 200 với phiên dựng từ token đó. Luồng đăng nhập bằng biểu mẫu của web không được bước này thử; chưa chạy trên CI tại thời điểm viết ADR.
 
 ## Cách bật
 
@@ -41,7 +41,7 @@ make up-workflow                  # thêm n8n (tải ảnh n8nio/n8n lần đầ
 
 - Người dùng Lõi không còn nhận thành phần không phải OSI mà không chọn.
 - Khối A và B của phần nâng cấp trong README (dùng `make`): n8n đang chạy vẫn chạy và được khởi động lại sau migrate, n8n đang tắt để nguyên. Khối C (gói phát hành, không có Makefile): n8n bị dừng ở đầu khối và không được bật lại; chạy `$COMPOSE --profile workflow up -d n8n`. Lùi về bản cũ (1.46.0 trở xuống) trong khối C dùng compose của bản đó, không có profile, nên `up -d` bật lại n8n.
-- Cài `tea-shop` hoặc `hello-node` khi n8n tắt vẫn tải ảnh n8n để nhập tạm, và sự kiện của chúng dồn thành cảnh báo (xem trên). Muốn tránh: bật n8n trước (`make up-workflow`) hoặc không cài các app đó. Đây là giới hạn đã biết, chưa đổi trong ADR này.
+- Cài `tea-shop` hoặc `hello-node` khi n8n tắt đều tải ảnh n8n để nhập tạm. Cảnh báo outbox chỉ áp dụng cho `tea-shop`: workflow `ping` của `hello-node` (`miniapps/hello-node/app.yaml`) không có `on:` nên không tạo đăng ký outbox nào. Muốn tránh: bật n8n trước (`make up-workflow`) hoặc không cài các app đó. Đây là giới hạn đã biết, chưa đổi trong ADR này.
 
 ## Đường rút lui
 

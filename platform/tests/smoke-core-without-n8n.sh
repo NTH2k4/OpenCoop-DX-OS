@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 # Proof that the Core runs without the one non-OSI component (ADR 0008). Run after the documented Quick Start commands
 # (make platform-up, seed, make web-up) and before anything installs an app that carries n8n workflows (that install may pull n8n):
-# no container and no image of n8n, no external model API key, sign-in works and the manager dashboard answers.
+# no container and no image of n8n, no external model API key, Keycloak issues a password-grant token to a manager, and the manager dashboard answers 200 for a session built from that token (the web sign-in form is not exercised).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source platform/tests/lib.sh
