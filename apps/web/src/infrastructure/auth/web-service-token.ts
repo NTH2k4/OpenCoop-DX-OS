@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises'
 import { DomainError } from '@/domain/errors'
 import { parseEnvFile, ROLES_ENV_FILE } from './dxos-web-roles.client'
+import { KEYCLOAK_REALM } from '@/lib/auth/token-refresh'
 
 const CLIENT_ID = 'dxos-web-service'
 const TOKEN_SAFETY_MS = 5_000
@@ -37,7 +38,7 @@ export class WebServiceTokenProvider {
     if (this.token && this.token.expiresAt > this.now() + TOKEN_SAFETY_MS) return this.token.value
     const secret = await this.secret()
     if (!secret) throw new DomainError(WEB_SERVICE_NOT_ENABLED)
-    const realm = this.env.KEYCLOAK_INTERNAL_URL || 'http://keycloak:8080/realms/agrimarket'
+    const realm = this.env.KEYCLOAK_INTERNAL_URL || `http://keycloak:8080/realms/${KEYCLOAK_REALM}`
     const res = await this.fetchImpl(`${realm}/protocol/openid-connect/token`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

@@ -5,8 +5,10 @@ import type { JWT } from 'next-auth/jwt'
 import { logger } from '@/lib/logger'
 import { rolesFromRealmRoles, validActiveRole } from '@/lib/auth/roles'
 
+export const KEYCLOAK_REALM = process.env.KEYCLOAK_REALM || 'agrimarket'
+
 // Internal Keycloak URL (container-to-container) dùng cho token/userinfo
-export const KEYCLOAK_INTERNAL = process.env.KEYCLOAK_INTERNAL_URL || process.env.KEYCLOAK_ISSUER || 'http://localhost:8080/realms/agrimarket'
+export const KEYCLOAK_INTERNAL = process.env.KEYCLOAK_INTERNAL_URL || process.env.KEYCLOAK_ISSUER || `http://localhost:8080/realms/${KEYCLOAK_REALM}`
 export const KEYCLOAK_CLIENT_ID = process.env.KEYCLOAK_CLIENT_ID || 'nextjs-web'
 export const KEYCLOAK_CLIENT_SECRET = process.env.KEYCLOAK_CLIENT_SECRET || 'agrimarket-secret-key'
 

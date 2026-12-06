@@ -4,6 +4,7 @@
 import { AuthManagementPort, RegisterData, MemberData, MemberDetail } from '@/domain/auth/ports/auth-management.port'
 import { logger } from '@/lib/logger'
 import { ValidationError } from '@/domain/errors'
+import { KEYCLOAK_REALM } from '@/lib/auth/token-refresh'
 
 export interface KeycloakUserResponse {
   id: string;
@@ -33,8 +34,8 @@ export class KeycloakAdminAdapter implements AuthManagementPort {
   private readonly adminPass: string;
 
   constructor() {
-    this.baseUrl = process.env.KEYCLOAK_INTERNAL_URL?.replace('/realms/agrimarket', '') || 'http://keycloak:8080';
-    this.realm = 'agrimarket';
+    this.baseUrl = process.env.KEYCLOAK_INTERNAL_URL?.replace(`/realms/${KEYCLOAK_REALM}`, '') || 'http://keycloak:8080';
+    this.realm = KEYCLOAK_REALM;
     const adminUser = process.env.KC_BOOTSTRAP_ADMIN_USERNAME || process.env.KEYCLOAK_ADMIN;
     const adminPass = process.env.KC_BOOTSTRAP_ADMIN_PASSWORD || process.env.KEYCLOAK_ADMIN_PASSWORD;
     if (process.env.NODE_ENV === 'production' && !(adminUser && adminPass)) {

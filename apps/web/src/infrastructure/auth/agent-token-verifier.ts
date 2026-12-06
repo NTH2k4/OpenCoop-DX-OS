@@ -13,6 +13,7 @@ import { ZALO_CLIENT_ID, type VerifiedZaloToken, type ZaloTokenVerifier } from '
 import type { UserTokenVerifier, VerifiedUserToken } from '@/domain/auth/ports/UserTokenVerifier'
 import { MCP_CLIENT_ID, type McpTokenVerifier, type VerifiedMcpToken } from '@/domain/mcp/ports/McpTokenVerifier'
 import { ForbiddenError, UnauthorizedError } from '@/domain/errors'
+import { KEYCLOAK_REALM } from '@/lib/auth/token-refresh'
 
 const TEN_MINUTES_MS = 10 * 60 * 1000
 const JWKS_TIMEOUT_MS = 5000
@@ -41,11 +42,11 @@ export interface KeycloakJwtVerifierOptions {
 }
 
 function defaultKeycloakInternal(): string {
-  return process.env.KEYCLOAK_INTERNAL_URL || process.env.KEYCLOAK_ISSUER || 'http://localhost:8080/realms/agrimarket'
+  return process.env.KEYCLOAK_INTERNAL_URL || process.env.KEYCLOAK_ISSUER || `http://localhost:8080/realms/${KEYCLOAK_REALM}`
 }
 
 function defaultKeycloakIssuer(): string {
-  return process.env.KEYCLOAK_ISSUER || 'http://localhost:8080/realms/agrimarket'
+  return process.env.KEYCLOAK_ISSUER || `http://localhost:8080/realms/${KEYCLOAK_REALM}`
 }
 
 function decodeJwtPart(segment: string): Record<string, unknown> {
