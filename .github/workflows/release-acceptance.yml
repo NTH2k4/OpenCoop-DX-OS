@@ -684,7 +684,6 @@ jobs:
     env:
       OPENTEA_VERSION: ${{ needs.prepare.outputs.version }}
       OPENTEA_IMAGE_PREFIX: ${{ needs.prepare.outputs.prefix }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Free Runner Disk
         run: |
@@ -695,6 +694,8 @@ jobs:
       # 2.0.0 and later ship opencoop-dx-os-<version>-deploy.tar.gz; 1.46.0 and earlier ship opentea-dx-os-<version>.tar.gz.
       - name: Download the release assets, check SHA256SUMS, unpack the bundle
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           DL="$RUNNER_TEMP/release-assets"; X="$RUNNER_TEMP/bundle"
           mkdir -p "$DL" "$X"
@@ -771,7 +772,12 @@ jobs:
           $COMPOSE run --rm platform-init
           echo "- platform-init (second run) exited 0" >> "$RUNNER_TEMP/proof.md"
           $COMPOSE up -d --no-build
-          if $COMPOSE config --services | grep -qx n8n; then $COMPOSE stop n8n; fi
+          # No pipe into an early-exiting reader: grep -q would end the pipe at the first match and pipefail would skip the stop silently.
+          SERVICES="$($COMPOSE config --services)"
+          if grep -qx n8n <<<"$SERVICES"; then $COMPOSE stop n8n; fi
+          RUNNING="$($COMPOSE ps --services --status running)"
+          if grep -qx n8n <<<"$RUNNING"; then echo "::error::n8n is running; the bundle job must not start it"; exit 1; fi
+          echo "- n8n is not running (stopped on a release whose compose starts it by default, never started where it sits behind the workflow profile)" >> "$RUNNER_TEMP/proof.md"
 
       - name: Probe the running program
         shell: bash
@@ -780,11 +786,11 @@ jobs:
           COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
           # The web has no healthcheck: wait, bounded (60 tries, 5 s apart), for its health route, its login page and the realm of Keycloak.
           curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:3000/api/health
-          echo "- web /api/health answers 200 on port 3000" >> "$RUNNER_TEMP/proof.md"
+          echo "- web /api/health answers without an error status on port 3000" >> "$RUNNER_TEMP/proof.md"
           curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:3000/login
-          echo "- web /login answers 200 on port 3000" >> "$RUNNER_TEMP/proof.md"
+          echo "- web /login answers without an error status on port 3000" >> "$RUNNER_TEMP/proof.md"
           curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:8080/realms/agrimarket/.well-known/openid-configuration
-          echo "- Keycloak realm agrimarket answers 200 on port 8080" >> "$RUNNER_TEMP/proof.md"
+          echo "- Keycloak realm agrimarket answers without an error status on port 8080" >> "$RUNNER_TEMP/proof.md"
           WT="$(git rev-parse --is-inside-work-tree 2>&1 || true)"
           {
             echo "- git rev-parse --is-inside-work-tree in the bundle folder (it must fail): \`$WT\`"

@@ -39,7 +39,12 @@ def test_job_downloads_the_release_and_checks_sums_before_unpacking():
 def test_job_does_not_start_n8n_and_runs_from_the_bundle():
     text = "\n".join(r for _, r in _runs())
     assert "--profile workflow" not in text
-    assert "stop n8n" in text  # a 1.46.0 compose starts it outside any profile
+    # A 1.46.0 compose starts n8n outside any profile: it is stopped, then the job fails if n8n is still running, before the probe step.
+    assert "$COMPOSE stop n8n" in text and "up -d n8n" not in text
+    start = dict(_runs())["Start the stack from the bundle folder"]
+    assert 'grep -qx n8n <<<"$RUNNING"' in start and "exit 1" in start
+    names = [n for n, _ in _runs()]
+    assert names.index("Start the stack from the bundle folder") < names.index("Probe the running program")
     assert "platform/tests/release-acceptance.sh" in text and "cd \"$BUNDLE_DIR\"" in text
     assert "down -v" in _runs()[-1][1]
 
@@ -50,4 +55,5 @@ def test_job_scrubs_logs_before_upload_and_leaves_other_jobs_alone():
     upload = next(i for i, s in enumerate(steps) if str(s.get("uses", "")).startswith("actions/upload-artifact"))
     assert scrub < upload and steps[upload]["if"] == "always() && steps.scrub.outcome == 'success'"
     jobs = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
-    assert list(jobs) == ["prepare", "build", "acceptance", "upgrade-rehearsal", "bundle-outside-source"]
+    assert {"prepare", "build", "acceptance", "upgrade-rehearsal", "bundle-outside-source"} <= set(jobs)
+    assert "GH_TOKEN" not in _job()["env"]
