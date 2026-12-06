@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # v1.25.0 — OLP 2026 Championship Upgrades (Smart Workflow, Lineage Recall, HPDI Telemetry & Open Standards) — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Deliver five surgical, zero-new-container upgrades on top of `v1.24.0` that eliminate remaining Agentic/UX workflow friction and add verifiable lineage recall, live 0–100 H-P-D-I maturity telemetry, GS1/NGSI-LD open standards, and MQTT batch roasting thermal verification for the OLP 2026 national open-source finals.
 
 **Architecture:** All five upgrades build strictly inside existing Hexagonal boundaries (`apps/web/src/{domain,application,infrastructure,app}` and `platform/dataops`) with zero new Docker containers and zero new third-party npm/pip dependencies. Live cooperative AI Q&A, lineage traversal, HPDI scoring, and roasting-curve evaluation live as pure TypeScript domain functions backed by thin Prisma/Postgres read ports; cryptographic evidence bundles use Node's built-in `node:crypto` Ed25519 primitives; workshop thermal readings extend the existing `mosquitto` -> `dxos-ingest` -> `dxos-lifecycle` Parquet pipeline.
@@ -20,7 +18,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - **Strict Tenant & PII Isolation:** Every query filters by `htx_profile_id` / `htx_code` from `requireTenant()`. Public endpoints (`/q/[lot_code]`, `/01/[gtin]/10/[lot_code]`, `/api/public/verify-key`) never expose farmer phone numbers, bank accounts, or household names when `public_show_names = false`.
 - **Poka-yoke Invariants Preserved:** Food safety (`harvest.approve`, `journal.approve`) and money actions remain `autonomy: 'never'`. Recall drills are strictly read-only simulations (`dry_run: true`) and never mutate `lots` or `sales_orders`.
 - **English-Only Identifiers:** All file names, TypeScript/Python identifiers, SQL tables/columns, and API field names use English only; user-facing UI copy and error messages use clear Vietnamese.
-- **Commits:** Conventional Commits in English, no AI attribution trailers. Update `docs/api-contract.md`, `docs/database-schema.md` (`python3 scripts/check-schema-doc.py`), `docs/rules-and-limits.md`, `CHANGELOG.md`, and `docs/timelines/YYYY-MM-DD.md`.
+- **Commits:** Conventional Commits in English. Update `docs/api-contract.md`, `docs/database-schema.md` (`python3 scripts/check-schema-doc.py`), `docs/rules-and-limits.md`, `CHANGELOG.md`, and `docs/timelines/YYYY-MM-DD.md`.
 
 ## Review Focus
 

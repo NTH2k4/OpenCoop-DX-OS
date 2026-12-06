@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Bắt đầu đọc tài liệu
 
 Trang này giúp bạn chọn đúng tài liệu theo vai trò. Mọi trang trong mục tài liệu được tạo từ các tệp Markdown trong kho mã nguồn, nên nội dung luôn khớp với mã nguồn tại thời điểm xuất bản.

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Dependencies — OpenCoop DX-OS
 
 This document lists all third-party libraries and services used in the project,
@@ -357,13 +361,48 @@ The wheelhouse (`/wheels`) and the libraries a generated app may use are exactly
 
 ## License Compatibility
 
-All direct dependencies use OSI-approved licenses (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC)
-that are fully compatible with the project's **MIT License**.
+The project's own code is under the **MIT License**. What it depends on falls into four groups; every row is in the tables of this file.
 
-The only non-OSI dependency is **n8n** (Sustainable Use License), which is used as an
-external Docker service communicating via HTTP API only — no source code is imported or bundled.
-This follows the same integration pattern as using any external SaaS API and does not
-affect the project's MIT licensing.
+1. **Libraries the project's code imports or links.** Their licences let MIT-licensed code depend on them: MIT, Apache-2.0,
+   BSD-2-Clause, BSD-3-Clause, ISC, PSF-2.0 and the PostgreSQL License. A few are weak-copyleft and are used unmodified through
+   their public interface only: `psycopg[binary]` (LGPL-3.0, dynamically linked), `paho-mqtt` (EPL-2.0 OR BSD-3-Clause, used under
+   BSD-3-Clause), JUnit 4 (EPL-1.0, tests of `apps/staff-mobile` only), and, among the transitive npm packages of `apps/web`,
+   `lightningcss` and `axe-core` (MPL-2.0, build and test tools). `caniuse-lite` (CC-BY-4.0) is browser-support data read at build time.
+2. **Separate programs under the GPL or EPL.** They run as their own processes or containers and are not linked into the project's
+   code: PostGIS (GPL-2.0-or-later, an extension loaded by PostgreSQL in the database image), ClamAV (GPL-2.0, a network service),
+   `poppler-utils` (GPL-2.0 or GPL-3.0, command-line programs), Mosquitto (EPL-2.0, a network service), `git` in the optional builder
+   image (GPL-2.0) and `fsfe/reuse-action` (GPL-3.0-or-later, CI only). All of these licences are OSI-approved. The project's
+   container images that carry such components ship a notice and the GNU licence texts
+   (`docker/image-notices/`, `docs/olp-2026/license-compliance.md` section 6).
+3. **Two components that are not under an OSI-approved licence.** Both are optional, off by default, and in no release archive
+   and no published image of this project:
+   - **n8n** (Sustainable Use License): a separate container in the compose profile `workflow`, started only by `make up-workflow`
+     and reached over HTTP. No n8n code is imported, linked or bundled. The Core runs without it
+     (`platform/tests/test_core_without_n8n.py`, `platform/tests/smoke-core-without-n8n.sh`); see
+     [ADR 0001](./docs/adr/0001-n8n-workflow-engine.md) and [ADR 0008](./docs/adr/0008-n8n-optional-component.md).
+   - **`@anthropic-ai/claude-code`** (proprietary): installed into the locally built `dxos-builder` image only when the operator
+     lists it in `DXOS_BUILDER_TOOLS`; the default tool is `@openai/codex` (Apache-2.0).
+4. **Web services called at run time.** No code of theirs is distributed with the project; each has its own terms of use. They are
+   listed under "External services" below and under "Agent external providers" above.
+
+Third-party files kept in the repository (fonts, the Gradle wrapper, Flutter template files, a voice configuration) and their
+licences are listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and annotated in `REUSE.toml`.
+
+---
+
+## External services (called at run time)
+
+None of these is needed to build or start the stack. No client library of theirs is bundled beyond the npm packages listed above.
+
+| Service | Where it is called | Terms | What it gives |
+|---------|--------------------|-------|---------------|
+| Esri ArcGIS Online basemap tiles (`server.arcgisonline.com`: World Street Map, World Imagery, reference layers) | By the user's browser, `apps/web/src/components/features/map/map-layers.ts` | Proprietary service, [Esri terms of use](https://www.esri.com/en-us/legal/terms/full-master-agreement) and attribution "Tiles © Esri"; not open data | Street and satellite background of the parcel and zone maps |
+| Esri ArcGIS geocoding (through `EsriProvider` of the MIT package `leaflet-geosearch`) | By the user's browser, `apps/web/src/app/officer/farm-zones/setup/_components/SetupMapClient.tsx` | Proprietary service, Esri terms of use | Place search on the zone set-up map |
+| [Nominatim](https://nominatim.openstreetmap.org/) of the OpenStreetMap Foundation | By the web server, `apps/web/src/infrastructure/geocoding/NominatimAdapter.ts`, `apps/web/src/app/api/partners/route.ts` | Data © OpenStreetMap contributors, ODbL 1.0; [usage policy](https://operations.osmfoundation.org/policies/nominatim/) (at most 1 request per second, identified User-Agent) | Address to coordinates |
+| [Open-Meteo](https://open-meteo.com/) forecast API | By the web server, `apps/web/src/infrastructure/external/open-meteo-adapter.ts`, `open-meteo-detail.ts`, `apps/web/src/app/api/farm/parcels/[id]/soil-health/route.ts`, `apps/web/src/application/telegram/chat/tools/soil.ts`; also by the optional n8n workflow `workflows/weather-sync.json` | Data CC BY 4.0; the free API is for non-commercial use, no key | Weather and soil readings |
+| exchangerate-api.com (`/v4/latest/USD`) | By the optional n8n workflow `workflows/fx-rates-sync.json` | Third-party service under its own terms of use | USD/VND rate of the market summary (the widget `MarketSummaryWidget.tsx` labels this source "Frankfurter") |
+| [UN Comtrade API](https://comtradeplus.un.org/) (`comtradeapi.un.org`) | By the optional n8n workflow `workflows/comtrade_export_sync.json` | United Nations terms of use for Comtrade data | Tea export statistics |
+| unpkg.com (Leaflet 1.9.4 marker images) | By the user's browser, the three map components that set `L.Icon.Default` | Leaflet is BSD-2-Clause; unpkg is a public CDN | Default marker icons |
 
 ---
 

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Sources (accessed 2026-12-01)
 
 1. Open-Meteo Historical Weather API (ERA5), https://archive-api.open-meteo.com/v1/archive, lat 9.60 lon 106.10 (grid 9.596/106.071). Licence CC BY 4.0; attribution: "Weather data by Open-Meteo.com". Used for weather.csv.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 # Ensure shell scripts always use LF line endings
 *.sh text eol=lf
 *.bash text eol=lf

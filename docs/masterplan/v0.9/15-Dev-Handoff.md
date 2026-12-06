@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Handoff cho đội Dev / AI coding agents
 
 ## Mệnh lệnh chung (đề xuất PO phê duyệt)

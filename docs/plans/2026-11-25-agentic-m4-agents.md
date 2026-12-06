@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M4: field, disease, harvest and bulletin agents — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** four new agents per cooperative — A2 `field-watch`, A3 `disease-watch`, A4 `harvest-ready`, A5 `bulletin` — propose the catalogue actions `notification.internal`, `notification.households`, `disease.inspection`, `harvest.approve` and `bulletin.publish`. A person approves every proposal on the web or in Telegram, as for A1. Milestone M4 of issue #55.
 
 **Architecture:** rules decide whether there is a problem (thresholds, distances, dates); the LLM only writes the bulletin text. Messages to households are never free text: the agent sends a template id and typed slots, and the web renders the Vietnamese copy (spec §6, test 32). The web catalogue learns actions whose subject is not a journal entry, evidence rows from five more tables, and a repeat window so a decided warning is not proposed again the same day.

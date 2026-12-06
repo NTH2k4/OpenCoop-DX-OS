@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Đặc tả thiết kế — Tầng 1: Nền tảng Dịch vụ Lõi (DX-OS Open-Core)
 
 > **Trạng thái:** Đã duyệt — giai đoạn 1a đã triển khai trên nhánh feat/tier1a-core-services (2026-11-08)

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Phase 1 S4 — Input Advances, Member Ledger and Settlement with VietQR Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Record input advances as household debt, keep an append-only member ledger, let the accountant prepare and the cooperative head close a settlement period that computes `leaf money − input debt = net payable` per household, and print a slip with a VietQR code for the payout.
 
 **Architecture:** Track BE (Sonnet) and track FE (Codex) in parallel, both branched from `feat/phase1-value-chain` after S3 has merged. The ledger is append-only in the database. Settlement maths is a pure domain function. VietQR is a TypeScript port of the tested Python module on commit `b60708fb`.

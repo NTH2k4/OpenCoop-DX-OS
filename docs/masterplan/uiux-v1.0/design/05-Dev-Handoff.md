@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Handoff — OpenCoop UI/UX Master Design v1.0 (candidate)
 
 ## A. Quyết định đã chọn trong thiết kế

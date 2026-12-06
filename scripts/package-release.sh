@@ -16,7 +16,8 @@ OUT_DIR="${2:?usage: package-release.sh <version> <output-dir>}"
 SOURCE_NAME="opencoop-dx-os-${VERSION}-source"
 DEPLOY_NAME="opencoop-dx-os-${VERSION}-deploy"
 
-# Everything the release compose stack mounts or needs at deploy time; no web application source.
+# Everything the release compose stack mounts or needs at deploy time, and what ./dxos needs to validate and install mini-apps
+# (dxos, miniapps, the web package.json it reads the core version from); no web application source.
 BUNDLE_PATHS=(
   LICENSE
   README.md
@@ -41,6 +42,9 @@ BUNDLE_PATHS=(
   piper-voices
   workflows
   platform
+  dxos
+  miniapps
+  apps/web/package.json
   apps/web/prisma
   scripts/schema-move-rollback-core.sql
   scripts/schema-move-rollback-tea.sql

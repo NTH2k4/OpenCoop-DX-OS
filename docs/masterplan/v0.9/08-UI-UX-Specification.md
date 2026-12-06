@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # UI/UX & kiến trúc thông tin — giữ Workspace v4, hoàn thiện chiều sâu
 
 ## Design decisions

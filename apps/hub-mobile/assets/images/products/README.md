@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 Product pictures
 
 One picture per product, named after the product id: `prod-01.jpg`, `prod-02.jpg`, ...

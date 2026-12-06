@@ -44,7 +44,7 @@ OpenCoop tiếp cận vấn đề từ kiến trúc: xây dựng **một lõi d�
 
 Dự án được phát triển dựa trên phương pháp luận [Hệ điều hành Doanh nghiệp số (DX-OS)](https://opendigitransform.gitbook.io/dx-os) của TS. Tạ Tuấn Anh, theo chủ đề [DX-OS Open-Core — OLP PMNM 2026](https://www.vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html).
 
-> **Lưu ý phiên bản:** Bản phát hành mà tài liệu này mô tả là [v2.0.1](https://github.com/maiychrus25/OpenCoop-DX-OS/releases/tag/v2.0.1), bao gồm lớp Workspace và các công việc Wave mới. Xem [CHANGELOG](./CHANGELOG.md), [tài liệu hệ thống](./docs/README.md) và [giới hạn đã biết](./docs/deviation-register.md) trước khi đánh giá trạng thái triển khai. Các bằng chứng của một phiên bản không mặc nhiên áp dụng cho phiên bản khác.
+> **Lưu ý phiên bản:** Bản phát hành mà tài liệu này mô tả là [v2.1.0](https://github.com/maiychrus25/OpenCoop-DX-OS/releases/tag/v2.1.0), bao gồm lớp Workspace và các công việc Wave mới. Xem [CHANGELOG](./CHANGELOG.md), [tài liệu hệ thống](./docs/README.md) và [giới hạn đã biết](./docs/deviation-register.md) trước khi đánh giá trạng thái triển khai. Các bằng chứng của một phiên bản không mặc nhiên áp dụng cho phiên bản khác.
 
 ## Kiến trúc H-P-D-I: từ tác nghiệp đến điều hành thông minh
 
@@ -171,11 +171,11 @@ Yêu cầu: Git, Docker, Docker Compose (v2.24+ theo hướng dẫn hiện tại
 ```bash
 git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
 cd OpenCoop-DX-OS
-git checkout v2.0.1
+git checkout v2.1.0
 cp .env.example .env.local
 cp docker/.env.local.example docker/.env.local
 # Dien cac bien va secret theo docs/dev-setup.md truoc khi chay.
-make demo-up OPENTEA_VERSION=2.0.1
+make demo-up OPENTEA_VERSION=2.1.0
 ```
 
 Mở `http://localhost:3000`. Tài khoản, OTP demo và luồng trình diễn được hướng dẫn tại [docs/dev-setup.md](./docs/dev-setup.md). Lệnh tải model và chuẩn bị dữ liệu demo theo cấu hình của phiên bản; không chạy lại trên database production.
@@ -183,13 +183,13 @@ Mở `http://localhost:3000`. Tài khoản, OTP demo và luồng trình diễn �
 <details>
 <summary>Triển khai hoặc nâng cấp từ gói phát hành <code>tar.gz</code> (image GHCR dựng sẵn)</summary>
 
-Từ trang bản phát hành, tải `opencoop-dx-os-2.0.1-deploy.tar.gz` (gói triển khai, không có Makefile) và `SHA256SUMS`; tải thêm `opencoop-dx-os-2.0.1-source.tar.gz` (mã nguồn tại tag) nếu muốn dựng từ nguồn. Quy trình đầy đủ, kể cả lùi về bản trước, nằm ở [docs/upgrading.md](./docs/upgrading.md).
+Từ trang bản phát hành, tải `opencoop-dx-os-2.1.0-deploy.tar.gz` (gói triển khai, không có Makefile) và `SHA256SUMS`; tải thêm `opencoop-dx-os-2.1.0-source.tar.gz` (mã nguồn tại tag) nếu muốn dựng từ nguồn. Quy trình đầy đủ, kể cả lùi về bản trước, nằm ở [docs/upgrading.md](./docs/upgrading.md).
 
 ```bash
 # Kiểm tổng kiểm của tệp đã tải (macOS: shasum -a 256 -c --ignore-missing SHA256SUMS), giải nén và vào thư mục gói
 sha256sum -c --ignore-missing SHA256SUMS
-tar -xzf opencoop-dx-os-2.0.1-deploy.tar.gz && cd opencoop-dx-os-2.0.1-deploy
-export OPENTEA_VERSION=2.0.1
+tar -xzf opencoop-dx-os-2.1.0-deploy.tar.gz && cd opencoop-dx-os-2.1.0-deploy
+export OPENTEA_VERSION=2.1.0
 # Lần đầu triển khai gói phát hành (thứ tự bắt buộc: postgres -> platform-init -> migrate -> platform-init -> up -d --no-build)
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
 $COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
@@ -217,6 +217,8 @@ make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong contai
 ```
 
 Tệp model được tải riêng và kiểm tra SHA-256 theo [`models.sha256`](./models.sha256). Để nạp dữ liệu demo cho database mới, làm theo [dev-setup](./docs/dev-setup.md) (bao gồm yêu cầu Node.js và Python khi chạy công cụ phát triển).
+
+Hệ chính (lõi, web, mini-app và công cụ `dxos`) được dựng hoàn toàn bằng công cụ nguồn mở (Docker, GNU Make, Node.js, Python, Go) trên Linux, macOS hoặc Windows (WSL 2). Ba thành phần đi kèm là tuỳ chọn, không cần để dựng hay chạy hệ chính: hai ứng dụng máy tính `apps/staff-desktop` và `apps/tea-iot` dùng WPF nên chỉ dựng được trên Windows, bằng .NET SDK nguồn mở; bản iOS của `apps/hub-mobile` cần Xcode của Apple, còn bản Android của nó và `apps/staff-mobile` dựng bằng Flutter, Gradle và Android SDK.
 
 ### 3. Chạy lõi không cần giao diện
 

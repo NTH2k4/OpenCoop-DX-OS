@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Screen specification — v1.0 design candidate
 
 ## Phạm vi và cách đọc

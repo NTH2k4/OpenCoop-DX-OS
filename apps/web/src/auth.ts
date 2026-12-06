@@ -7,6 +7,7 @@ import {
   KEYCLOAK_CLIENT_ID,
   KEYCLOAK_CLIENT_SECRET,
   KEYCLOAK_INTERNAL,
+  KEYCLOAK_REALM,
   endKeycloakSession,
   readAuthTime,
   readHtxCode,
@@ -23,7 +24,7 @@ interface KeycloakProfile {
 }
 
 // External Keycloak URL (browser redirect) dùng cho authorization
-const KEYCLOAK_EXTERNAL = process.env.KEYCLOAK_ISSUER || "http://localhost:8080/realms/agrimarket"
+const KEYCLOAK_EXTERNAL = process.env.KEYCLOAK_ISSUER || `http://localhost:8080/realms/${KEYCLOAK_REALM}`
 
 export const { handlers, signIn, signOut, auth, unstable_update } = NextAuth({
   trustHost: true,

@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Phase 1 S1 — Plucking Flush and Pesticide Catalogue Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Tie every journal entry and lot line to one tea plucking flush, make withdrawal checks per flush, and make every spraying pick its withdrawal days from a pesticide catalogue that no channel can undercut.
 
 **Architecture:** Two tracks run in parallel in separate worktrees.
@@ -27,12 +25,11 @@ The main session merges BE first, then UI, then runs the integrated checks.
 - **Audit:** every new table goes into the array in `platform/postgres/init/03-audit-triggers.sql` **and** gets its `dxos_audit_row` trigger inside its migration. Copy the syntax from `apps/web/prisma/migrations/20261127190000_app_builder/migration.sql`.
 - **Agent evidence:** never change agent evidence values or hashes (`application/agent/actions/journal-evidence.ts`, `platform/agent/dxos_agent/evidence.py`, `platform/agent/tests/fixtures/evidence-vectors*.json`).
 - **Tests:** never delete or skip a test of kept behaviour. Update tests whose expectations the spec changes, and say so in the commit body.
-- **Commits:** `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`; English Conventional Commits; no Co-Authored-By; no AI mention; no push.
+- **Commits:** `git -c user.name=maiychrus25 commit`; English Conventional Commits; no push.
 - **Secrets and Docker:** never open `.env*`. Docker only for a throwaway Postgres with a unique name on 127.0.0.1, removed with `docker rm -f -v`. Never touch compose project `docker` containers. Do not run `./dxos`.
 - **Checks before reporting:**
   - `cd apps/web && npm test -- --ci && npm run lint && npx tsc --noEmit` (run `npx prisma generate` first after schema changes);
   - for BE also `python -m pytest -q` in `platform/agent` and `python -m pytest -q platform/tests/test_hasura_agent_permissions.py`.
-  - Use the venv at `/private/tmp/claude-501/-Users-maiychrus-OpenTea-DX-OS/b292ad45-1d8d-4b4a-93e8-fa34276aacfc/scratchpad/venv-p0d` for Python.
 
 ## API contract (shared by both tracks; BE implements, UI consumes)
 

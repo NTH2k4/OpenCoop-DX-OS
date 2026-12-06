@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # DX-OS Knowledge Base
 
 Nguồn: **TS. Tạ Tuấn Anh**, *Xây dựng hệ điều hành doanh nghiệp số – Hệ phương pháp & công cụ thực chiến*, DX-OS in Action, CC BY 4.0. Tóm lược và ánh xạ do em tổng hợp, không phải lời tác giả nguyên văn. URL chính thức https://opendigitransform.gitbook.io/dx-os . Các công cụ minh họa không phải stack bắt buộc.

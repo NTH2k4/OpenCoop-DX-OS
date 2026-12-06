@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Documentation
 
 Pick the document that matches your role. The documents themselves are published as they are in the repository, and most of them are written in **Vietnamese**. Only the summaries below are in English.

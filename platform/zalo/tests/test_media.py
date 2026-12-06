@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from dxos_zalo.media import MAX_BYTES, ZALO_MEDIA_HOSTS, MediaError, download_image
+from dxos_zalo.media import MAX_BYTES, ZALO_MEDIA_HOSTS, MediaError, _hosts_from_env, download_image
 
 PNG = b"\x89PNG" + b"\x00" * 16
 JPEG = b"\xff\xd8\xff" + b"\x00" * 16
@@ -61,6 +61,12 @@ def test_the_official_host_list_is_empty_until_it_is_confirmed():
     with pytest.raises(MediaError) as exc:
         download_image("https://example.invalid/a.png")
     assert exc.value.reason == "download_failed"
+
+
+def test_hosts_from_env_are_trimmed_lowercased_and_exact():
+    assert _hosts_from_env("") == ()
+    assert _hosts_from_env(" , ,") == ()
+    assert _hosts_from_env(" Photo.Zalo.me, ,cdn.example.com ") == ("photo.zalo.me", "cdn.example.com")
 
 
 def test_png_and_jpeg_are_returned_with_the_type_the_bytes_say(origin):

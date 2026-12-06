@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Rules & Limits — OpenTea DX-OS
 
 > Tài liệu này định nghĩa tất cả **ràng buộc cứng** của hệ thống **OpenTea DX-OS** (tuân thủ kiến trúc DX-OS Open-Core & lộ trình [product-roadmap.md](./product-roadmap.md)).
@@ -1158,7 +1162,8 @@ Bảng trên chỉ có ba cột. Quyền của `accountant` và `platform_admin`
 ### 4.4 MinIO Bucket Policy
 ```
 Kho đối tượng: SeaweedFS của stack, gọi qua client S3 `minio` (các biến `MINIO_*` là tên cũ của client).
-Bucket duy nhất mà mã dùng: agrimarket-private (mặc định của MINIO_BUCKET_NAME)
+Bucket duy nhất mà mã dùng: agrimarket-private (mặc định của MINIO_PRIVATE_BUCKET_NAME cho tài liệu và tệp của app;
+cũng là mặc định của MINIO_BUCKET_NAME khi biến này không đặt)
   - para/<htx_code>/...  → khoá nằm dưới thư mục tài liệu của HTX; khoá của HTX khác trả 404
       Areas/Journal/      → ảnh nhật ký (nông dân, cán bộ tải lên)
       Certificates/       → tệp chứng nhận (officer, manager tải lên; GĐ2)

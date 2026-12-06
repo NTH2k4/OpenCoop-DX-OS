@@ -6,11 +6,12 @@ Cột của lõi do Prisma tạo: DateTime không có @db.* là timestamp(3) kh�
 fresh_leaf_tickets.weighed_at), nên biến GraphQL là `timestamp`; processing_batches.processed_on là `date`.
 """
 import json
+import os
 import urllib.request
 from dataclasses import dataclass
 from datetime import date, datetime
 
-GRAPHQL_URL = "http://apisix:9081/api/data/graphql"
+GRAPHQL_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/data/graphql"
 TIMEOUT_S = 5
 LOT_LIMIT = 10000
 

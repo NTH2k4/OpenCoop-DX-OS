@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ3 S7 Director Board — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** `/manager/dashboard` answers the six morning questions on one screen; `/accountant/dashboard` shows the money part.
 
 **Architecture:** One read-only use case `DirectorBoardUseCase` over a `BoardSource` port with a Prisma implementation; each block is computed independently and becomes `null` (logged) when it fails. Server pages call the use case directly; no new API route.
@@ -17,7 +15,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Contract: `apps/web/src/domain/board/views.ts` (already committed). Do not change it without asking.
 - Money: BigInt, sent as decimal strings. kg: integer tenths, sent as numbers with one decimal. Days: Vietnam days (`vnDayOf`, `vnDayStart` in `apps/web/src/application/agent/campaign/vn-day.ts`).
 - Tenant: every query filters by `htx_profile_id` (or the HTX's households/parcels).
-- No new dependency. English identifiers, Vietnamese copy. Commits: `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`, English Conventional Commits, no AI attribution.
+- No new dependency. English identifiers, Vietnamese copy. Commits: `git -c user.name=maiychrus25 commit`, English Conventional Commits.
 
 ## Task B1 (Sonnet): use case and Prisma source
 

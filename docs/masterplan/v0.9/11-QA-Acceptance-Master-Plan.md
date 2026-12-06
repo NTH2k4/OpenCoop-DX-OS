@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # QA & Acceptance Master Plan
 
 **99 case dự kiến**: 76 QA-PF, 10 HP và 13 UAT. Tất cả chưa chạy trên app candidate. Test oracle riêng chỉ kiểm công thức tham chiếu, không thay test app. CI v0.1 là evidence lịch sử, không phải runtime UAT.

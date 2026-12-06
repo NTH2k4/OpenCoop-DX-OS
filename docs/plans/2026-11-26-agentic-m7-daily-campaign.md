@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M7: daily campaign A9 and outcome tracking — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** every morning, agent A9 turns the cooperative's open proposals into one daily campaign.
 - The campaign is a list of at most 15 actions, each with a measurable goal, ordered by fixed rules.
 - At 06:00 managers get it on Telegram and in the web inbox. They approve the whole campaign, approve items one by one, or drop it.
@@ -389,4 +387,4 @@ Sourced by `smoke-agentic.sh` after `smoke-assistant.sh`; adds no PASS line to `
    - A9's scenario candidates go through the real candidates and creation routes' use cases;
    - approve-all runs through the real `DecideProposalUseCase`.
 3. Add the spec post-release notes (§21) and update the M7 row in #55.
-4. Open the PR. Merge when CI is green on the exact head and there are no AI trailers.
+4. Open the PR. Merge when CI is green on the exact head.

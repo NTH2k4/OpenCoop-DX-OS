@@ -7,12 +7,13 @@ thì nhóm đó là None và các dòng của nó hiện "Chưa đọc được 
 """
 import json
 import logging
+import os
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, fields
 from decimal import Decimal
 
-GRAPHQL_URL = "http://apisix:9081/api/data/graphql"
+GRAPHQL_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/data/graphql"
 TIMEOUT_S = 5
 PROFILE_QUERY = "query { htx_profiles { name total_area_ha crop_types } }"
 LAND_QUERY = "query { households { id } parcels { id area_ha } }"

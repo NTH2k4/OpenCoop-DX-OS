@@ -10,6 +10,13 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 OpenTea Developers"
 SPDX-License-Identifier = "MIT"
 
+# The staff apps and the IoT station were written by one contributor and merged in; each folder's LICENSE names the holder.
+[[annotations]]
+path = ["apps/staff-desktop/**", "apps/staff-mobile/**", "apps/tea-iot/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Vu Dinh Dat"
+SPDX-License-Identifier = "MIT"
+
 # dxos-cli plugin templates: the header of a template file holds the placeholder `__YEAR__ __PUBLISHER__`, filled in by `dxos init`.
 # The generated plugin is checked by platform/cli/tests/test_sdk.py (init, then `dxos reuse`).
 [[annotations]]
@@ -68,6 +75,14 @@ SPDX-License-Identifier = "BSD-3-Clause"
 path = ["apps/hub-mobile/ios/Runner.xcodeproj/project.pbxproj", "apps/hub-mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme", "apps/hub-mobile/ios/Runner/Info.plist", "apps/hub-mobile/android/app/src/main/AndroidManifest.xml", "apps/hub-mobile/android/gradle/wrapper/gradle-wrapper.properties", "apps/hub-mobile/.metadata"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2014 The Flutter Authors", "2026 OpenTea Developers"]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# Launcher icons and launch images of the same Flutter template (the placeholder Flutter logo and the blank launch image), not
+# replaced by the project yet: THIRD_PARTY_NOTICES.md section 3.
+[[annotations]]
+path = ["apps/hub-mobile/android/app/src/main/res/mipmap-*/ic_launcher.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/*.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 The Flutter Authors"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 # GNU licence texts shipped inside every container image (docker/image-notices, copied by scripts/image-notices-sync.sh): verbatim FSF

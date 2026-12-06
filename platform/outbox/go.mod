@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
+
 module github.com/opentea/dx-os/platform/outbox
 
 go 1.27

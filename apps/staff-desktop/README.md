@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 <div align="center">
 
 # 🍃 Tea Staff Manager
@@ -7,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-176c4b.svg)](./LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![WPF](https://img.shields.io/badge/UI-WPF%20%2B%20MVVM-176c4b)](#architecture)
-[![Release](https://img.shields.io/github/v/release/Vudinhdat02/appManageStaff?color=176c4b)](https://github.com/Vudinhdat02/appManageStaff/releases)
+[![Release](https://img.shields.io/github/v/release/maiychrus25/OpenCoop-DX-OS?color=176c4b)](https://github.com/maiychrus25/OpenCoop-DX-OS/releases)
 
 [Features](#features) • [Download](#download) • [Build from source](#build-from-source) • [Architecture](#architecture) • [DX-OS integration](#integration-with-opentea-dx-os) • [Companion app](#companion-mobile-app)
 
@@ -55,7 +59,7 @@ Both apps follow the conventions of the OpenTea DX-OS core so they can later sha
 
 ## Download
 
-Grab the latest build from [**Releases**](https://github.com/Vudinhdat02/appManageStaff/releases):
+Version 1.4.0 is built from this repository (see [Build from source](#build-from-source)). Prebuilt installers of the versions released before the merge into this repository are on the [**Releases** page of the former repository](https://github.com/Vudinhdat02/appManageStaff/releases):
 
 - `TeaStaffManager-1.3.0-win-x64.exe` — self-contained, single file, no .NET installation needed (Windows 10/11 x64).
 
@@ -77,11 +81,13 @@ Data and configuration live in `%LOCALAPPDATA%\TeaStaff` (`teastaff.db`, `config
 
 ## Build from source
 
-Requirements: Windows 10/11, [.NET SDK 10](https://dotnet.microsoft.com/download). No other tools are needed; NuGet restores everything.
+Requirements: Windows 10/11, [.NET SDK 10](https://dotnet.microsoft.com/download) (the open-source SDK is enough). No other tools are needed; NuGet restores everything.
+
+`TeaStaff.Desktop` targets `net10.0-windows` (WPF), so the desktop app and the full solution build only on Windows. `TeaStaff.Core`, `TeaStaff.Infrastructure` and the two test projects target `net10.0` and build and test on any OS.
 
 ```bash
-git clone https://github.com/Vudinhdat02/appManageStaff.git
-cd appManageStaff
+git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
+cd OpenCoop-DX-OS/apps/staff-desktop
 dotnet build AppManageStaff.sln
 dotnet test AppManageStaff.sln
 dotnet run --project src/TeaStaff.Desktop
@@ -142,7 +148,7 @@ Step-by-step guide (Keycloak client, database role, switching the app over): [do
 - [CHANGELOG.md](CHANGELOG.md) — release history
 - [DEPENDENCIES.md](DEPENDENCIES.md) — third-party libraries and licences
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to report bugs and send changes
-- [Issue tracker](https://github.com/Vudinhdat02/appManageStaff/issues)
+- [Issue tracker](https://github.com/maiychrus25/OpenCoop-DX-OS/issues)
 
 ## License
 

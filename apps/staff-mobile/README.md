@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 <div align="center">
 
 # 🍃 Tea Work
@@ -8,7 +12,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose%20%2B%20MVVM-176c4b)](#architecture)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#download)
-[![Release](https://img.shields.io/github/v/release/Vudinhdat02/appReceiveWork?color=176c4b)](https://github.com/Vudinhdat02/appReceiveWork/releases)
+[![Release](https://img.shields.io/github/v/release/maiychrus25/OpenCoop-DX-OS?color=176c4b)](https://github.com/maiychrus25/OpenCoop-DX-OS/releases)
 
 <img src="docs/screenshots/02-tasks.png" width="240" alt="Tasks" />
 <img src="docs/screenshots/03-task-detail.png" width="240" alt="Task detail" />
@@ -39,7 +43,7 @@ Tea Work is the **staff side** of a two-app system for agricultural cooperatives
 
 ## Download
 
-Get `TeaWork-1.1.0.apk` from [**Releases**](https://github.com/Vudinhdat02/appReceiveWork/releases) and install it on Android 8.0 or newer (allow installing from this source when asked).
+Get `TeaWork-1.2.0.apk` from the [**Releases** page of the former repository](https://github.com/Vudinhdat02/appReceiveWork/releases), where the versions before the merge into this repository were published, and install it on Android 8.0 or newer (allow installing from this source when asked).
 
 ### Try it
 
@@ -51,11 +55,11 @@ Get `TeaWork-1.1.0.apk` from [**Releases**](https://github.com/Vudinhdat02/appRe
 
 ## Build from source
 
-Requirements: JDK 17+ (the JBR bundled with Android Studio works), Android SDK with platform 37. Gradle and all libraries are downloaded by the wrapper.
+Requirements: JDK 17+ and the Android SDK with platform 37 (the command-line tools are enough; no IDE is required). Gradle and all libraries are downloaded by the wrapper.
 
 ```bash
-git clone https://github.com/Vudinhdat02/appReceiveWork.git
-cd appReceiveWork
+git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
+cd OpenCoop-DX-OS/apps/staff-mobile
 ./gradlew assembleRelease        # app/build/outputs/apk/release/app-release.apk
 ./gradlew testDebugUnitTest      # unit + UI walkthrough tests (Robolectric)
 ```
@@ -93,7 +97,7 @@ The app shares the core's tenant model (each profile carries `htx_code`), its ro
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) · [DEPENDENCIES.md](DEPENDENCIES.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
-- [Issue tracker](https://github.com/Vudinhdat02/appReceiveWork/issues)
+- [Issue tracker](https://github.com/maiychrus25/OpenCoop-DX-OS/issues)
 
 ## License
 

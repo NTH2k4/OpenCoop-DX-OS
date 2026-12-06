@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Phase 1 S3 — Daily Leaf Price and Weighing Station Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The cooperative head publishes today's leaf price per grade in one tap. The accountant writes fresh-leaf tickets tied to household, parcel and flush. The server refuses any ticket for a parcel inside its withdrawal period.
 
 **Architecture:** Track BE (Sonnet) and track FE (Codex) run in parallel in separate worktrees. BE implements the API contract below and FE codes against it with mocked `fetch`. Both branch from `feat/phase1-value-chain` after S1 and S2 have merged.
@@ -16,7 +14,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 ## Global Constraints
 
-- Same rules as the S1 plan's Global Constraints: routes with `withErrorHandler`, zod and the envelope; English identifiers; Vietnamese copy verbatim; tokens; light and dark; 390 px; no inline style; commit identity `maiychrus25`; no AI trailer; no push; never open `.env*`; no `./dxos`.
+- Same rules as the S1 plan's Global Constraints: routes with `withErrorHandler`, zod and the envelope; English identifiers; Vietnamese copy verbatim; tokens; light and dark; 390 px; no inline style; commit identity `maiychrus25`; no push; never open `.env*`; no `./dxos`.
 - Money is an integer VND (`Int` per kg, `BigInt` amounts); kg is `Decimal(7,1)`. No floats for money.
 - Dates are Vietnam calendar days (`Asia/Ho_Chi_Minh`). Reuse the existing local-day helpers (search for `Asia/Ho_Chi_Minh` in `apps/web/src`).
 - Audit: every new table goes into the `03-audit-triggers.sql` array and gets its trigger inside the migration.

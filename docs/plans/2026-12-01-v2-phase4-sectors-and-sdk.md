@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # OpenCoop DX-OS v2.0 Phase 4 (Multi-sector rollout: shared household page, `lychee-orchard`, `rice-coop`, `dxos-sdk`) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Four sectors run side by side on one core (tea `TC`/`LB`, shrimp `ST`, lychee `LN`, rice `MX`), and an outside developer goes from an installed `dxos-cli` to a running plugin skeleton (`init → validate → dev → health`) in under 5 minutes, measured by CI.
 
 **Architecture:**
@@ -64,7 +62,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   | Core did not take audit or event | `502` "Lõi chưa nhận được, chưa ghi; thử lại" (whole transaction rolled back) |
   | Actor call without Requested-By headers | `400 {message_vi}` |
   | Check answer | `200 {ok: boolean, reason_vi: string}` |
-- **G6. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25 <ninhkhuongpl7@gmail.com>`, English Conventional Commits, no AI attribution. Every new file has the SPDX header (templates: the `__YEAR__ __PUBLISHER__` form).
+- **G6. Conventions.** English identifiers, Vietnamese copy and docs. Commits as `maiychrus25`, English Conventional Commits. Every new file has the SPDX header (templates: the `__YEAR__ __PUBLISHER__` form).
 - **G7. Owner's machine.** One heavy run at a time. Throwaway containers have unique names, bind `127.0.0.1` and are removed with `docker rm -f -v`. Never `docker compose` on the owner's stack. Never read or print a `.env*` file other than `*.example`.
 - **G8. Docs ride with code.** Each task updates the docs it names, `CHANGELOG.md` `[Unreleased]` and `docs/timelines/<day>.md`, and `node scripts/check-docs.js` is clean before the commit. Operator steps go under `### Upgrade notes`.
 - **G9. PR #173 coexistence.** No task edits `apps/web/prisma/demo-cooperatives.ts` (or its test), `apps/web/prisma/seed.ts`, `scripts/db-integration.sh`, `platform/tests/test_smoke_scripts.py`, `platform/tests/smoke-apps.sh`, or the `browser-store` and `apps-smoke` jobs. Insertion points are those of spec §4.7.

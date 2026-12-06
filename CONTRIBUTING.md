@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Hướng dẫn Đóng góp (Contributing Guide)
 
 Chào mừng bạn đến với **OpenCoop DX-OS**! Chúng tôi rất vui vì bạn quan tâm và muốn đóng góp cho dự án — một hệ điều hành số nông nghiệp phục vụ các Hợp tác xã (HTX) tại Việt Nam.

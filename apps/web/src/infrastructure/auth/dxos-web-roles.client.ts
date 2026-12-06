@@ -3,6 +3,7 @@
 
 import { readFile } from 'node:fs/promises'
 import type { LiveRoleReader, LiveUserState } from '@/domain/telegram/ports/LiveRoleReader'
+import { KEYCLOAK_REALM } from '@/lib/auth/token-refresh'
 
 // Written by `./dxos telegram enable` (mode 600, owner 10001) and mounted read-only into the web container.
 export const ROLES_ENV_FILE = '/run/dxos-web/roles.env'
@@ -38,7 +39,7 @@ export class KeycloakLiveRoleReader implements LiveRoleReader {
     private readonly now: () => number = () => Date.now(),
     private readonly readFileImpl: (path: string) => Promise<string> = (path) => readFile(path, 'utf8')
   ) {
-    this.realmUrl = process.env.KEYCLOAK_INTERNAL_URL || 'http://keycloak:8080/realms/agrimarket'
+    this.realmUrl = process.env.KEYCLOAK_INTERNAL_URL || `http://keycloak:8080/realms/${KEYCLOAK_REALM}`
   }
 
   private async loadCredentials(): Promise<Credentials> {
@@ -78,7 +79,7 @@ export class KeycloakLiveRoleReader implements LiveRoleReader {
 
   async read(userId: string): Promise<LiveUserState | null> {
     const token = await this.serviceToken()
-    const admin = `${this.realmUrl.replace('/realms/agrimarket', '')}/admin/realms/agrimarket`
+    const admin = `${this.realmUrl.replace(`/realms/${KEYCLOAK_REALM}`, '')}/admin/realms/${KEYCLOAK_REALM}`
     const headers = { Authorization: `Bearer ${token}` }
     const userRes = await this.fetchImpl(`${admin}/users/${encodeURIComponent(userId)}`, { headers, cache: 'no-store' })
     if (userRes.status === 404) return null

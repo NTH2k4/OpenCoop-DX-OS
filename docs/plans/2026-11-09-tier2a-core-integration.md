@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Tier 2a — Core Integration Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make the Next.js app consume the Tier 1 core with each user's identity and enforce per-HTX isolation on reads and writes, on a database schema that matches Prisma.
 
 **Architecture:** next-auth keeps the Keycloak tokens server-side and refreshes them. `requireTenant()` and `TenantGuard` scope Prisma writes. Five read adapters call Hasura through an internal APISIX port and implement the read half of the existing ports.
@@ -19,7 +17,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - Application code in `apps/web` may change in this plan. Do not touch `apps/web/prisma/migrations/20260828134608_*`.
 - No new npm dependencies.
 - New files carry `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax.
-- English identifiers and commit messages; Conventional Commits; author `maiychrus25 <ninhkhuongpl7@gmail.com>`; no `Co-Authored-By`; never push without owner approval.
+- English identifiers and commit messages; Conventional Commits; author `maiychrus25`; never push without owner approval.
 - User-facing copy is Vietnamese.
 - Existing web tests may change only where an interface changed (for example a mocked `findFirst()`); never delete or skip one.
 - Never delete the owner's Docker volumes (`docker_*`). A clean-database run is: `make platform-down; COMPOSE_PROJECT_NAME=dxos-clean make platform-up && COMPOSE_PROJECT_NAME=dxos-clean make platform-smoke`, then `COMPOSE_PROJECT_NAME=dxos-clean docker compose -f docker/docker-compose.yml down -v`, and finally `make platform-up`. Realm changes only load on a new Keycloak database, so they need this run.

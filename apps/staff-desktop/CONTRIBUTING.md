@@ -4,11 +4,11 @@ Thanks for helping improve Tea Staff Manager.
 
 ## Reporting bugs and ideas
 
-Open an issue at <https://github.com/Vudinhdat02/appManageStaff/issues>. Include the app version (Settings page), Windows version, the steps to reproduce and, if possible, a screenshot. Never attach real employee data.
+Open an issue at <https://github.com/maiychrus25/OpenCoop-DX-OS/issues>. Include the app version (Settings page), Windows version, the steps to reproduce and, if possible, a screenshot. Never attach real employee data.
 
 ## Making changes
 
-1. Fork the repository and create a branch from `main`.
+1. Fork the [OpenCoop DX-OS repository](https://github.com/maiychrus25/OpenCoop-DX-OS) and create a branch from `main`; this app lives in `apps/staff-desktop`.
 2. Build and test: `dotnet build AppManageStaff.sln` and `dotnet test AppManageStaff.sln` must pass with no warnings.
 3. Keep business rules in `TeaStaff.Core` (framework-free) and UI logic in view models; views should only bind.
 4. Code identifiers are English; user-facing text is Vietnamese.

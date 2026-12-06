@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # AI Models — Attribution & License
 
 ## Disease Detection Model
@@ -58,6 +62,22 @@ cropped/resized for training. No images are redistributed in this repository.
 
 ---
 
+## Vietnamese voice (Piper)
+
+### `vi_VN-vais1000-medium.onnx`, `vi_VN-vais1000-medium.onnx.json`
+
+| Field | Value |
+|-------|-------|
+| **Voice** | `vi_VN-vais1000-medium`, published in [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices) under `vi/vi_VN/vais1000/medium` |
+| **Authors** | Rhasspy contributors (piper-voices) |
+| **Training data** | "VAIS-1000: A Vietnamese Speech Synthesis Corpus", submitted by Truong Do to IEEE DataPort, 2017, DOI [10.21227/H2B887](https://doi.org/10.21227/H2B887) |
+| **License** | Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ ; licence text in `LICENSES/CC-BY-4.0.txt` |
+| **Changes** | None: both files are used as published. Its model card says the voice is a fine-tune of a Piper base voice (U.S. English `hifi_tts_92`) |
+| **Where the files are** | The `.onnx` voice is not kept in Git: `download-model.sh` / `download-model.ps1` fetch it from the release `models-2026.11` and check it against `models.sha256`. Its configuration, `piper-voices/vi_VN-vais1000-medium.onnx.json`, is tracked |
+| **Used by** | The text-to-speech service (`rhasspy/wyoming-piper`, compose service `piper`) |
+
+---
+
 ## MIT License Notice (ICTU-OpenAgri)
 
 ```
@@ -86,7 +106,7 @@ SOFTWARE.
 
 ---
 
-## Usage in DX-AgriMarket
+## Usage in OpenCoop DX-OS
 
 - Model is loaded by `apps/disease-api/` FastAPI service
 - Used for crop disease classification (image → disease name + confidence)

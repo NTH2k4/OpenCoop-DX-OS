@@ -63,9 +63,8 @@ def test_release_stack_runs_prebuilt_images_and_mounts_only_files_the_release_bu
     # Every service the base file builds takes an image and drops its build in the release stack, and every bind mount of a runtime
     # service is configuration or data that scripts/package-release.sh puts in the bundle, never application source (apps/, miniapps/).
     base, release = load_compose(COMPOSE), load_compose(RELEASE)
-    # dxos-cli is the operator's tool (./dxos, profile tools). docs/upgrading.md (the release-package block) builds it from the bundle, but its mounts ../miniapps and
-    # ../apps/web/package.json are not in BUNDLE_PATHS: a KNOWN GAP, recorded in the lane report and not fixed here. The others are
-    # test stubs and the mini-app factory. None of them is a service of the running release stack.
+    # dxos-cli is the operator's tool (./dxos, profile tools): it mounts ../miniapps, so it is checked on its own in the next test. The
+    # others are test stubs and the mini-app factory. None of them is a service of the running release stack.
     not_runtime = {"dxos-cli", "dxos-telegram-stub", "dxos-zalo-stub", "stt-test-stub", "llm-test-stub", "dxos-builder", "dxos-builder-proxy"}
     script = (ROOT / "scripts" / "package-release.sh").read_text(encoding="utf-8")
     bundle = [line.strip() for line in script.split("BUNDLE_PATHS=(", 1)[1].split(")", 1)[0].splitlines() if line.strip()]
@@ -84,6 +83,19 @@ def test_release_stack_runs_prebuilt_images_and_mounts_only_files_the_release_bu
             path = os.path.normpath(os.path.join("docker", host))
             assert not path.startswith(("apps/", "miniapps/")), f"{name} mounts application source {path}"
             assert any(path == p or path.startswith(p + "/") for p in bundle), f"{name} mounts {path}, which the release bundle does not ship"
+
+
+def test_dxos_cli_and_every_mount_of_its_service_are_in_the_release_bundle():
+    # ./dxos works from an unpacked bundle: the script, the mini-app folders it builds from and each host path the dxos-cli service mounts ship in it.
+    script = (ROOT / "scripts" / "package-release.sh").read_text(encoding="utf-8")
+    bundle = [line.strip() for line in script.split("BUNDLE_PATHS=(", 1)[1].split(")", 1)[0].splitlines() if line.strip()]
+    assert "dxos" in bundle
+    for volume in load_compose(COMPOSE)["dxos-cli"]["volumes"]:
+        host = re.sub(r"\$\{[^}:]+:-([^}]*)\}", r"\1", volume).split(":", 1)[0]
+        path = os.path.normpath(os.path.join("docker", host))
+        if path.startswith("docker/runtime/"):
+            continue  # runtime state: ./dxos creates it (mkdir -p) before the service starts
+        assert any(path == p or path.startswith(p + "/") for p in bundle), f"dxos-cli mounts {path}, which the release bundle does not ship"
 
 
 def test_down_targets_take_the_workflow_profile_down_too():

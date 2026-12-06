@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Wave 2 — Security fixes that need no owner decision (WP22-02) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the six decision-free fixes of WP22-02 §10 (02h1, 02j, 02e1, 02c, 02i(a), 02g1) inside Core 1.46.0, before its tag is cut.
 
 **Architecture:** Each task is one small local change, test first. The changes are: one TTL argument (02h1); one attach-time certificate check called by two routes (02j); two regexes in the agent's redaction module (02e1); one extra query in the Telegram `search` tool, plus a tool↔route role contract test (02c); one line in `requireTenant`, plus a static deny-by-default test and pinned cross-cooperative tests (02i(a)); and a read-only SQL section in the dev guide (02g1). There is no schema change, no migration, no new dependency and no UI change.
@@ -29,7 +27,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - from `platform/agent`: `$SCRATCH/venv-p0/bin/python -m pytest -q tests`;
   - from the worktree root: `$SCRATCH/venv-p0/bin/python -m pytest -q platform/tests/<file>`, `bash scripts/validate-structure.sh` and `bash scripts/check-domain-purity.sh`.
 - Forbidden: docker, `make`, `./dxos` and network access. Test output must have no new warnings. `document-namespace.test.ts` already logs `Membership sync failed`, a known effect of its prisma mock.
-- Commits use `git -c user.name=maiychrus25 -c user.email=ninhkhuongpl7@gmail.com commit`, as English Conventional Commits with no Co-Authored-By and no AI attribution. Never run `git stash`. Never open or read any `.env*` file except `*.example`.
+- Commits use `git -c user.name=maiychrus25 commit`, as English Conventional Commits. Never run `git stash`. Never open or read any `.env*` file except `*.example`.
 - New files carry the SPDX header of their neighbours: `// SPDX-License-Identifier: MIT` / `// SPDX-FileCopyrightText: 2026 OpenTea Developers` (TS), and the `#` form (Python).
 
 ## Review Focus

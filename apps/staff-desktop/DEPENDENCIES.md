@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 # Dependencies
 
 Tea Staff Manager uses the .NET platform libraries wherever possible (WPF, ASP.NET Core minimal APIs, System.Text.Json, PBKDF2 from System.Security.Cryptography). Third-party packages are restored from NuGet at build time; none are vendored or modified in this repository.

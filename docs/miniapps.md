@@ -64,7 +64,7 @@ Chuẩn là JSON Schema tại [`platform/apps/manifest.schema.json`](../platform
 | `version` | có | SemVer, ví dụ `0.1.0` |
 | `license` | có | thuộc danh sách OSI của CLI: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `MPL-2.0`, `EPL-2.0`, `LGPL-3.0-only`, `LGPL-3.0-or-later`, `GPL-2.0-only`, `GPL-3.0-only`, `GPL-3.0-or-later`, `AGPL-3.0-only`, `AGPL-3.0-or-later` |
 | `publisher` | có | 1–80 ký tự |
-| `requires.core` | có | `>=X.Y.Z`. Lõi hiện tại là `version` trong `apps/web/package.json` (hiện là `2.0.1`; dịch vụ `events` cần `>=1.32.0`) |
+| `requires.core` | có | `>=X.Y.Z`. Lõi hiện tại là `version` trong `apps/web/package.json` (hiện là `2.1.0`; dịch vụ `events` cần `>=1.32.0`) |
 | `requires.services` | không | (từ v1.27.0) tập con không trùng của `audit`, `events`, `files`, `notify`: dịch vụ lõi app được gọi (xem "Dịch vụ lõi cho app" dưới đây). App khai khoá này phải khai `requires.core: ">=1.27.0"` (riêng `events` cần `">=1.32.0"`); app do AI sinh ra (`generated: true`) không được khai |
 | `runtime.build` / `runtime.image` | đúng một trong hai | `build`: thư mục tương đối trong thư mục app (thường là `.`). `image`: phải ghim digest, dạng `<ref>@sha256:<64 ký tự hex>` |
 | `runtime.port` | có | 1–65535, cổng app nghe trong container |
@@ -757,7 +757,7 @@ cd .. && dxos dev my-app                                        # mở http://12
    - Gửi một lời nhắn: form đi qua web, gateway, tới app, rồi app chuyển hướng 303 về trang có lời nhắn.
    - Đổi giao diện sáng/tối ở thanh trên rồi mở lại trang: khung nhận `?theme=`.
 5. **Chạy test của app:** `cd miniapps/hello && python3 -m unittest`.
-6. **Viết app của anh:**
+6. **Viết app của anh:** cách nhanh nhất là `dxos init my-app --template python` ở đầu mục này, lệnh này dựng sẵn một app chạy được với mọi tên đã điền. Muốn bắt đầu từ app mẫu thì chép nó rồi đổi tên trong mã của app mới (đây là mã nguồn của chính app anh viết, không phải cấu hình của nền tảng):
    ```bash
    cp -R miniapps/hello miniapps/my-app
    ```

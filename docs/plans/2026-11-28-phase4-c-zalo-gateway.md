@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ4-C Platform Zalo OA/ZNS Gateway — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** Members who agreed to receive messages automatically get four kinds of Zalo ZNS messages:
 - today's leaf price;
 - a weighing receipt;
@@ -65,7 +63,7 @@ Delivery goes through one platform OA. A stub makes every test run end to end wi
   - internal routes: `apps/web/src/app/api/internal/telegram/outbox/*`;
   - CLI: the `./dxos` telegram enable flow;
   - tests: `platform/tests/{lib-telegram.sh,smoke-telegram.sh}`.
-- Commits: identity maiychrus25 / ninhkhuongpl7@gmail.com, English Conventional Commits, no AI attribution. Before reporting run all suites, `platform/zalo` pytest and `platform/tests` pytest.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits. Before reporting run all suites, `platform/zalo` pytest and `platform/tests` pytest.
 
 ## Review Focus
 

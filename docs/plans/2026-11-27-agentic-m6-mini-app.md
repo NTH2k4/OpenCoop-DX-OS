@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M6: Telegram Mini App — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** the bot's menu button opens the web inside Telegram as a Mini App. This covers everything that does not fit a chat: parcel drawing, document upload, the App Store and the mini-apps, partners, the full approval inbox, AI settings, and the detail page of high-risk actions.
 - The first time, the person signs in to Keycloak as on the web, and Telegram's webview keeps the session.
 - The web accepts the Mini App only when Telegram's signed `initData` names the Telegram account linked to the signed-in person (test 13).

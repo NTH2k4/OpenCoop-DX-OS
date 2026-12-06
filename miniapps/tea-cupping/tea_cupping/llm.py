@@ -11,7 +11,7 @@ import os
 import re
 import urllib.request
 
-LLM_URL = "http://apisix:9081/api/ai/llm/v1/chat/completions"
+LLM_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/ai/llm/v1/chat/completions"
 TIMEOUT_S = 7  # the web gives an app 10 s for the whole request
 MIN_CHARS, MAX_CHARS = 40, 800
 # Money phrases and health claims; common words ("cộng đồng", "giá trị", "đánh giá", "đồng đều", "sao chè") stay allowed.

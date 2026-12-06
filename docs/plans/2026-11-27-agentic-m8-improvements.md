@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M8: weekly improvements A10, `agent.settings.update` and the AI metrics tab — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** every Monday, agent A10 looks at how the cooperative's agents and campaigns did over the last weeks.
 - It proposes at most 5 improvements, each with its evidence.
 - A manager approves or declines them like any proposal.

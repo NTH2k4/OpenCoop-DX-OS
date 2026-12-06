@@ -2,12 +2,13 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Nông hộ lấy từ lõi qua gateway, bằng token của chính người dùng. Hasura lọc theo vai trò: manager thấy nông hộ của HTX, farmer chỉ thấy hộ của mình."""
 import json
+import os
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
 # The only core service the app's network reaches; Hasura filters households by the token's htx_code.
-GRAPHQL_URL = "http://apisix:9081/api/data/graphql"
+GRAPHQL_URL = os.environ.get("DXOS_CORE_INTERNAL_URL", "http://apisix:9081").rstrip("/") + "/api/data/graphql"
 QUERY = "query { households(order_by: { name: asc }) { id name keycloak_user_id } }"
 TIMEOUT_S = 5
 

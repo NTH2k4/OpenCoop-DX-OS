@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Traceability & governance
 
 Workbook là nguồn quản lý: 76 PF → 25 WP → 83 tasks → 99 test cases; 41 nguyên lý audit, 82 trang nguồn. Mỗi PF có ít nhất một task và test. Giữ original priority, trạng thái evidence và decision; không xóa ID đã hoãn.

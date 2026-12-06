@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # OpenCoop DX-OS v2.0 Phase 2 (data split, outbox, core reads through the gateway) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Move the core tables to schema `core` and the tea tables to schema `app_tea` without copying a row, add the `core.outbox` event box with a Go dispatcher, and serve user-facing core reads through `CoreGatewayClient`, while the tea cooperative `TC` keeps working after every step.
 
 **Architecture:** Tables move with `ALTER TABLE ... SET SCHEMA` inside hand-written Prisma migrations; a role-level `search_path` keeps every unqualified SQL statement working; Prisma `multiSchema` and Hasura `custom_name` keep the model API and the GraphQL contract unchanged. Events are written by `core.emit_event` in the same transaction as the business change and delivered at least once by a small Go service. Core reads go through Hasura with the signed-in user's token; writes stay in Prisma repositories.
@@ -23,7 +21,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 - R5. `audit.events` is never rewritten; `table_name` stays the bare table name.
 - R6. The role-level bridge, exactly: `ALTER ROLE %I IN DATABASE %I SET search_path = "$user", public, core, app_tea` with `current_user` and `current_database()`, plus `REVOKE ALL ON SCHEMA <new schema> FROM PUBLIC`. Never `ALTER DATABASE ... SET search_path`.
 - R7. GraphQL root fields and type names of every moved table stay exactly as today (`lots`, `lots_by_pk`, `lots_aggregate`, ...).
-- R8. English-only identifiers; Vietnamese user-facing copy and docs; commits as `maiychrus25 <ninhkhuongpl7@gmail.com>`, English Conventional Commits, no AI attribution.
+- R8. English-only identifiers; Vietnamese user-facing copy and docs; commits as `maiychrus25`, English Conventional Commits.
 - R9. One heavy run at a time on the owner's machine: a subagent never runs full jest, `tsc`, a docker build or a throwaway Postgres while another one does. Throwaway containers get a unique name, bind `127.0.0.1`, and are removed with `docker rm -f -v`. Never `docker compose` on the owner's stack. Never read or print a `.env*` file other than `*.example`.
 - R10. Every PR appends a timestamped entry to `docs/timelines/<day>.md` and updates `CHANGELOG.md`; operator steps go under `### Upgrade notes`.
 

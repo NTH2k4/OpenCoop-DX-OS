@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Value & ROI — WP24/WP25
 
 Căn cứ §11.2 của TS. Tạ Tuấn Anh: Knowledge ROI (H), Operational ROI (P), Decision ROI (D), Multiplier Effect (I). Số minh họa trong sách không phải cam kết OpenCoop.

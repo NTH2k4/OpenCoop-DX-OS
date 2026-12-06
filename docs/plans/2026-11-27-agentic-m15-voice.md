@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M15: voice messages — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a person sends a Telegram voice message of at most 60 seconds.
 - The cooperative's own server turns it into text with whisper.cpp. The audio never leaves the server, and it is deleted at once.
 - The bot answers `Em nghe được: “…”` with the buttons `Đúng`, `Sửa` and `Huỷ`.

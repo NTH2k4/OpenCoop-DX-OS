@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 Short videos
 
 Demo clips for the "Video ngắn" section of the account pages: `short-1.mp4` ... `short-12.mp4`, each with a poster

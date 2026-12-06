@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Sources (tea, Thái Nguyên). All accessed 2026-12-01. "snippet" = only seen in a search summary, page not read in full. Terms of use: none stated on the pages read; facts and short paraphrases only.
 
 1. Nghị quyết 1683/NQ-UBTVQH15 (2025) sắp xếp đơn vị hành chính cấp xã tỉnh Thái Nguyên | Ủy ban Thường vụ Quốc hội, via Hoatieu | https://hoatieu.vn/phap-luat/nghi-quyet-1683-nq-ubtvqh15-2025-233533 | Tân Cương and La Bằng merges. Province merger: Nghị quyết 202/2025/QH15 (cited in the preamble, text not read).

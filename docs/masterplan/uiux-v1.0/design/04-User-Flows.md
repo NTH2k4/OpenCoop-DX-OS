@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # User flows và acceptance theo vai trò
 
 Các journey dưới đây là **giả thuyết thiết kế** từ Master Plan, tài liệu DX-OS và mã nguồn đã kiểm toán. Không phải phỏng vấn hoặc hành vi quan sát ở HTX thật. Dùng để review với key users trước UAT.

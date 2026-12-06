@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # OpenCoop UI/UX Master Design v1.0
 
 **Bản thiết kế đề xuất để duyệt (design candidate)** — phụ lục triển khai của Product Master Plan v0.9. Không thay đổi backlog, gate hay phạm vi nghiệp vụ của Master Plan.

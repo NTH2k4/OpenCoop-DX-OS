@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # OpenCoop DX-OS | Implementation Package v0.9
 
 **Bản bàn giao có điều kiện | 03/12/2026**

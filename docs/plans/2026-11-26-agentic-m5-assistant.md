@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Agentic layer M5: Telegram chat assistant — implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** a linked farmer, officer or manager uses the bot as an assistant in a private chat. They can:
 - use a button menu, typed commands or free Vietnamese text, and send photos and a location;
 - read answers that come from the web's own use cases, with the asker's rights;
@@ -633,4 +631,4 @@ Sourced by `smoke-agentic.sh` after `smoke-agents.sh`. It adds no PASS line to `
    - A7's scenario intents go through the real `applyIntent`;
    - a journal card confirms into a real `journal_entries` row.
 3. Update the spec status line and add "Ghi chú sau phát hành" with the scope table above. Update the M5 row in issue #55.
-4. Open the PR. CI green on the exact head (Platform Smoke runs the new smoke), no AI trailers. Merge with `--no-ff`. Release v1.15.0 with M4 and M5.
+4. Open the PR. CI green on the exact head (Platform Smoke runs the new smoke). Merge with `--no-ff`. Release v1.15.0 with M4 and M5.

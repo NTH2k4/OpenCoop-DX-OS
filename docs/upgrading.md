@@ -77,6 +77,8 @@ Chỉ khi stack không có `docker-compose.public.yml` mới có thể thay bằ
 > [!IMPORTANT]
 > Thứ tự khởi động là bắt buộc: postgres, platform-init, migrate, platform-init lần hai, các dịch vụ còn lại. Hasura chỉ nạp metadata lúc khởi động, nên sau khi nâng cấp hãy `restart hasura apisix`. Production chỉ chạy image dựng sẵn (`--no-build`). Đặt `OPENTEA_VERSION` về bản cũ và chạy lại `up -d --no-build` chỉ lùi được giữa hai bản không chuyển bảng sang schema khác; để lùi từ v1.30.0 (tám bảng lõi sang `core`) hoặc v1.31.0 (hai mươi tám bảng chè sang `app_tea`) làm theo mục "Lùi về bản trước" bên dưới. Migration không tự đảo: sao lưu database trước khi nâng cấp.
 
+Từ 2.1.0 gói triển khai có thêm `dxos` và `miniapps/`: từ thư mục của gói, `./dxos validate miniapps/<app>` kiểm một mini-app (dựng `dxos-cli` từ `platform/cli` của gói, cần Docker và mạng cho pip). `./dxos install` dựng ảnh mini-app từ thư mục của nó nhưng chưa được chạy thử trên stack phát hành: `./dxos` không đọc `--env-file`, nên cần `POSTGRES_PASSWORD` trong môi trường, và apisix phải khởi động với `DXOS_GATEWAY_FILE`, không thì `./dxos` dừng với thông báo về cổng API. Gói 2.1.0 trở xuống không có `./dxos`.
+
 Ghi chú nâng cấp từng bản nằm trong mục "Upgrade notes" của CHANGELOG.
 
 ## Nâng cấp một cài đặt đang chạy
@@ -88,7 +90,7 @@ Nhận biết loại cài đặt (chọn sai khối sẽ tạo lại container t
 **A. Bản clone mã nguồn, image dựng từ mã nguồn** (`make platform-up`, `make web-up`):
 
 ```bash
-# thư mục gốc của bản clone, đã checkout bản mới (ví dụ git checkout v2.0.1)
+# thư mục gốc của bản clone, đã checkout bản mới (ví dụ git checkout v2.1.0)
 make web-stop        # chỉ dừng web; web cũ không được chạy khi migrate
 make platform-up     # init, migrate, init; khởi động lại hasura, apisix và n8n nếu chúng đã chạy từ trước
 make web-up          # dựng image web từ mã nguồn mới, khởi động web và disease-api
@@ -100,7 +102,7 @@ make stop-extras     # chỉ khi bạn giữ các dịch vụ tuỳ chọn ở t
 ```bash
 # thư mục gốc của bản clone, đã checkout bản mới
 make web-stop
-make demo-up OPENTEA_VERSION=2.0.1   # kéo image, migrate, tạo lại dịch vụ có image mới, khởi động lại hasura, apisix và n8n đã chạy từ trước; chạy lại cả phần seed demo
+make demo-up OPENTEA_VERSION=2.1.0   # kéo image, migrate, tạo lại dịch vụ có image mới, khởi động lại hasura, apisix và n8n đã chạy từ trước; chạy lại cả phần seed demo
 make stop-extras                      # chỉ khi bạn giữ các dịch vụ tuỳ chọn ở trạng thái tắt
 ```
 
@@ -108,12 +110,12 @@ make stop-extras                      # chỉ khi bạn giữ các dịch vụ t
 
 ```bash
 # giải nén gói mới cạnh gói cũ rồi vào thư mục của nó
-tar -xzf opencoop-dx-os-2.0.1-deploy.tar.gz && cd opencoop-dx-os-2.0.1-deploy
+tar -xzf opencoop-dx-os-2.1.0-deploy.tar.gz && cd opencoop-dx-os-2.1.0-deploy
 OLD=../opentea-dx-os-1.42.0            # thư mục của bản đang chạy (1.46.x, 1.45.x, 1.44.x, 1.43.x, 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x, 1.31.x, 1.30.x hoặc 1.29.x)
 cp "$OLD/docker/.env.local" docker/.env.local   # secret mà compose đọc (--env-file và env_file); giữ nguyên tệp cũ, không bao giờ bắt đầu từ tệp .example khi nâng cấp
 cp "$OLD/.env.local" .env.local                 # không tệp compose nào đọc tệp này; chỉ để giữ bản của gói cũ, bỏ qua nếu gói cũ không có
 bash download-model.sh                 # model không nằm trong gói
-export OPENTEA_VERSION=2.0.1
+export OPENTEA_VERSION=2.1.0
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
 $COMPOSE --profile workflow stop web n8n   # web cũ không được chạy khi migrate
 $COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
@@ -128,6 +130,17 @@ $COMPOSE restart hasura apisix         # Hasura chỉ nạp metadata lúc khởi
 Nếu bạn giữ dịch vụ tuỳ chọn ở trạng thái tắt, dừng lại bằng `$COMPOSE stop <tên dịch vụ>` sau bước `up -d`.
 
 **Ghi chú về n8n (khối C, từ bản có profile `workflow`):** gói phát hành không có Makefile, nên không có `make up-workflow`. Nếu bạn đang chạy n8n, nó đã bị dừng ở đầu khối và `up -d` ở trên không bật lại. Bật lại bằng `$COMPOSE --profile workflow up -d n8n` (nếu cần đăng ký nơi nhận sự kiện của n8n thì làm theo mục "Lùi về bản trước" bên dưới, phần `events subscribe`). Khối A và B dùng `make`: n8n đang chạy thì được khởi động lại sau migrate, đang tắt thì để nguyên.
+
+## Từ 2.0.1 lên 2.1.0
+
+Không có migration (so với thẻ `v2.0.1`, `apps/web/prisma/migrations` không đổi). Dùng nguyên khối A, B hoặc C ở trên với `OPENTEA_VERSION=2.1.0`. Không bắt buộc đổi cấu hình: mọi biến mới đều có giá trị mặc định bằng hành vi của 2.0.1.
+
+- Biến mới, tuỳ chọn: `KEYCLOAK_REALM` (mặc định `agrimarket`) và `MINIO_PRIVATE_BUCKET_NAME` (mặc định `agrimarket-private`) của web; `ZALO_MEDIA_HOSTS` của `dxos-zalo` (mặc định rỗng: từ chối mọi ảnh như trước); `DXOS_CORE_INTERNAL_URL` của tám mini-app Python (mặc định `http://apisix:9081`). Chỉ đặt `KEYCLOAK_REALM` thì chưa đủ để đổi tên realm: các URL realm trong tệp compose và tệp nhập realm vẫn ghi `agrimarket`.
+- `docker/docker-compose.yml` thêm một dòng môi trường cho `dxos-zalo` (`ZALO_MEDIA_HOSTS`); không dịch vụ, cổng hay volume nào đổi.
+- `GET /api/debug/session` trả 404 trong bản dựng production (trước đây trả phiên của người gọi). Bản dev không đổi.
+- Gói triển khai có thêm `dxos`, `miniapps/` và `apps/web/package.json` (xem đoạn "Từ 2.1.0 gói triển khai" ở trên).
+
+Lùi về 2.0.1: đặt lại `OPENTEA_VERSION=2.0.1` và chạy lại khối đã dùng; không có gì trong database phải đảo.
 
 ## Từ 2.0.0 lên 2.0.1
 
@@ -162,7 +175,7 @@ Mỗi khối dưới đây đặt `PREV` ở dòng đầu rồi suy mọi lệnh
 **A. Bản clone mã nguồn, image dựng từ mã nguồn:**
 
 ```bash
-# thư mục gốc của bản clone (bản 2.0.1)
+# thư mục gốc của bản clone (bản 2.1.0)
 PREV=1.30.0   # hoặc 1.42.0, 1.41.0, 1.40.0, 1.39.0, 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
 (
 set -e
@@ -186,7 +199,7 @@ make web-up
 **B. Bản clone mã nguồn, image dựng sẵn:**
 
 ```bash
-# thư mục gốc của bản clone (bản 2.0.1)
+# thư mục gốc của bản clone (bản 2.1.0)
 PREV=1.30.0   # hoặc 1.42.0, 1.41.0, 1.40.0, 1.39.0, 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
 (
 set -e
@@ -209,12 +222,12 @@ docker restart opentea-hasura opentea-apisix   # demo-up của 1.29.0 không kh�
 **C. Gói phát hành:** gói của bản `PREV` phải đã được giải nén cạnh gói hiện tại (`../opentea-dx-os-$PREV`, giữ nguyên `docker/.env.local` của nó). Khối này viết cho gói của bản 1.46.0 trở xuống; từ 2.0.0 thư mục giải nén là `opencoop-dx-os-<số phiên bản>-deploy` (bên trong `opencoop-dx-os-<số phiên bản>-deploy.tar.gz`), nên một bản `PREV` từ 2.0.0 trở lên dùng `../opencoop-dx-os-$PREV-deploy` thay cho `../opentea-dx-os-$PREV` ở hai dòng của khối. Một cài đặt đi thẳng từ 1.29.x lên 1.43.0 không có thư mục của các bản giữa (1.30.0 đến 1.42.0), nên chỉ lùi được về 1.29.x (đặt `PREV` là bản 1.29.x đó); khối dừng ngay, trước khi dừng dịch vụ nào, nếu thiếu thư mục.
 
 ```bash
-# thư mục của gói 2.0.1
+# thư mục của gói 2.1.0
 PREV=1.30.0   # hoặc 1.42.0, 1.41.0, 1.40.0, 1.39.0, 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
 (
 set -e
 [ -d "../opentea-dx-os-$PREV" ] || { echo "Không thấy ../opentea-dx-os-$PREV: giải nén gói $PREV cạnh gói này trước" >&2; false; }
-export OPENTEA_VERSION=2.0.1          # tệp release bắt buộc biến này, kể cả khi chỉ dừng dịch vụ
+export OPENTEA_VERSION=2.1.0          # tệp release bắt buộc biến này, kể cả khi chỉ dừng dịch vụ
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
 $COMPOSE --profile workflow stop web n8n
 case "$PREV" in
@@ -232,11 +245,11 @@ $COMPOSE restart hasura apisix         # nạp metadata của bản cũ
 )
 ```
 
-Lùi về 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x hoặc 1.32.x trên loại A hoặc B: `make stop-extras` đã bỏ đăng ký n8n (`n8n-notifications`) và `make platform-up` / `make demo-up` của 1.32.0 trở lên không đăng ký lại, nên Mattermost chỉ đẩy theo lịch 15 phút; chạy `make up-workflow` (sau khi nó kiểm n8n) để n8n nhận lại `core.notification.created`. Một lùi xuống dưới 1.32.0 (1.31.x, 1.30.x, 1.29.x) còn để n8n giữ bản `mattermost-push` của 1.32.0 (webhook và lịch 15 phút); muốn đẩy mỗi phút như cũ, nhập lại `workflows/mattermost-push.json` của bản cũ. Loại C (gói phát hành, không có `make` và `./dxos`) chưa từng có đăng ký nào, và `make up-workflow` không có ở đó: sau khi đã nhập `mattermost-push` mới, bật nó bằng CLI của n8n và khởi động lại n8n, chạy từ thư mục gói (cùng tên, mẫu và đích với `make up-workflow`; `dxos-cli` không có image phát hành nên compose dựng nó từ `platform/cli` của gói):
+Lùi về 1.42.x, 1.41.x, 1.40.x, 1.39.x, 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x hoặc 1.32.x trên loại A hoặc B: `make stop-extras` đã bỏ đăng ký n8n (`n8n-notifications`) và `make platform-up` / `make demo-up` của 1.32.0 trở lên không đăng ký lại, nên Mattermost chỉ đẩy theo lịch 15 phút; chạy `make up-workflow` (sau khi nó kiểm n8n) để n8n nhận lại `core.notification.created`. Một lùi xuống dưới 1.32.0 (1.31.x, 1.30.x, 1.29.x) còn để n8n giữ bản `mattermost-push` của 1.32.0 (webhook và lịch 15 phút); muốn đẩy mỗi phút như cũ, nhập lại `workflows/mattermost-push.json` của bản cũ. Loại C (gói phát hành, không có `make`; có `./dxos` từ 2.0.2) chưa từng có đăng ký nào, và `make up-workflow` không có ở đó: sau khi đã nhập `mattermost-push` mới, bật nó bằng CLI của n8n và khởi động lại n8n, chạy từ thư mục gói (cùng tên, mẫu và đích với `make up-workflow`; `dxos-cli` không có image phát hành nên compose dựng nó từ `platform/cli` của gói):
 
 ```bash
-# thư mục của gói đang chạy (ví dụ opencoop-dx-os-2.0.1-deploy)
-export OPENTEA_VERSION=2.0.1          # số phiên bản của gói này; tệp release bắt buộc biến này
+# thư mục của gói đang chạy (ví dụ opencoop-dx-os-2.1.0-deploy)
+export OPENTEA_VERSION=2.1.0          # số phiên bản của gói này; tệp release bắt buộc biến này
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
 $COMPOSE --profile tools build --quiet dxos-cli && $COMPOSE --profile tools run --rm -T dxos-cli events subscribe n8n-notifications core.notification.created http://n8n:5678/webhook/outbox-notification
 ```

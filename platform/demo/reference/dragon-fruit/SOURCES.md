@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Sources (dragon fruit, Hàm Thuận Nam, Lâm Đồng). All accessed 2026-12-01. Terms of use: none stated on the pages read; only facts and short paraphrases were recorded.
 
 Format: id | title | publisher | URL | note

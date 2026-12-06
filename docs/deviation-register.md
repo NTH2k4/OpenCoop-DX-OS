@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Production Deviation Register
 
 This register tracks known deviations from the expected target state in production (MVP).

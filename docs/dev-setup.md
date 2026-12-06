@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Hướng dẫn Cài đặt Môi trường Phát triển (Local Dev Setup)
 
 Dự án **OpenCoop DX-OS** sử dụng kiến trúc Monorepo và Docker Compose để đồng bộ môi trường phát triển cho tất cả các thành viên (xem thêm mục lục tài liệu tại [docs/README.md](./README.md) và hướng dẫn chạy stack nhẹ tại [README.md](../README.md)).
@@ -124,11 +128,11 @@ Phần Zalo hai chiều (1.37.0) đã có test và một stub, nhưng ba điều
 
 | Điều chưa kiểm | Chỗ nối | Cờ | Khi cờ còn tắt |
 | --- | --- | --- | --- |
-| Công thức và header chữ ký webhook, dạng JSON của sự kiện, máy chủ ảnh | `verifyAndParseZaloEvent` (`apps/web/src/domain/zalo/webhook-signature.ts`), `ZALO_MEDIA_HOSTS` (relay `platform/zalo/dxos_zalo`) | `ZALO_INBOUND_VERIFIED = false` | `POST /api/public/zalo/webhook` trả 503 `ZALO_INBOUND_NOT_VERIFIED`; thẻ "Kết nối Zalo" ẩn; `POST /api/zalo/link` trả 409 `ZALO_INBOUND_UNAVAILABLE`; không tải ảnh nào |
+| Công thức và header chữ ký webhook, dạng JSON của sự kiện, máy chủ ảnh | `verifyAndParseZaloEvent` (`apps/web/src/domain/zalo/webhook-signature.ts`), biến môi trường `ZALO_MEDIA_HOSTS` (relay `platform/zalo/dxos_zalo`) | `ZALO_INBOUND_VERIFIED = false` | `POST /api/public/zalo/webhook` trả 503 `ZALO_INBOUND_NOT_VERIFIED`; thẻ "Kết nối Zalo" ẩn; `POST /api/zalo/link` trả 409 `ZALO_INBOUND_UNAVAILABLE`; không tải ảnh nào |
 | API tin tư vấn (CS): địa chỉ, thân, trường trả về, mã lỗi "ngoài khung tương tác" và các mã lỗi vĩnh viễn | `send_cs_message` (`platform/zalo/dxos_zalo/cs_api.py`) | `CS_API_VERIFIED = False` | Relay không gọi mạng và không thuê hàng đợi; các hàng `zalo_cs_outbox` nằm ở `pending`, không tốn lượt thử, không bị đánh `failed` |
 | Luồng tôm đầu cuối trên Zalo | smoke `smoke-zalo.sh` chưa có bước này | cần một sự kiện có chữ ký | Chỉ có test đơn vị và tích hợp; chưa có smoke trên stack |
 
-Để bật toàn bộ: (1) điền `verifyAndParseZaloEvent` và đặt `ZALO_INBOUND_VERIFIED = true`; (2) điền `ZALO_MEDIA_HOSTS`; (3) xác nhận API CS rồi đặt `CS_ENDPOINT`, thân, `CS_OUT_OF_WINDOW_CODES`, các mã lỗi vĩnh viễn (hiện chưa có mã nào được coi là vĩnh viễn, nên người không theo dõi OA bị thử lại 6 lần) và `CS_API_VERIFIED = True`; (4) viết bước smoke: liên kết `farmer_st`, gửi câu về tôm, trả lời các bước đánh số và "Gửi", duyệt trên Telegram, kiểm dòng `feedings` và tin "Đã ghi: …" ở stub, cùng hướng dẫn liên kết cho người gửi chưa liên kết; (5) quản trị nền tảng đặt `app_id` và khoá webhook bằng `/platform/zalo` rồi chuyển một địa chỉ HTTPS công khai tới cổng APISIX 9080 (`/api/public/zalo/webhook`; dùng chuyển tiếp TCP hoặc bật `real-ip`, vì sau một reverse proxy mọi người gọi dùng chung một xô 120 yêu cầu mỗi 60 giây). Chi tiết từng điểm nằm ở "Upgrade notes" của 1.37.0 trong [CHANGELOG.md](../CHANGELOG.md).
+Ba dòng trên là việc phát triển còn lại (viết mã và test), không phải bước cấu hình của người vận hành: hai cờ là cổng khoá của đoạn mã chưa viết xong và được đổi trong chính thay đổi mã hoàn tất đoạn đó, không có biến môi trường nào mở chúng. Việc còn lại: (1) viết `verifyAndParseZaloEvent` theo tài liệu chính thức, khi đó cờ `ZALO_INBOUND_VERIFIED` chuyển thành `true` trong cùng thay đổi; (2) người vận hành đặt biến môi trường `ZALO_MEDIA_HOSTS` (tên máy chủ ảnh, cách nhau bằng dấu phẩy; để trống thì mọi ảnh bị từ chối); (3) xác nhận API CS rồi viết `CS_ENDPOINT`, thân, `CS_OUT_OF_WINDOW_CODES`, các mã lỗi vĩnh viễn (hiện chưa có mã nào được coi là vĩnh viễn, nên người không theo dõi OA bị thử lại 6 lần), khi đó cờ `CS_API_VERIFIED` chuyển thành `True` trong cùng thay đổi; (4) viết bước smoke: liên kết `farmer_st`, gửi câu về tôm, trả lời các bước đánh số và "Gửi", duyệt trên Telegram, kiểm dòng `feedings` và tin "Đã ghi: …" ở stub, cùng hướng dẫn liên kết cho người gửi chưa liên kết; (5) quản trị nền tảng đặt `app_id` và khoá webhook bằng `/platform/zalo` rồi chuyển một địa chỉ HTTPS công khai tới cổng APISIX 9080 (`/api/public/zalo/webhook`; dùng chuyển tiếp TCP hoặc bật `real-ip`, vì sau một reverse proxy mọi người gọi dùng chung một xô 120 yêu cầu mỗi 60 giây). Chi tiết từng điểm nằm ở "Upgrade notes" của 1.37.0 trong [CHANGELOG.md](../CHANGELOG.md).
 
 ### Telegram
 

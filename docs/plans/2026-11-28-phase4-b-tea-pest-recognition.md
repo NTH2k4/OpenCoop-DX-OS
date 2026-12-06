@@ -4,8 +4,6 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # GĐ4-B Tea Pest Recognition for Vietnam (DEV-015) — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:**
 - Officers label confirmed cases from one controlled list.
 - Cooperatives that opt in contribute photos to a field dataset.
@@ -38,7 +36,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   - accuracy ≥ 0.75 on a field test split grouped by cooperative;
   - otherwise `BLOCKED` and exit 1.
 - The model file stays committed. `registry.json` = `{ version, file, sha256, classes, threshold, metrics, trained_on, sources }`.
-- Commits: identity maiychrus25 / ninhkhuongpl7@gmail.com, English Conventional Commits, no AI attribution.
+- Commits: identity maiychrus25 / the maintainer's address, English Conventional Commits.
 
 ## Review Focus
 

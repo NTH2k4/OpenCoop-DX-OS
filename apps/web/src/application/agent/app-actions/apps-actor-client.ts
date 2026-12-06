@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises'
 import { DomainError } from '@/domain/errors'
 import { parseEnvFile } from '@/infrastructure/auth/dxos-web-roles.client'
+import { KEYCLOAK_REALM } from '@/lib/auth/token-refresh'
 import type { Tenant } from '@/lib/api/tenant'
 import type { RequestedBy } from '../action-catalog'
 import { AppCheckUnavailableError } from './AppCheckUnavailableError'
@@ -100,7 +101,7 @@ export class AppsActorClient {
   private async fetchToken(): Promise<string> {
     const secret = await this.secret()
     if (!secret) throw new DomainError(NOT_ENABLED)
-    const realm = this.env.KEYCLOAK_INTERNAL_URL || 'http://keycloak:8080/realms/agrimarket'
+    const realm = this.env.KEYCLOAK_INTERNAL_URL || `http://keycloak:8080/realms/${KEYCLOAK_REALM}`
     const res = await this.fetchImpl(`${realm}/protocol/openid-connect/token`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

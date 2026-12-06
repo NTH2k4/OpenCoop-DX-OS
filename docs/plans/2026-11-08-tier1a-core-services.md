@@ -1,7 +1,5 @@
 # Tier 1a — Mandatory Core Services Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Turn the existing services into a headless DX-OS Open-Core Tier 1 that provides the four mandatory services (SSO + MFA, API Gateway, structured + unstructured data, Workflow), proven by an automated smoke test in CI.
 
 **Architecture:** APISIX (standalone, declarative YAML) is the single entry point at `:9080` and validates Keycloak JWTs before forwarding to Hasura (read-only GraphQL with row-level permissions keyed on the `htx_code` claim), n8n webhooks, the disease API and SeaweedFS (S3 on `:9000`, network alias `minio`). PostgreSQL gains PostGIS and pgvector. The Next.js app (`apps/web`) is not modified.
@@ -14,7 +12,7 @@
 
 - Do not modify anything under `apps/web/` (Tier 2 is out of scope).
 - Every new file starts with `SPDX-License-Identifier: MIT` and `SPDX-FileCopyrightText: 2026 OpenTea Developers` in the file's comment syntax (JSON files excepted).
-- Code identifiers, file names, commit messages: English. Commits: Conventional Commits, authored `maiychrus25 <ninhkhuongpl7@gmail.com>`, no `Co-Authored-By` trailer. Never push without the owner's approval.
+- Code identifiers, file names, commit messages: English. Commits: Conventional Commits, authored `maiychrus25`. Never push without the owner's approval.
 - Pinned images (exact tags): `apache/apisix:3.19.0-debian`, `hasura/graphql-engine:v2.51.4.cli-migrations-v3`, `postgis/postgis:16-3.5` (base of `platform/postgres`), `chrislusf/seaweedfs:4.50`, `n8nio/n8n:2.47.2`, `rhasspy/wyoming-piper:2.5.2`, `mattermost/mattermost-team-edition:12.1.0`. No `latest` tag may remain in `docker/docker-compose.yml`.
 - Keycloak realm `agrimarket`; audience `dx-os-core`; organization claim `htx_code`; seed users `manager1`, `officer1` get `htx_code=MD2` (current seed HTX).
 - Hasura is read-only: no `insert`/`update`/`delete` permission for any role; console disabled; `HASURA_GRAPHQL_UNAUTHORIZED_ROLE` unset.

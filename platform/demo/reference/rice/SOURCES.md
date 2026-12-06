@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Sources (all accessed 2026-12-01; no site stated reuse terms unless noted)
 
 1. Thông báo 23/TB-SNNMT, hướng dẫn lịch thời vụ xuống giống và cơ cấu giống lúa cho sản xuất lúa tôm 2025-2026 (Cà Mau, analogue region) — Sở NN&MT Cà Mau, 21/07/2025 — https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/lich-thoi-vu-lua-tom.pdf — government document

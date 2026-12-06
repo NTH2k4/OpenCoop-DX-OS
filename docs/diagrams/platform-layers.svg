@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-FileCopyrightText: 2026 OpenTea Developers -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1074" height="698" viewBox="0 0 1074 698" role="img" aria-labelledby="title desc">
 <title id="title">Mô hình ba tầng</title><desc id="desc">Lõi cấp dịch vụ cho ứng dụng ngang và plugin ngành dọc. Plugin trao đổi với ứng dụng ngang qua outbox và API.</desc>
 <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#29383e" stroke-opacity=".45"/></pattern>
