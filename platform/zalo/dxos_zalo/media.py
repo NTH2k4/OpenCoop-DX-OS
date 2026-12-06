@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Downloads an image a Zalo user sent. The web never fetches a user-supplied URL; this relay does, under three rules:
 only a host of the fixed list, at most 5 MB, only JPEG or PNG by magic bytes. A redirect is followed only inside the list."""
+import os
 import urllib.error
 import urllib.request
 from typing import Optional
@@ -10,8 +11,13 @@ from urllib.parse import urlparse
 # NOT CONFIRMED (task 6a): the hosts that serve the images of Zalo OA user messages could not be read from Zalo's official
 # documentation (https://developers.zalo.me/docs/official-account/webhook/tin-nhan/su-kien-nguoi-dung-gui-tin-nhan-hinh-anh
 # renders with JavaScript and an automated fetch returns only its title). The list stays empty, so every image is refused
-# with download_failed instead of trusting a guessed host. Fill it from the official page, or set ZALO_MEDIA_HOSTS.
-ZALO_MEDIA_HOSTS: tuple[str, ...] = ()
+# with download_failed instead of trusting a guessed host. Fill it from the official page, or set ZALO_MEDIA_HOSTS to
+# comma-separated exact host names (no wildcards, no scheme); unset or empty keeps every image refused.
+def _hosts_from_env(value: str) -> tuple[str, ...]:
+    return tuple(h for h in (part.strip().lower() for part in value.split(",")) if h)
+
+
+ZALO_MEDIA_HOSTS: tuple[str, ...] = _hosts_from_env(os.environ.get("ZALO_MEDIA_HOSTS", ""))
 
 MAX_BYTES = 5 * 1024 * 1024
 JPEG_MAGIC = b"\xff\xd8\xff"
