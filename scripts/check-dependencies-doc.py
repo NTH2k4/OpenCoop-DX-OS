@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
-"""Fail when a direct dependency of a manifest is not named in a table row of DEPENDENCIES.md.
+"""Fail when a direct dependency of a manifest is not named in the first cell of a DEPENDENCIES.md table row.
 
-Reads the direct dependencies of: package.json (npm), requirements*.txt (Python), go.mod (Go, `// indirect`
-lines skipped), pubspec.yaml (Flutter) and *.csproj (.NET PackageReference). Transitive packages are not
-checked. Test fixtures and the builder replay samples are skipped on purpose: they are not shipped.
+Reads the direct dependencies of: package.json (npm), *requirements*.txt (Python, which includes
+platform/builder/allowed-requirements.txt), pyproject.toml (Python build requirements, dependencies and
+optional dependencies), go.mod (Go, `// indirect` lines skipped), pubspec.yaml (Flutter) and *.csproj (.NET
+PackageReference). Transitive packages are not checked. Test fixtures and the builder replay samples are
+skipped on purpose: they are not shipped.
 
-shortcut: a name counts as covered when it appears anywhere in a table row (case-insensitive, whole word),
-not in the row of the right project; upgrade to a per-section check if two projects start to diverge.
+NOT read: apps/staff-mobile/gradle/libs.versions.toml and the Gradle build files, the base images of the
+Dockerfiles and the images of the compose files, and apt packages. Keep those by hand.
+
+shortcut: the catalogue is searched as a whole, not per project: a name in the table of one project satisfies the
+manifest of another. A name must still sit in the first (package) cell of a row, so a word in a purpose or
+licence column, or in prose, does not count. Upgrade to a per-section check if two projects start to diverge.
 
 Usage: check-dependencies-doc.py [repo-root] [dependencies-doc]
 """
 import json
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,11 +72,19 @@ def pubspec(path):
     return names
 
 
+def pyproject(path):
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    specs = [*data.get("build-system", {}).get("requires", []), *data.get("project", {}).get("dependencies", [])]
+    for extra in data.get("project", {}).get("optional-dependencies", {}).values():
+        specs.extend(extra)
+    return [m.group(1) for spec in specs if (m := re.match(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)", spec))]
+
+
 def csproj(path):
     return re.findall(r'<PackageReference\s+Include="([^"]+)"', path.read_text(encoding="utf-8"))
 
 
-SOURCES = [("package.json", npm), ("requirements*.txt", python), ("go.mod", golang), ("pubspec.yaml", pubspec), ("*.csproj", csproj)]
+SOURCES = [("package.json", npm), ("*requirements*.txt", python), ("pyproject.toml", pyproject), ("go.mod", golang), ("pubspec.yaml", pubspec), ("*.csproj", csproj)]
 
 
 def covered(name, rows):
@@ -78,7 +93,8 @@ def covered(name, rows):
 
 
 def missing(root, doc):
-    rows = "\n".join(l for l in doc.read_text(encoding="utf-8").lower().splitlines() if l.lstrip().startswith("|"))
+    # First cell of every table row: the package column.
+    rows = "\n".join(l.lstrip().split("|")[1] for l in doc.read_text(encoding="utf-8").lower().splitlines() if l.lstrip().startswith("|") and l.count("|") > 2)
     found = {}
     for pattern, reader in SOURCES:
         for path, rel in files(root, pattern):

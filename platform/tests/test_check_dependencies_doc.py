@@ -56,3 +56,31 @@ def test_a_name_in_prose_does_not_count(tmp_path):
     root = tree(tmp_path, npm=("next", "prose-only"))
     (root / "DEPENDENCIES.md").write_text((root / "DEPENDENCIES.md").read_text() + "\nWe also mention prose-only here.\n")
     assert "prose-only" in run(root, root / "DEPENDENCIES.md").stdout
+
+
+def test_a_name_only_in_another_column_does_not_count(tmp_path):
+    root = tree(tmp_path)
+    (root / "DEPENDENCIES.md").write_text((root / "DEPENDENCIES.md").read_text() + "| Ollama | `ollama/ollama` | MIT | keycloak helper |\n")
+    (root / "requirements-extra.txt").write_text("keycloak==1.0\n")
+    result = run(root, root / "DEPENDENCIES.md")
+    assert result.returncode == 1 and "keycloak" in result.stdout
+
+
+def test_csproj_pyproject_and_odd_requirements_names_are_read(tmp_path):
+    root = tree(tmp_path)
+    (root / "App.csproj").write_text('<Project><ItemGroup><PackageReference Include="Ghost.Package" Version="1.0.0" /></ItemGroup></Project>')
+    (root / "pyproject.toml").write_text('[build-system]\nrequires = ["ghost-build>=1"]\n[project]\nname = "x"\ndependencies = ["ghost-dep>=1,<2"]\n'
+                                         '[project.optional-dependencies]\nextra = ["ghost-extra[binary]>=1"]\n')
+    (root / "allowed-requirements.txt").write_text("ghost-allowed==1.0  # MIT\n")
+    result = run(root, root / "DEPENDENCIES.md")
+    assert result.returncode == 1
+    for name in ("Ghost.Package", "ghost-build", "ghost-dep", "ghost-extra", "ghost-allowed"):
+        assert name in result.stdout
+
+
+def test_fixtures_replay_and_node_modules_are_skipped(tmp_path):
+    root = tree(tmp_path)
+    for skipped in ("platform/cli/tests/fixtures/x", "platform/builder/replay/y", "apps/web/node_modules/z"):
+        (root / skipped).mkdir(parents=True)
+        (root / skipped / "requirements.txt").write_text("not-in-the-doc==1\n")
+    assert run(root, root / "DEPENDENCIES.md").returncode == 0
