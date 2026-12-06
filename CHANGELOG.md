@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.1] - 2026-12-07
 
-Why 2.0.1: a licence and release-hygiene change, no change to what the software does. Each of the ten container images now carries a notice of its third-party components and the GNU licence texts, the image labels carry directions, and the release attaches one SBOM per image. The documentation closed after 2.0.0 is part of this release.
+Why 2.0.1: a licence and release-hygiene change, no change to what the software does. Each of the ten container images now carries a notice of its third-party components and the GNU licence texts, the image labels carry directions, and the release attaches one SBOM per image. Compared with the tag `v2.0.0` (commit `6fdd362e4`), only the files named below changed: the notice and licence texts (`docker/image-notices/` and its copies `image-notices/` in the ten build contexts), the ten Dockerfiles (one `COPY` line each), `scripts/image-notices-sync.sh`, `REUSE.toml` and `LICENSES/LicenseRef-FSF-verbatim.txt`, the workflows `ci.yml`, `release.yml`, `docker-publish.yml` and `release-acceptance.yml`, the tests under `platform/tests`, the `Makefile`, the version files, both READMEs, `docs/upgrading.md`, `docs/miniapps.md`, `docs/olp-2026/license-compliance.md`, `THIRD_PARTY_NOTICES.md`, this changelog and the day log of 2026-12-07.
 
 ### Upgrade notes
 
-- Nothing for an operator to do: no migration (`apps/web/prisma/migrations` is unchanged since 2.0.0), no compose or configuration change, no new environment variable. The images of 2.0.0 stay as published and keep working.
+- Nothing for an operator to do: no migration (`apps/web/prisma/migrations` is unchanged since 2.0.0), no compose or configuration change, no new environment variable. 2.0.1 does not change any image published under 2.0.0.
 
 ### Added
 
@@ -25,7 +25,6 @@ Why 2.0.1: a licence and release-hygiene change, no change to what the software 
 ### Documentation
 
 - `docs/olp-2026/license-compliance.md` section 6 says what the tree now does and what stays open: GPL-2.0-only components still have no written offer and no source at the same place as the image, LGPL-2.1 section 4 has no route, and the unverified items an image SBOM lets a person check are named (not the CGAL version, which no package database records, and not the licences of Go modules, which Syft does not look up by default). Nothing in it says the licence duties are met.
-- The Proof of Freedom evidence document (`docs/olp-2026/POF-EVIDENCE.md`) was closed against 2.0.0, and the 50 project images are recorded as project-owned (`THIRD_PARTY_NOTICES.md`).
 
 ### Notes
 

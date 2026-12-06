@@ -87,6 +87,11 @@ def test_the_release_attaches_one_sbom_per_image_and_lists_each_in_sha256sums_fi
     # The rename of sbom.sh's output depends on its file-name transform: both must use the same one.
     sbom = (ROOT / "scripts" / "sbom.sh").read_text(encoding="utf-8")
     assert "tr '/:@' '___'" in text and "tr '/:@' '___'" in sbom
+    # Every image goes to Syft with the explicit registry source (no copy is kept in the runner's Docker daemon), and the rename
+    # is computed from the same string.
+    assert 'images+=("registry:$prefix-$s:$VERSION")' in text
+    assert "printf '%s' \"registry:$prefix-$s:$VERSION\" | tr" in text
+    assert text.count("$prefix-$s:$VERSION") == 2  # only those two uses in the SBOM step
     # The disk is freed before Syft pulls the images (the publish job has no other cleanup).
     publish = text.split("\n  publish:", 1)[1]
     assert publish.index("Free Runner Disk") < publish.index("Write software bill of materials")

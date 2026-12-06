@@ -131,7 +131,7 @@ Nếu bạn giữ dịch vụ tuỳ chọn ở trạng thái tắt, dừng lại
 
 ## Từ 2.0.0 lên 2.0.1
 
-Không có migration, không đổi tệp compose, không đổi cấu hình hay biến môi trường (so với thẻ `v2.0.0`, `apps/web/prisma/migrations` và `docker/docker-compose*.yml` không đổi). Dùng nguyên khối A, B hoặc C ở trên với `OPENTEA_VERSION=2.0.1`; image của 2.0.0 vẫn chạy như đã công bố. Điểm khác duy nhất: mỗi image mang thông báo thành phần bên thứ ba và văn bản giấy phép GNU tại `/usr/share/doc/opencoop-dx-os/`, và bản phát hành đính thêm SBOM của từng image (xem `[2.0.1]` ở [CHANGELOG.md](../CHANGELOG.md)).
+Không có migration, không đổi tệp compose, không đổi cấu hình hay biến môi trường (so với thẻ `v2.0.0`, `apps/web/prisma/migrations` và `docker/docker-compose*.yml` không đổi). Dùng nguyên khối A, B hoặc C ở trên với `OPENTEA_VERSION=2.0.1`; 2.0.1 không thay đổi image nào đã công bố dưới 2.0.0. Điểm khác duy nhất: mỗi image mang thông báo thành phần bên thứ ba và văn bản giấy phép GNU tại `/usr/share/doc/opencoop-dx-os/`, và bản phát hành đính thêm SBOM của từng image (xem `[2.0.1]` ở [CHANGELOG.md](../CHANGELOG.md)).
 
 ## Từ 1.46.x lên 2.0.0
 
