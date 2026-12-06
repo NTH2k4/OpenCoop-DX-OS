@@ -366,7 +366,6 @@ services:
     networks:
       - agrimarket-net
 
-  # NOTE: MinIO is an S3-compatible object storage (AGPL-3.0, OSI-approved).
   # S3-compatible object storage (SeaweedFS, Apache-2.0). Serves S3 on 9000 under the
   # network alias "minio" so apps/web (minio client, port 9000) works unchanged.
   seaweedfs:
