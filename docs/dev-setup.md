@@ -14,15 +14,18 @@ cp .env.example .env.local
 cp docker/.env.local.example docker/.env.local
 ```
 
-## Bước 2: Khởi chạy các Service với Docker Compose
+## Bước 2: Khởi chạy các Service
 
-Tại thư mục gốc của dự án, chạy lệnh:
+Tại thư mục gốc của dự án, làm đúng như phần Bắt đầu nhanh của [README.md](../README.md) (cần `make`): tải model, rồi
+
 ```bash
-docker compose -f docker/docker-compose.yml up -d
+bash download-model.sh
+make platform-up      # postgres, init, migrate, gateway với route của app đã cài, các dịch vụ lõi
+make web-up           # web và disease-api
+make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong container
 ```
-Lệnh này khởi chạy các dịch vụ không thuộc profile, trong đó có `web`, `postgres`, `keycloak`, `ollama`, `piper`, `seaweedfs` (S3 tương thích, cổng 9000), `disease-api`. `n8n` không nằm trong số đó: nó thuộc profile `workflow` (thành phần tuỳ chọn, không phải OSI); bật bằng `make up-workflow` ([ADR 0008](./adr/0008-n8n-optional-component.md)).
 
-Mini-app chỉ có route trên gateway khi khởi chạy bằng `make platform-up` hoặc `make up`; lệnh `docker compose` ở trên chạy lõi mà không có route app nào.
+Đừng dùng `docker compose -f docker/docker-compose.yml up -d` trần: không dịch vụ nào phụ thuộc `migrate` (profile `tools`) nên không có migration, gateway dùng tệp route gốc và không có dữ liệu. `n8n` không nằm trong các lệnh trên: nó thuộc profile `workflow` (thành phần tuỳ chọn, không phải OSI); bật bằng `make up-workflow` ([ADR 0008](./adr/0008-n8n-optional-component.md)).
 
 ## Bước 3: Cài đặt Thủ công (Manual Setup)
 
@@ -43,7 +46,7 @@ SeaweedFS cung cấp S3 tại `http://localhost:9000` (không có console web). 
 ./dxos events list          # vị trí con trỏ (last_id), số lần thử, số sự kiện bị bỏ qua
 ./dxos events unsubscribe <tên>
 ```
-`make up-workflow` đăng ký `n8n-notifications` cho `core.notification.created` (workflow `mattermost-push` đẩy thông báo ngay) nhưng chỉ khi workflow `mattermost-push` mới (có webhook) đã được nhập và bật (kiểm bằng CLI của n8n, không chạy workflow; CLI đọc workflow đã lưu chứ không đọc những gì n8n đang chạy đã đăng ký, nên sau `n8n publish:workflow --id=mattermost-push-wf` phải khởi động lại n8n, `docker compose -f docker/docker-compose.yml restart n8n`, rồi chạy lại `make up-workflow`); nếu chưa, lệnh in cách nhập và không đăng ký. Trên stack dựng bằng `make platform-up` hoặc `make demo-up`, n8n chưa được đăng ký cho tới khi chạy `make up-workflow`, nên Mattermost đẩy theo lịch, tối đa 15 phút; `make stop-extras` bỏ đăng ký đó cùng lúc dừng n8n. Sự kiện bị bỏ qua sau khi hết lượt thử nằm ở `core.outbox_failures`, kèm một dòng `platform.system_alerts` (nguồn `outbox`). Quy tắc thử lại: [rules-and-limits.md](./rules-and-limits.md), mục "Hộp sự kiện". Biến `DXOS_OUTBOX_SECRET` (`docker/.env.local`, dùng chung cho `dxos-outbox` và `web`; tạo bằng `openssl rand -hex 32`) được `dxos-outbox` gửi trong header `X-Dxos-Outbox-Secret` chỉ khi đích là máy `web`, n8n không bao giờ nhận; để trống thì không gửi gì và web từ chối giao sự kiện của plugin. Smoke trên stack thật: `bash platform/tests/smoke-outbox.sh` (sau `make web-up`).
+`make up-workflow` đăng ký `n8n-notifications` cho `core.notification.created` (workflow `mattermost-push` đẩy thông báo ngay) nhưng chỉ khi workflow `mattermost-push` mới (có webhook) đã được nhập và bật (kiểm bằng CLI của n8n, không chạy workflow; CLI đọc workflow đã lưu chứ không đọc những gì n8n đang chạy đã đăng ký, nên sau `n8n publish:workflow --id=mattermost-push-wf` phải khởi động lại n8n, `docker compose -f docker/docker-compose.yml --profile workflow restart n8n`, rồi chạy lại `make up-workflow`); nếu chưa, lệnh in cách nhập và không đăng ký. Trên stack dựng bằng `make platform-up` hoặc `make demo-up`, n8n chưa được đăng ký cho tới khi chạy `make up-workflow`, nên Mattermost đẩy theo lịch, tối đa 15 phút; `make stop-extras` bỏ đăng ký đó cùng lúc dừng n8n. Sự kiện bị bỏ qua sau khi hết lượt thử nằm ở `core.outbox_failures`, kèm một dòng `platform.system_alerts` (nguồn `outbox`). Quy tắc thử lại: [rules-and-limits.md](./rules-and-limits.md), mục "Hộp sự kiện". Biến `DXOS_OUTBOX_SECRET` (`docker/.env.local`, dùng chung cho `dxos-outbox` và `web`; tạo bằng `openssl rand -hex 32`) được `dxos-outbox` gửi trong header `X-Dxos-Outbox-Secret` chỉ khi đích là máy `web`, n8n không bao giờ nhận; để trống thì không gửi gì và web từ chối giao sự kiện của plugin. Smoke trên stack thật: `bash platform/tests/smoke-outbox.sh` (sau `make web-up`).
 
 ### Import n8n Workflows
 Cần n8n đang chạy (`make up-workflow`). Để cài đặt các workflow cho n8n, chạy các lệnh sau để copy file JSON vào container và import:

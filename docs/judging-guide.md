@@ -46,7 +46,7 @@ Tài liệu này giúp Ban Giám khảo kiểm chứng trong **5 phút** toàn b
 make up-headless
 bash scripts/smoke-test.sh
 ```
-- **Kết quả mong đợi:** Các dịch vụ lõi (`postgres`, `keycloak`, `apisix`, `hasura`, `seaweedfs`, `clamav`, `dxos-outbox`, `mosquitto`) khởi động và vượt kiểm tra sức khỏe khi không bật container giao diện hay `n8n` (`n8n` mặc định không được tải).
+- **Kết quả mong đợi:** `make up-headless` khởi động `postgres`, `keycloak`, `seaweedfs`, `hasura`, `apisix`, `mosquitto`, `dxos-ingest`, `dxos-lifecycle` (không có `web`, `n8n`, `clamav` hay `dxos-outbox`; `n8n` mặc định không được tải). `scripts/smoke-test.sh` chỉ kiểm tra `keycloak` và `seaweedfs`.
 
 ### Nguyên lý 2: Đa đơn vị (Multi-Tenant RLS) & Zero-Trust Fail-Closed
 - **Ý nghĩa:** Mọi dữ liệu cô lập theo `htx_code` từ JWT Keycloak qua Hasura RLS và cổng APISIX (`fail-closed`); bảng lõi nằm ở schema `core`, tách khỏi schema miền `app_tea` và schema từng plugin `app_<sector>`.

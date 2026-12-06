@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 OpenTea Developers -->
 # ADR 0001: n8n as the Tier-1 workflow engine
 
-- Status: Accepted
+- Status: Accepted. The part "n8n runs by default" is replaced by [ADR 0008](./0008-n8n-optional-component.md): n8n is optional and off by default (license and exit path unchanged)
 - Date: 2026-11-08
 
 ## Context

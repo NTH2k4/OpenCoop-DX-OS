@@ -384,11 +384,13 @@ $COMPOSE up -d --wait postgres
 $COMPOSE run --rm platform-init
 $COMPOSE --profile tools run --rm migrate
 $COMPOSE run --rm platform-init
-$COMPOSE up -d --no-build              # khởi động mọi dịch vụ không có profile (n8n thuộc profile `workflow`, không được bật; muốn có lại thì chạy `make up-workflow`)
+$COMPOSE up -d --no-build              # khởi động mọi dịch vụ không có profile; n8n thuộc profile `workflow` nên không được bật lại (xem ghi chú dưới khối)
 $COMPOSE restart hasura apisix         # Hasura chỉ nạp metadata lúc khởi động; nếu container không bị tạo lại, nó còn giữ metadata cũ
 ```
 
 Nếu bạn giữ dịch vụ tuỳ chọn ở trạng thái tắt, dừng lại bằng `$COMPOSE stop <tên dịch vụ>` sau bước `up -d`.
+
+**Ghi chú về n8n (khối C, từ bản có profile `workflow`):** gói phát hành không có Makefile, nên không có `make up-workflow`. Nếu bạn đang chạy n8n, nó đã bị dừng ở đầu khối và `up -d` ở trên không bật lại. Bật lại bằng `$COMPOSE --profile workflow up -d n8n` (nếu cần đăng ký nơi nhận sự kiện của n8n thì làm theo mục "Lùi về bản trước" bên dưới, phần `events subscribe`). Khối A và B dùng `make`: n8n đang chạy thì được khởi động lại sau migrate, đang tắt thì để nguyên.
 
 ### Từ 1.45.x lên 1.46.0 (bảo mật)
 
@@ -476,7 +478,7 @@ case "$PREV" in 1.29.*|1.30.*|1.31.*) docker rm -f opentea-outbox ;; esac   # b�
 cd "../opentea-dx-os-$PREV"
 export OPENTEA_VERSION="$PREV"
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
-$COMPOSE up -d --no-build              # cũng bật lại các dịch vụ tuỳ chọn không có profile; dừng lại nếu bạn giữ chúng tắt. n8n thuộc profile `workflow`: bật lại bằng `make up-workflow`
+$COMPOSE up -d --no-build              # cũng bật lại các dịch vụ tuỳ chọn, kể cả n8n: compose của bản cũ (1.46.0 trở xuống) không có profile `workflow`; dừng lại nếu bạn giữ chúng tắt (`$COMPOSE stop n8n`)
 $COMPOSE restart hasura apisix         # nạp metadata của bản cũ
 )
 ```
