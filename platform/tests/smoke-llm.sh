@@ -290,7 +290,8 @@ wait_psql "select coalesce(details->'providers' ? 'anthropic', false) from platf
 llm_budget_run je_smoke_llm_off_1
 assert_eq "$(llm_stub_calls)" "0" "switch off: no request reaches the external endpoint although anthropic is chosen and the key is set (W3-33)"
 assert_eq "$(llm_run_value provider)" "ollama" "switch off: journal-review answers with the internal model (W3-33)"
-$COMPOSE logs --no-log-prefix dxos-agent 2>&1 | grep -qF "DXOS_EXTERNAL_LLM is off" \
+# grep reads the whole log (no -q): under pipefail a grep that leaves at the first match can fail the pipeline although the line is there.
+$COMPOSE logs --no-log-prefix dxos-agent 2>&1 | grep -F "DXOS_EXTERNAL_LLM is off" >/dev/null \
   && pass "switch off: the agent log names the reason (W3-33)" \
   || fail "switch off: the agent log has no 'DXOS_EXTERNAL_LLM is off' line"
 
@@ -330,7 +331,7 @@ async function main() {
 main().catch((err) => { console.error(err.message); process.exit(1); });
 ' "$(user_token smoke_manager_tc)")"
 assert_eq "$LLM_CHAT_STATUS" "200" "switch off, fake Groq key in the web: the chatbot route returns 200 (W3-32)"
-$COMPOSE logs --no-log-prefix web 2>&1 | grep -qF "DXOS_EXTERNAL_LLM is off" \
+$COMPOSE logs --no-log-prefix web 2>&1 | grep -F "DXOS_EXTERNAL_LLM is off" >/dev/null \
   && pass "switch off, fake Groq key in the web: the chatbot took the internal path and logged why (W3-32)" \
   || fail "switch off: the web log has no 'DXOS_EXTERNAL_LLM is off' line, so the Groq branch may have been taken"
 llm_web_restore
