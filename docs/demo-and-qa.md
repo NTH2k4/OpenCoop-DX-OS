@@ -11,8 +11,8 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 ## 1. Chuẩn bị trước giờ trình bày (1 lệnh dựng sạch)
 
 ```bash
-# Trên máy demo với release v1.46.0 (hoặc make platform-up && make web-up ở môi trường dev)
-make demo-up OPENTEA_VERSION=1.46.0
+# Trên máy demo với release v2.0.0 (hoặc make platform-up && make web-up ở môi trường dev)
+make demo-up OPENTEA_VERSION=2.0.0
 ```
 
 `make demo-up` kéo image `web` theo `OPENTEA_IMAGE_PREFIX` (mặc định `ghcr.io/maiychrus25/opencoop-dx-os`) và `OPENTEA_VERSION`; dải và hộp dưới đây chỉ có khi image đó được dựng từ kho mã này (có shell Workspace và cờ), còn image Core đã phát hành thì không có. Với image như vậy, `make demo-up` bật cờ `DXOS_WORKSPACE_DEMO`: dải "Chế độ trình diễn" hiện trên Workspace và màn đăng nhập, kèm hộp tài khoản mẫu. Stack phát hành dựng không kèm tệp demo thì không có dải và không có hộp, kể cả khi đặt `DXOS_WORKSPACE_DEMO=1`. `make demo-up` không xoá realm đã có: trên máy đã có dữ liệu thật, tài khoản thật vẫn còn. Chỉ dùng trên máy trình diễn cô lập (xem docs/dev-setup.md, mục công tắc `DXOS_WORKSPACE_DEMO`).
