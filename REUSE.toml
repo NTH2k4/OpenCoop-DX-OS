@@ -36,7 +36,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 [[annotations]]
 path = ["site/assets/fonts/**", "apps/hub-mobile/assets/fonts/**", "apps/web/src/app/fonts/**", "docker/keycloak/themes/agrimarket/login/resources/fonts/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "2019 The Be Vietnam Pro Project Authors"
+SPDX-FileCopyrightText = "2021 The Be Vietnam Pro Project Authors"
 SPDX-License-Identifier = "OFL-1.1"
 
 # Gradle wrapper.
