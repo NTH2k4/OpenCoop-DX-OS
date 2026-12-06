@@ -218,7 +218,7 @@ export default async function ManagerDashboard() {
                     ? <HpdiVitalityFrame state={hpdiMini} vitality={vitality} dtiStudioHref={dtiStudioHref} />
                     : (
                       <>
-                        <HpdiMiniCard state={hpdiMini} showcaseStudioOpen={showcaseOn} />
+                        <HpdiMiniCard state={hpdiMini} />
                         {vitality && <VitalityStrategyPanel initialData={vitality} />}
                       </>
                     ))

@@ -108,9 +108,10 @@ describe('Manager dashboard HPDI cleanup in Showcase mode', () => {
     expect(screen.queryByText(FULL_LOCKED_VI)).not.toBeInTheDocument()
   })
 
-  it('keeps legacy tea HPDI card and locked DTI note when DXOS_SHOWCASE_MODE is unset', async () => {
+  it('keeps legacy tea HPDI card and locked DTI note when Showcase mode is off', async () => {
     process.env.DXOS_HPDI_ASSESSMENT = '1'
-    delete process.env.DXOS_SHOWCASE_MODE
+    // An explicit "0" wins over DXOS_DEMO_REALM and DXOS_WORKSPACE_DEMO, so the case does not depend on the machine's environment.
+    process.env.DXOS_SHOWCASE_MODE = '0'
     process.env.DXOS_ACTION_HUB = '1'
 
     render(await ManagerDashboard())
@@ -118,6 +119,17 @@ describe('Manager dashboard HPDI cleanup in Showcase mode', () => {
     expect(loadHpdiMaturity).toHaveBeenCalled()
     expect(screen.getByRole('region', { name: 'Chỉ số vận hành chè (H-P-D-I)' })).toBeInTheDocument()
     expect(screen.getByText(FULL_LOCKED_VI)).toBeInTheDocument()
+    expect(screen.queryByText(SHOWCASE_NOTE_VI)).not.toBeInTheDocument()
+  })
+
+  it('does not point at the Studio bar when Action Hub is off, because only the Action Hub frame draws that bar', async () => {
+    process.env.DXOS_HPDI_ASSESSMENT = '1'
+    process.env.DXOS_SHOWCASE_MODE = '1'
+    process.env.DXOS_ACTION_HUB = '0'
+
+    render(await ManagerDashboard())
+
+    expect(screen.getByRole('region', { name: 'Mức HPDI-Mini (tự đánh giá)' })).toBeInTheDocument()
     expect(screen.queryByText(SHOWCASE_NOTE_VI)).not.toBeInTheDocument()
   })
 
