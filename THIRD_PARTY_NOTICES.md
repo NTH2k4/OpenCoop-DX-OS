@@ -19,6 +19,27 @@ Libraries are always fetched at build time from their registry. Lock files exist
 |-------|--------|---------|-----------------------|
 | `apps/hub-mobile/assets/fonts` (TTF), `apps/web/src/app/fonts`, `docker/keycloak/themes/agrimarket/login/resources/fonts`, `miniapps/dragon-fruit/static/fonts` (the Regular, SemiBold and Bold files only, byte-identical to the `apps/web/src/app/fonts` ones), `site/assets/fonts` (woff2) | Be Vietnam Pro 1.002, Google Fonts `ofl/bevietnampro`; the site copy comes from the npm package `@fontsource/be-vietnam-pro` 5.3.0. The woff2 files were converted from the TTF files | OFL-1.1 | The SIL Open Font License allows redistribution and embedding with the licence text; each folder holds its `OFL.txt` (`OFL-1.1.txt` in `site`), and `LICENSES/OFL-1.1.txt` is the REUSE copy |
 
+SHA-256 of the tracked font files, measured on 2026-12-07 with `shasum -a 256` (21 files, 14 distinct contents). The values let a reader
+check that a copy was not changed after it entered the repository; they were not compared with the upstream files, and the woff2
+files of the web were converted from TTF, so they differ from any upstream woff2 by construction.
+
+| File | SHA-256 |
+|------|---------|
+| `apps/hub-mobile/assets/fonts/BeVietnamPro-Regular.ttf` | `cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3` |
+| `apps/hub-mobile/assets/fonts/BeVietnamPro-Medium.ttf` | `b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268` |
+| `apps/hub-mobile/assets/fonts/BeVietnamPro-SemiBold.ttf` | `bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71` |
+| `apps/hub-mobile/assets/fonts/BeVietnamPro-Bold.ttf` | `7f738fe5c43c8872807b20e2d30d42163618de8a4daf7f48a939adac32c16847` |
+| `BeVietnamPro-Regular.woff2` (web, Keycloak theme, `dragon-fruit`: three identical copies) | `15e6c7036320b38bfce9509a658f93d32133384ae519a2a214843700437f25da` |
+| `BeVietnamPro-Medium.woff2` (web, Keycloak theme: two identical copies) | `c4f44ec87d2a367a6a6b8e3147514c3a4ccd6e8015acdad6b19017f45245bdd4` |
+| `BeVietnamPro-SemiBold.woff2` (web, Keycloak theme, `dragon-fruit`: three identical copies) | `832fd8193a771f80f0d230a56443d6bb944de5f6921bd647ab9568d9e5a9738b` |
+| `BeVietnamPro-Bold.woff2` (web, Keycloak theme, `dragon-fruit`: three identical copies) | `67b58bb283a81620377c5535bb98764dbd2fcb597e022aa31e48580379dadc00` |
+| `site/assets/fonts/be-vietnam-pro-latin-400-normal.woff2` | `03d1b589cff172e1a670b3573e731d3380bc326f80cf83b0d3504e3188e2e074` |
+| `site/assets/fonts/be-vietnam-pro-latin-600-normal.woff2` | `9503dec2a7c532c8331e9600bcafea287a4fd208573b8668d85ab8d8de1863c7` |
+| `site/assets/fonts/be-vietnam-pro-latin-700-normal.woff2` | `a193dd87699bd2e18ddf72dc271493ea82a23dad9f5c334d9f2a257b1e05fc30` |
+| `site/assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2` | `dc085e2fba3414e5c5bf1e6172f921a9f81c5859946a4ed3d63c1e470d96a9e2` |
+| `site/assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2` | `97658c6f9a384f29a3005c3d96e2a0d1c810192cf68979071c290f5a377a9f99` |
+| `site/assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2` | `4f58af2d1c3e28a9ba14c51c82db2751d78344b75bdcb34de24a1031ebe59da6` |
+
 ## 2. Gradle wrapper (`apps/staff-mobile/gradle/wrapper`, `gradlew`, `gradlew.bat`)
 
 | File | Source | Licence | Why it may be carried |
