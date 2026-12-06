@@ -46,13 +46,6 @@ precedence = "override"
 SPDX-FileCopyrightText = "2021 The Be Vietnam Pro Project Authors"
 SPDX-License-Identifier = "OFL-1.1"
 
-# Gradle wrapper.
-[[annotations]]
-path = ["apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar", "apps/staff-mobile/gradle/wrapper/gradle-wrapper.properties"]
-precedence = "override"
-SPDX-FileCopyrightText = "2015-2021 the original authors (Gradle)"
-SPDX-License-Identifier = "Apache-2.0"
-
 # Daily weather of the demo places from the Open-Meteo historical archive (https://open-meteo.com), CC BY 4.0; attribution in each
 # folder's SOURCES.md.
 [[annotations]]
@@ -62,9 +55,10 @@ SPDX-FileCopyrightText = "Open-Meteo.com"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 # Flutter project template (`flutter create`, revision cc0734ac716fbb8b90f3f9db8020958b1553afa7 per apps/hub-mobile/.metadata),
-# BSD-3-Clause, The Flutter Authors. These files equal the template at that revision (compared 2026-12-06, see docs/olp-2026/license-compliance.md).
+# BSD-3-Clause, The Flutter Authors. The other template files state this in a comment of their own; this one equals the template
+# at that revision (compared 2026-12-06, see docs/olp-2026/license-compliance.md).
 [[annotations]]
-path = ["apps/hub-mobile/ios/.gitignore", "apps/hub-mobile/ios/Flutter/AppFrameworkInfo.plist", "apps/hub-mobile/ios/Flutter/Debug.xcconfig", "apps/hub-mobile/ios/Flutter/Release.xcconfig", "apps/hub-mobile/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata", "apps/hub-mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist", "apps/hub-mobile/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings", "apps/hub-mobile/ios/Runner.xcworkspace/contents.xcworkspacedata", "apps/hub-mobile/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist", "apps/hub-mobile/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings", "apps/hub-mobile/ios/Runner/Base.lproj/LaunchScreen.storyboard", "apps/hub-mobile/ios/Runner/Base.lproj/Main.storyboard", "apps/hub-mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json", "apps/hub-mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json", "apps/hub-mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md", "apps/hub-mobile/android/.gitignore", "apps/hub-mobile/android/gradle.properties", "apps/hub-mobile/android/app/src/debug/AndroidManifest.xml", "apps/hub-mobile/android/app/src/profile/AndroidManifest.xml", "apps/hub-mobile/android/app/src/main/res/drawable/launch_background.xml", "apps/hub-mobile/android/app/src/main/res/drawable-v21/launch_background.xml", "apps/hub-mobile/android/app/src/main/res/values/styles.xml", "apps/hub-mobile/android/app/src/main/res/values-night/styles.xml"]
+path = ["apps/hub-mobile/android/.gitignore"]
 precedence = "override"
 SPDX-FileCopyrightText = "2014 The Flutter Authors"
 SPDX-License-Identifier = "BSD-3-Clause"
@@ -72,17 +66,9 @@ SPDX-License-Identifier = "BSD-3-Clause"
 # Same template, files the project then edited or that carry values the tool filled in (bundle id, app name, permissions, versions);
 # ".metadata" is written by the flutter tool and was not compared with a template (classified by structure).
 [[annotations]]
-path = ["apps/hub-mobile/ios/Runner.xcodeproj/project.pbxproj", "apps/hub-mobile/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme", "apps/hub-mobile/ios/Runner/Info.plist", "apps/hub-mobile/android/app/src/main/AndroidManifest.xml", "apps/hub-mobile/android/gradle/wrapper/gradle-wrapper.properties", "apps/hub-mobile/.metadata"]
+path = ["apps/hub-mobile/.metadata"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2014 The Flutter Authors", "2026 OpenTea Developers"]
-SPDX-License-Identifier = "BSD-3-Clause"
-
-# Launcher icons and launch images of the same Flutter template (the placeholder Flutter logo and the blank launch image), not
-# replaced by the project yet: THIRD_PARTY_NOTICES.md section 3.
-[[annotations]]
-path = ["apps/hub-mobile/android/app/src/main/res/mipmap-*/ic_launcher.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/*.png"]
-precedence = "override"
-SPDX-FileCopyrightText = "2014 The Flutter Authors"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 # GNU licence texts shipped inside every container image (docker/image-notices, copied by scripts/image-notices-sync.sh): verbatim FSF
