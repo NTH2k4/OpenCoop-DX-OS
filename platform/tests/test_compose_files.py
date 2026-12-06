@@ -673,6 +673,29 @@ def test_release_bundle_ships_the_core_schema_rollback_script():
     assert "  scripts/schema-move-rollback-core.sql\n" in script.split("BUNDLE_PATHS=(", 1)[1].split(")", 1)[0]
 
 
+def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums(tmp_path):
+    version = "0.0.0-test"
+    subprocess.run(["bash", str(ROOT / "scripts" / "package-release.sh"), version, str(tmp_path)], check=True, capture_output=True)
+    source, deploy = f"opencoop-dx-os-{version}-source.tar.gz", f"opencoop-dx-os-{version}-deploy.tar.gz"
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted([source, deploy, "SHA256SUMS"])
+    assert [line.split()[-1] for line in (tmp_path / "SHA256SUMS").read_text().splitlines()] == [source, deploy]
+
+    def names(archive):
+        return subprocess.run(["tar", "-tzf", str(tmp_path / archive)], check=True, capture_output=True, text=True).stdout.splitlines()
+
+    source_files, deploy_files = names(source), names(deploy)
+    assert f"opencoop-dx-os-{version}-source/apps/web/package.json" in source_files  # the whole tracked tree
+    assert f"opencoop-dx-os-{version}-deploy/docker/docker-compose.release.yml" in deploy_files
+    assert not any("/apps/web/src/" in n for n in deploy_files)  # the bundle has no application source
+    # The workflow publishes exactly these names, with the SBOM, and the notes say which file is which.
+    workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert '"dist/opencoop-dx-os-${VERSION}-source.tar.gz" "dist/opencoop-dx-os-${VERSION}-deploy.tar.gz"' in workflow
+    assert "dist/SHA256SUMS dist/source.spdx.json" in workflow and "opentea-dx-os-${VERSION}" not in workflow
+    for line in ("`opencoop-dx-os-${VERSION}-source.tar.gz`: the source", "`opencoop-dx-os-${VERSION}-deploy.tar.gz`: the deployment bundle"):
+        assert line.replace("`", "\\`") in workflow, line
+    assert "README.md#nâng-cấp-một-cài-đặt-đang-chạy" in workflow
+
+
 def test_outbox_container_is_a_small_hardened_service_that_waits_for_postgres():
     svc = load_compose(COMPOSE)["dxos-outbox"]
     assert svc["container_name"] == "opentea-outbox" and svc["build"] == "../platform/outbox"
