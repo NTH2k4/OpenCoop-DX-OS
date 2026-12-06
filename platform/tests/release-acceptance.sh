@@ -186,10 +186,11 @@ kc_login_step() { # username, password, [totp secret]
     case "$target" in
       "$AUTH_URL/release-acceptance"*code=*) echo granted ;;
       *"/login-actions/required-action"*"execution=CONFIGURE_TOTP"*)
-        if curl -s --max-time 20 -c "$jar" -b "$jar" "$target" | grep -q 'name="totp"'; then echo otp-setup; else echo "other:required-action-without-totp-form"; fi ;;
+        # grep reads the whole page (no -q): under pipefail a grep that leaves at the first match can fail curl and the pipeline with it.
+        if curl -s --max-time 20 -c "$jar" -b "$jar" "$target" | grep 'name="totp"' >/dev/null; then echo otp-setup; else echo "other:required-action-without-totp-form"; fi ;;
       *) path="${target%%\?*}"; echo "other:302:$path" ;;
     esac
-  elif [ "$code" = 200 ] && printf '%s' "$body" | grep -q 'name="otp"'; then
+  elif [ "$code" = 200 ] && printf '%s' "$body" | grep 'name="otp"' >/dev/null; then
     if [ -z "${3:-}" ]; then echo otp-asked
     else
       action="$(printf '%s' "$body" | grep -o 'action="[^"]*"' | head -1 | sed -e 's/^action="//' -e 's/"$//' -e 's/&amp;/\&/g')"

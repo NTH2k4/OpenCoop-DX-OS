@@ -130,7 +130,8 @@ web_login() { # user password
   case "$cb" in
     "$WEB/api/auth/callback/keycloak"*) ;;
     *login-actions/required-action*)   # accepted, but Keycloak asks for something first
-      if curl -sL --max-time 30 -c "$jar" -b "$jar" "$cb" | grep -q 'kc-update-profile-form'; then LOGIN_RESULT="profile-form"; else LOGIN_RESULT="flow:required-action"; fi
+      # grep reads the whole page (no -q): under pipefail a grep that leaves at the first match can fail curl and the pipeline with it.
+      if curl -sL --max-time 30 -c "$jar" -b "$jar" "$cb" | grep 'kc-update-profile-form' >/dev/null; then LOGIN_RESULT="profile-form"; else LOGIN_RESULT="flow:required-action"; fi
       rm -f "$jar" "$jar.body"; return 1;;
     "")   # no redirect: Keycloak shows its own message; only the invalid-credentials one is a refusal
       if grep -qE 'kc-feedback-text|input-error' "$jar.body"; then LOGIN_RESULT="rejected"; else LOGIN_RESULT="flow:credentials"; fi
@@ -202,7 +203,7 @@ phase_install() {
   set_env "$f" DXOS_MQTT_DEVICES "TC:$a,LB:$b,ST:$c,BT:$d"
   set_env "$f" AUTH_URL "http://localhost:3000"
   set_env "$f" KC_PUBLIC_ISSUER "http://localhost:8080/realms/agrimarket"
-  if grep -vE '^(#|$)' "$f" | grep -vqE '^[A-Za-z_][A-Za-z0-9_]*=' || grep -q 'add-mask' "$f"; then die "docker/.env.local of $OLD_VERSION is malformed"; fi
+  if grep -vE '^(#|$)' "$f" | grep -vE '^[A-Za-z_][A-Za-z0-9_]*=' >/dev/null || grep -q 'add-mask' "$f"; then die "docker/.env.local of $OLD_VERSION is malformed"; fi
   load_env "$f"
   check "the 1.45.0 environment holds the example nextjs-web secret of its dev realm" "$KEYCLOAK_CLIENT_SECRET" \
     "$(jq -r '.clients[] | select(.clientId == "nextjs-web") | .secret' "$OLD_DIR/docker/keycloak/realm-agrimarket.json")"
