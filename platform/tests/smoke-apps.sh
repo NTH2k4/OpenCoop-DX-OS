@@ -47,6 +47,9 @@ trap 'rc=$?; cleanup_store; ./dxos remove tea-tour --purge >/dev/null 2>&1 || tr
 
 RUNTIME="docker/runtime/${COMPOSE_PROJECT_NAME:-docker}"  # per compose project (R13), as in the Makefile
 GW_FILE="$RUNTIME/gateway/apisix.yaml"
+# The workflow checks below (workflow-app, hello-node) need n8n. It is optional (compose profile "workflow", ADR 0008), so turn it on
+# through the documented option when it is off. Before the first install: an app with workflows imports them into a running n8n.
+[ -n "$($COMPOSE --profile workflow ps -q --status running n8n)" ] || make up-workflow
 HELLO="$COMPOSE -f $RUNTIME/apps/hello.compose.yml"
 # App routes match only on the gateway's internal port 9081 (R23), which is not published to the host. Reach it from
 # hasura's curl on the compose network, as smoke-dataops does; $GATEWAY (the published 9080) must answer 404.
