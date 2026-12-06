@@ -131,7 +131,7 @@ button.secondary, a.button.secondary {
   background: var(--df-card);
   border: 1.5px solid var(--df-stem);
 }
-button.secondary:hover { color: #FFFFFF; background: var(--df-stem); border-color: var(--df-stem); }
+button.secondary:hover { color: var(--color-primary-foreground); background: var(--df-stem); border-color: var(--df-stem); }
 
 /* ---------- 5. Tables and forms ---------- */
 table { border-color: var(--df-line); background: var(--df-card); }
@@ -313,6 +313,7 @@ input[name="weight_kg"], input[name="kg_out"] { font-size: 1.35rem; font-weight:
 }
 .df-label .df-slice { position: absolute; top: -26px; right: -26px; background-color: #FFFFFF; }
 .df-label h1 { margin-right: 40px; color: #1F1A1C; }
+.df-label p { color: #1F1A1C; }
 .df-label table, .df-label th, .df-label td { color: #1F1A1C; background: #FFFFFF; }
 @media print {
   body { background: #FFFFFF; padding: 0; }
@@ -326,6 +327,7 @@ input[name="weight_kg"], input[name="kg_out"] { font-size: 1.35rem; font-weight:
   .df-hero-title { font-size: 1.25rem; }
   .df-logo { width: 44px; height: 44px; }
   .df-journey li + li { border-left: 0; }
+  .df-label .df-slice { right: 0; }
 }
 
 /* ---------- 16. Small fixes of the shared look inside the plugin ---------- */
