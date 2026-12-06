@@ -11,7 +11,7 @@ manifests), and what it deliberately does not carry. Every group says what it is
 carrying it is allowed. Where the repository does not record where something came from, this file says so instead of guessing.
 
 There is **no vendored third-party source code** in the tree: no `vendor/` directory, no copied library, no minified script.
-Libraries are always fetched at build time from their registry and pinned by a lock file.
+Libraries are always fetched at build time from their registry. Lock files exist for npm (`apps/web/package-lock.json`, the only npm manifest with dependencies), Dart (`apps/hub-mobile/pubspec.lock`) and Go (`go.sum`). Python (`requirements*.txt`) pins direct dependencies with `==` only, without hashes or transitive pins; NuGet (`*.csproj`) and Gradle (`apps/staff-mobile/gradle/libs.versions.toml`) pin versions in the manifest and have no lock file.
 
 ## 1. Fonts
 
