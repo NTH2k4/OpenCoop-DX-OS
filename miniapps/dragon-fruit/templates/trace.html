@@ -19,13 +19,13 @@
 </tbody>
 </table>
 {{with $.Data.Temps}}{{if .Count}}<h2>Nhiệt độ kho lạnh</h2>
-<svg class="df-temp" viewBox="0 0 520 54" role="img" aria-label="Nhiệt độ kho từ {{number .Min}} đến {{number .Max}} °C, vùng an toàn 5 đến 8 °C">
+<svg class="df-temp" viewBox="0 0 520 54" role="img" aria-label="Nhiệt độ kho từ {{number .Min}} đến {{number .Max}} °C{{if .HasSafe}}, vùng bảo quản {{number .SafeMin}} đến {{number .SafeMax}} °C{{end}}">
 <rect class="df-temp-scale" x="10" y="14" width="500" height="18" rx="9"/>
-<rect class="df-temp-safe" x="{{tempX 5}}" y="14" width="{{tempW 5 8}}" height="18"/>
+{{if .HasSafe}}<rect class="df-temp-safe" x="{{tempX .SafeMin}}" y="14" width="{{tempW .SafeMin .SafeMax}}" height="18"/>{{end}}
 <rect class="df-temp-range" x="{{tempX .Min}}" y="18" width="{{tempW .Min .Max}}" height="10" rx="5"/>
-<text x="10" y="48">0 °C</text><text x="{{tempX 5}}" y="48">5</text><text x="{{tempX 8}}" y="48">8</text><text x="478" y="48">15 °C</text>
+<text x="10" y="48">0 °C</text>{{if .HasSafe}}<text x="{{tempX .SafeMin}}" y="48">{{number .SafeMin}}</text><text x="{{tempX .SafeMax}}" y="48">{{number .SafeMax}}</text>{{end}}<text x="478" y="48">15 °C</text>
 </svg>
-<p>Vạch hồng là nhiệt độ đo được từ ngày đóng gói; nền xanh là vùng bảo quản 5 đến 8 °C.</p>
+<p>Vạch hồng là nhiệt độ đo được từ ngày đóng gói{{if .HasSafe}}; nền xanh là vùng bảo quản {{number .SafeMin}} đến {{number .SafeMax}} °C{{end}}.</p>
 {{end}}{{end}}<h2>Đợt hoa</h2>
 {{if .Cycles}}<ul>
 {{range .Cycles}}<li>{{kind .Kind}}, ra hoa ngày {{day .BloomOn}}</li>

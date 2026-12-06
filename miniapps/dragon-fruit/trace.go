@@ -170,6 +170,9 @@ func (s *Server) lotTemps(r *http.Request, htx string, lot ExportLot) *TempRange
 		return nil
 	}
 	temps := rangeOf(readings)
+	if room, found, err := s.store.GetColdRoom(r.Context(), htx, lot.ColdRoomCode); err == nil && found {
+		temps.SafeMin, temps.SafeMax, temps.HasSafe = room.MinTempC, room.MaxTempC, true
+	}
 	s.temps.put(key, temps)
 	return &temps
 }
