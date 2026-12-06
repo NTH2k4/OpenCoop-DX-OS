@@ -63,7 +63,7 @@ def test_release_stack_runs_prebuilt_images_and_mounts_only_files_the_release_bu
     # Every service the base file builds takes an image and drops its build in the release stack, and every bind mount of a runtime
     # service is configuration or data that scripts/package-release.sh puts in the bundle, never application source (apps/, miniapps/).
     base, release = load_compose(COMPOSE), load_compose(RELEASE)
-    # dxos-cli is the operator's tool (./dxos, profile tools). README block C builds it from the bundle, but its mounts ../miniapps and
+    # dxos-cli is the operator's tool (./dxos, profile tools). docs/upgrading.md (the release-package block) builds it from the bundle, but its mounts ../miniapps and
     # ../apps/web/package.json are not in BUNDLE_PATHS: a KNOWN GAP, recorded in the lane report and not fixed here. The others are
     # test stubs and the mini-app factory. None of them is a service of the running release stack.
     not_runtime = {"dxos-cli", "dxos-telegram-stub", "dxos-zalo-stub", "stt-test-stub", "llm-test-stub", "dxos-builder", "dxos-builder-proxy"}

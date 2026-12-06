@@ -1,4 +1,4 @@
-# Dependencies — OPEN DX-AGRIMARKET
+# Dependencies — OpenCoop DX-OS
 
 This document lists all third-party libraries and services used in the project,
 along with their licenses, to ensure full transparency and license compliance.
@@ -319,7 +319,7 @@ Go 1.27, each module built in `golang:1.27-alpine` (BSD-3-Clause) into a `FROM s
 Indirect packages (the same in all nine modules, versions in `go.mod`, hashes in `go.sum`; licences read from each module's LICENSE file in the official module proxy): `jackc/pgpassfile` v1.0.0 (MIT), `jackc/pgservicefile` (MIT), `jackc/puddle/v2` v2.2.3 (MIT), `golang.org/x/sync` v0.22.0 (BSD-3-Clause), `golang.org/x/text` v0.41.0 (BSD-3-Clause).
 
 > **\* n8n License Note:** n8n uses the Sustainable Use License (fair-code, source-available,
-> not OSI-approved). DX-AgriMarket does NOT import, link, or bundle n8n source code.
+> not OSI-approved). OpenCoop DX-OS does NOT import, link, or bundle n8n source code.
 > Communication is exclusively via HTTP API. n8n is an optional, replaceable component.
 > See [ADR 0001](./docs/adr/0001-n8n-workflow-engine.md).
 
