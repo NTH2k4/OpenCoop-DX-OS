@@ -86,7 +86,7 @@ var templateFuncs = template.FuncMap{
 	"vnd":       vnd,
 	"thousands": func(n int) string { return vnd(int64(n)) },
 	"tempX":     tempX,
-	"tempW":     func(lo, hi float64) string { return strconv.FormatFloat(tempPos(hi)-tempPos(lo), 'f', 1, 64) },
+	"tempW":     tempW,
 	"day":       func(t time.Time) string { return t.Format("02/01/2006") },
 	"day2":      func(t time.Time) string { return t.Format(dateLayout) }, // the value of a date input
 	"variety":   func(v string) string { return varietyLabels[v] },
@@ -120,8 +120,20 @@ const (
 	tempBarMaxC  = 15.0
 )
 
+// tempBarMinWidth keeps a flat series visible (about 4 units of the 500).
+const tempBarMinWidth = 4.0
+
 func tempPos(c float64) float64 {
 	return tempBarX + max(0, min(tempBarMaxC, c))/tempBarMaxC*tempBarWidth
 }
 
-func tempX(c float64) string { return strconv.FormatFloat(tempPos(c), 'f', 1, 64) }
+// tempStart is the left end of a mark at c, pulled left near the right edge so that a mark of the minimum width fits.
+func tempStart(c float64) float64 { return min(tempPos(c), tempBarX+tempBarWidth-tempBarMinWidth) }
+
+func tempX(c float64) string { return strconv.FormatFloat(tempStart(c), 'f', 1, 64) }
+
+// tempW is the width of the bar from lo to hi. A single reading or a flat series still draws a small mark, kept inside the track.
+func tempW(lo, hi float64) string {
+	width := max(tempBarMinWidth, tempPos(hi)-tempPos(lo))
+	return strconv.FormatFloat(min(width, tempBarX+tempBarWidth-tempStart(lo)), 'f', 1, 64)
+}

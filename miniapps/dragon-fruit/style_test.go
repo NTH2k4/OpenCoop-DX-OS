@@ -56,3 +56,26 @@ func TestFontsAreServedBySignedInPagesOnly(t *testing.T) {
 	lot := lotOfFixture(t, server, store)
 	mustNotContain(t, do(server, "GET", "/public/BT/lot/"+lot.QRToken, "", nil), "dragon-fruit-fonts.css")
 }
+
+// The bar of the public page: positions are clamped to 0 to 15 °C, and a flat series still draws a mark inside the track.
+func TestTempBarGeometry(t *testing.T) {
+	cases := []struct {
+		name         string
+		lo, hi       float64
+		wantX, wantW string
+	}{
+		{"flat series keeps a mark", 6, 6, "210.0", "4.0"},
+		{"left edge", 0, 5, "10.0", "166.7"},
+		{"right edge pulls the mark inside the track", 15, 15, "506.0", "4.0"},
+		{"below zero is clamped to the left edge", -3, 0, "10.0", "4.0"},
+		{"above the scale is clamped", 20, 25, "506.0", "4.0"},
+	}
+	for _, c := range cases {
+		if got := tempX(c.lo); got != c.wantX {
+			t.Errorf("%s: tempX(%v) = %s, want %s", c.name, c.lo, got, c.wantX)
+		}
+		if got := tempW(c.lo, c.hi); got != c.wantW {
+			t.Errorf("%s: tempW(%v, %v) = %s, want %s", c.name, c.lo, c.hi, got, c.wantW)
+		}
+	}
+}
