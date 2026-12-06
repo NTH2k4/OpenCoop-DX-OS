@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 // Always test at UTC: this machine may sit in Vietnam's zone, where a browser-local day equals the
 // Vietnam day and wrong code passes; CI already runs at UTC.

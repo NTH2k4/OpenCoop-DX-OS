@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 OpenTea Developers
-# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Fail when docs/database-schema.md and apps/web/prisma/schema.prisma disagree.
 
 Compares table names (@@map) and column names (field name or @map) of every Prisma

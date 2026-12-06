@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 // Converted to the Workspace shell (PO decision W3-15, section 3; sign-out first, it is a security behaviour). Core's version opened the
 // sidebar footer, which the Workspace shell does not have. Here the account dialog "Hồ sơ người dùng" (WorkspaceOverlays.tsx,

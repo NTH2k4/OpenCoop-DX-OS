@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: MIT
-// SPDX-FileCopyrightText: 2026 OpenTea Developers
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: 2014 The Flutter Authors
 import Flutter
 import UIKit
 

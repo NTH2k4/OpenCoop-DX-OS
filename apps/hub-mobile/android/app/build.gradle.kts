@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: 2014 The Flutter Authors
 // SPDX-FileCopyrightText: 2026 OpenTea Developers
 plugins {
     id("com.android.application")

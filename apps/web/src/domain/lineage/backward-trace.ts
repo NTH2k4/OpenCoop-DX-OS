@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 export type TraceKind = 'lot' | 'batch' | 'ticket' | 'cycle' | 'entry'
 export interface AuditProof { event_id: string; hash: string }

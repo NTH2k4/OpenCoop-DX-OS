@@ -1,5 +1,5 @@
-// Copyright (c) 2026 OpenTea Developers
-// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 // Demo data for the Tân Cương (TC) and La Bằng (LB) tea cooperatives and the profile of the shrimp cooperative ST (its data comes
 // from `make demo-seed-shrimp`). Re-runnable: it changes only TC, LB and ST rows (and the shared partner rows below), and every date is relative to the run.

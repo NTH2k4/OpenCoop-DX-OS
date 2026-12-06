@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Reference oracle for approved HPDI inputs, not official DTI scoring or production code.
 Source: TS. Ta Tuan Anh, DX-OS in Action, sections 2.4 and 2.6 (CC BY 4.0).
 The precision and missing-data policy are OpenCoop proposed safeguards; approval required.
