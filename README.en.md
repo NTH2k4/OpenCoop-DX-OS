@@ -12,7 +12,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
     🇻🇳 <a href="./README.md"><strong>Tiếng Việt</strong></a> ·
     🇬🇧 <strong>English</strong> ·
     🌐 <a href="https://app.ahv.one"><strong>Experience OpenCoop</strong></a> ·
-    📖 <a href="./docs/README.md"><strong>Documentation Map (vi)</strong></a> ·
+    📖 <a href="https://opencoop.ahv.one/docs/"><strong>Documentation</strong></a> ·
     🚀 <a href="#quickstart--verification"><strong>Quickstart</strong></a>
   </p>
 
@@ -180,6 +180,7 @@ python3 scripts/check-dependencies-doc.py
 
 ## Key Documentation
 
+- [Documentation Portal](https://opencoop.ahv.one/docs/) — Live searchable documentation site.
 - [docs/README.md](./docs/README.md) — Role-based documentation map (Vietnamese).
 - [docs/miniapps.md](./docs/miniapps.md) · [docs/api-contract.md](./docs/api-contract.md) · [docs/database-schema.md](./docs/database-schema.md) — Plugin SDK, API contracts, and database architecture.
 - [CHANGELOG.md](./CHANGELOG.md) — Release history.

@@ -52,28 +52,29 @@
   var root = document.documentElement;
   var isVi = root.lang === "vi";
   var LABELS = isVi
-    ? { system: "Giao diện: hệ thống", light: "Giao diện: sáng", dark: "Giao diện: tối" }
-    : { system: "Theme: system", light: "Theme: light", dark: "Theme: dark" };
-  var NEXT = { system: "light", light: "dark", dark: "system" };
+    ? { dark: "Giao diện: tối", light: "Giao diện: sáng", system: "Giao diện: hệ thống" }
+    : { dark: "Theme: dark", light: "Theme: light", system: "Theme: system" };
+  var NEXT = { dark: "light", light: "system", system: "dark" };
 
   function readTheme() {
     try {
       var t = localStorage.getItem(KEY);
-      return t === "light" || t === "dark" ? t : "system";
-    } catch (e) { return "system"; }
+      return t === "light" || t === "system" ? t : "dark";
+    } catch (e) { return "dark"; }
   }
   function writeTheme(t) {
     try {
-      if (t === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, t);
+      if (t === "dark") localStorage.removeItem(KEY); else localStorage.setItem(KEY, t);
     } catch (e) { /* storage blocked: the choice lasts for this page view only */ }
   }
   function applyTheme(t) {
-    if (t === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
+    root.setAttribute("data-theme", t);
   }
 
   var toggle = document.getElementById("theme-toggle");
   if (toggle) {
     var current = readTheme();
+    applyTheme(current);
     toggle.hidden = false;
     toggle.setAttribute("aria-label", LABELS[current]);
     toggle.title = LABELS[current];

@@ -10,7 +10,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
   <p><em>Một lõi mở. Nhiều mô hình vận hành. Con người làm chủ trí tuệ nhân tạo.</em></p>
   <p>
     <a href="https://app.ahv.one"><strong>Trải nghiệm OpenCoop</strong></a> ·
-    <a href="./docs/README.md">Tài liệu</a> ·
+    <a href="https://opencoop.ahv.one/docs/">Tài liệu</a> ·
     <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
     <a href="./README.en.md">English</a>
   </p>
@@ -302,7 +302,7 @@ OpenCoop-DX-OS/
 
 | Bạn muốn | Tài liệu |
 | --- | --- |
-| Hiểu dự án và quyết định thiết kế | [Documentation index](./docs/README.md) · [ADR](./docs/adr/) |
+| Hiểu dự án và quyết định thiết kế | [Web tài liệu](https://opencoop.ahv.one/docs/) · [Documentation index](./docs/README.md) · [ADR](./docs/adr/) |
 | Cài đặt, vận hành và quy tắc | [Dev setup](./docs/dev-setup.md) · [Rules and limits](./docs/rules-and-limits.md) |
 | Triển khai, nâng cấp và lùi phiên bản | [Upgrading](./docs/upgrading.md) |
 | Tích hợp hoặc phát triển plugin | [API contract](./docs/api-contract.md) · [Mini-app guide](./docs/miniapps.md) |
