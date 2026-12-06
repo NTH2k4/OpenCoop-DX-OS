@@ -70,6 +70,14 @@ precedence = "override"
 SPDX-FileCopyrightText = ["2014 The Flutter Authors", "2026 OpenTea Developers"]
 SPDX-License-Identifier = "BSD-3-Clause"
 
+# Launcher icons and launch images of the same Flutter template (the placeholder Flutter logo and the blank launch image), not
+# replaced by the project yet: THIRD_PARTY_NOTICES.md section 3.
+[[annotations]]
+path = ["apps/hub-mobile/android/app/src/main/res/mipmap-*/ic_launcher.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/AppIcon.appiconset/*.png", "apps/hub-mobile/ios/Runner/Assets.xcassets/LaunchImage.imageset/*.png"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 The Flutter Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
 # GNU licence texts shipped inside every container image (docker/image-notices, copied by scripts/image-notices-sync.sh): verbatim FSF
 # documents taken from Debian base-files 12.4+deb12u15 (/usr/share/common-licenses); checksums in docs/olp-2026/license-compliance.md.
 # They are third-party texts, not the project's MIT material, and may be copied verbatim only (LICENSES/LicenseRef-FSF-verbatim.txt).
