@@ -57,7 +57,7 @@ là chính các tệp `.license` (17 tệp, đếm riêng).
 | `workflows` | 0 | 0 | 9 | 0 | 0 |
 | **Tổng** | **4573** | **17** | **507** | **17** | **602** |
 
-(Tổng tệp theo dõi 5114 = 4573 + 17 + 507 + 17. Lớp (c) của `apps` gồm 26 tệp trong danh sách cho phép: 24 loại `third-party` (tệp khuôn Flutter và Gradle wrapper, mục 4)
+(Bảng theo thư mục là số liệu lúc viết, tổng 5114. Tổng tệp theo dõi hiện tại 5138 = 4585 (a) + 17 (b) + 519 (c: 493 tệp không phải nguồn và 26 tệp trong danh sách cho phép) + 17 tệp `.license`, theo `python3 scripts/license-header-check.py`. Lớp (c) của `apps` gồm 26 tệp trong danh sách cho phép: 24 loại `third-party` (tệp khuôn Flutter và Gradle wrapper, mục 4)
 và 2 loại `generated` (`apps/web/next-env.d.ts`, `apps/web/prisma/migrations/migration_lock.toml`), xem `scripts/license-header-allowlist.txt`. Cột "Trước khi sửa" đếm theo
 phiên bản đầu của kiểm tra, chưa tính các đuôi xml/plist/properties/toml thêm ở vòng sửa sau; với danh sách đuôi mới có thêm 28 tệp bị bắt: 23 tệp khuôn Flutter, `staff-mobile/.../gradle-wrapper.properties`, `migration_lock.toml` và 3 tệp `.properties` của giao diện Keycloak.) Số liệu lấy từ lần chạy cuối của `python3 scripts/license-header-check.py --by-folder`.
 Trước khi sửa: 602 tệp nguồn không tự khai báo. 575 chỉ có dòng văn xuôi `Copyright (c) 2026 OpenTea Developers / Licensed under the MIT License`
@@ -110,16 +110,15 @@ Thành phần copyleft dự án dùng (theo `DEPENDENCIES.md`), tất cả chạ
 
 | Thành phần | Giấy phép | Cách dùng | Bằng chứng |
 |------------|-----------|-----------|------------|
-| PostGIS 3.7.0 | GPL-2.0-or-later | Gói `postgresql-16-postgis-3` cài trong image PostgreSQL, chạy như một phần của máy chủ cơ sở dữ liệu | `DEPENDENCIES.md:108`, `platform/postgres/Dockerfile:5` |
-| ClamAV 1.4.6 | GPL-2.0 | Image `clamav/clamav-debian:1.4.6`, dịch vụ mạng riêng, không liên kết | `DEPENDENCIES.md:115`, `docker/docker-compose.yml:395` |
-| poppler-utils | GPL-2.0 hoặc GPL-3.0 | `pdftotext`/`pdftoppm` gọi như chương trình riêng trong image `miniapps/ocop-dossier` | `DEPENDENCIES.md:196`, `miniapps/ocop-dossier/Dockerfile` |
-| psycopg[binary] 3.3.6 | LGPL-3.0 | Thư viện Python liên kết động, không sửa, trong `dxos-cli`, `dxos-dataops`, `dxos-scanner` và các mini-app | `platform/cli/requirements.txt:6`, `platform/dataops/requirements.txt:7`, `platform/scanner/requirements.txt:5`, `DEPENDENCIES.md:132` |
-| git (gói Ubuntu) | GPL-2.0 | Chỉ trong image tùy chọn `dxos-builder` (cùng Node.js, npm), dùng như chương trình riêng cho công cụ lập trình, không liên kết, không sao chép mã | `DEPENDENCIES.md:317` |
-| fsfe/reuse-action v6.0.0 | GPL-3.0-or-later | Công cụ CI, không nằm trong sản phẩm | `DEPENDENCIES.md:375`, `.github/workflows/ci.yml:380` |
+| PostGIS 3.7.0 | GPL-2.0-or-later | Gói `postgresql-16-postgis-3` cài trong image PostgreSQL, chạy như một phần của máy chủ cơ sở dữ liệu | `DEPENDENCIES.md:127`, `platform/postgres/Dockerfile:5` |
+| ClamAV 1.4.6 | GPL-2.0 | Image `clamav/clamav-debian:1.4.6`, dịch vụ mạng riêng, không liên kết | `DEPENDENCIES.md:134`, `docker/docker-compose.yml:397` |
+| poppler-utils | GPL-2.0 hoặc GPL-3.0 | `pdftotext`/`pdftoppm` gọi như chương trình riêng trong image `miniapps/ocop-dossier` | `DEPENDENCIES.md:218`, `miniapps/ocop-dossier/Dockerfile` |
+| psycopg[binary] 3.3.6 | LGPL-3.0 | Thư viện Python liên kết động, không sửa, trong `dxos-cli`, `dxos-dataops`, `dxos-scanner` và các mini-app | `platform/cli/requirements.txt:6`, `platform/dataops/requirements.txt:7`, `platform/scanner/requirements.txt:5`, `DEPENDENCIES.md:154` |
+| git (gói Ubuntu) | GPL-2.0 | Chỉ trong image tùy chọn `dxos-builder` (cùng Node.js, npm), dùng như chương trình riêng cho công cụ lập trình, không liên kết, không sao chép mã | `DEPENDENCIES.md:350` |
+| fsfe/reuse-action v6.0.0 | GPL-3.0-or-later | Công cụ CI, không nằm trong sản phẩm | `DEPENDENCIES.md:415`, `.github/workflows/ci.yml:387` |
 
-Mosquitto (`eclipse-mosquitto:2.1.2-alpine`) là EPL-2.0 (`DEPENDENCIES.md:118`), không phải GPL; chạy như dịch vụ mạng riêng. Dòng chú thích
-`docker/docker-compose.yml:366` ("MinIO ... AGPL-3.0") đã cũ: dịch vụ ngay dưới đó là SeaweedFS (Apache-2.0); MinIO không còn trong compose (chú thích thuộc tệp
-của nhánh khác, chưa sửa).
+Mosquitto (`eclipse-mosquitto:2.1.2-alpine`) là EPL-2.0 (`DEPENDENCIES.md:140`), không phải GPL; chạy như dịch vụ mạng riêng.
+Dòng chú thích cũ của `docker/docker-compose.yml` nói MinIO là AGPL-3.0 đã bị xoá: MinIO không còn trong compose, dịch vụ lưu trữ là SeaweedFS (Apache-2.0, `docker/docker-compose.yml:372`).
 
 ## 6. Mô hình AI và giọng đọc
 
@@ -129,9 +128,9 @@ của nhánh khác, chưa sửa).
 | `ai-models/class_names.txt` | Có | Sao từ ICTU-OpenAgri | MIT (như trên) |
 | `ai-models/tea_leaf_model.keras` | Không | `download-model.sh`, `models.sha256:2` | MIT, OpenTea; trọng số dẫn xuất từ ba tập dữ liệu CC BY 4.0 (Kimutai và Förster; Islam; Billah và cộng sự) và trọng số ImageNet MobileNetV2 (Apache-2.0): `ai-models/ATTRIBUTION.md:28-57` |
 | `ai-models/tea_class_names.txt`, `tea_class_names_vi.json`, `ai-models/tea/*` | Có | Do dự án viết | MIT (`ai-models/ATTRIBUTION.md:34`); không có ảnh huấn luyện trong kho (`ai-models/ATTRIBUTION.md:49`) |
-| `piper-voices/vi_VN-vais1000-medium.onnx` | Không (chỉ `.onnx.json` có trong git) | `download-model.sh`, `models.sha256:3` | CC-BY-4.0, rhasspy/piper-voices, tập VAIS-1000 (`REUSE.toml:29-33`, `DEPENDENCIES.md:124`); thẻ mô hình ở upstream (URL ở mục 4, đọc ngày 2026-12-06) nêu giọng này "Finetuned from the U.S. English hifi_tts_92 base model" (giấy phép của tập Hi-Fi TTS chưa kiểm, xem mục 8) |
-| `qwen2.5:0.5b` | Không | `ollama-init` kéo về khi chạy | Apache-2.0 theo `DEPENDENCIES.md:120` (chưa kiểm ở upstream, mục 8) |
-| `ggml-small.bin`, `ggml-base.bin`, `ggml-medium.bin` | Không | `stt-init` tải từ `ggerganov/whisper.cpp` ở commit cố định | MIT theo `DEPENDENCIES.md:123` (chưa kiểm ở upstream, mục 8) |
+| `piper-voices/vi_VN-vais1000-medium.onnx` | Không (chỉ `.onnx.json` có trong git) | `download-model.sh`, `models.sha256:3` | CC-BY-4.0, rhasspy/piper-voices, tập VAIS-1000 (`REUSE.toml:29-33`, `DEPENDENCIES.md:146`); thẻ mô hình ở upstream (URL ở mục 4, đọc ngày 2026-12-06) nêu giọng này "Finetuned from the U.S. English hifi_tts_92 base model" (giấy phép của tập Hi-Fi TTS chưa kiểm, xem mục 8) |
+| `qwen2.5:0.5b` | Không | `ollama-init` kéo về khi chạy | Apache-2.0 theo `DEPENDENCIES.md:142` (chưa kiểm ở upstream, mục 8) |
+| `ggml-small.bin`, `ggml-base.bin`, `ggml-medium.bin` | Không | `stt-init` tải từ `ggerganov/whisper.cpp` ở commit cố định | MIT theo `DEPENDENCIES.md:145` (chưa kiểm ở upstream, mục 8) |
 
 `download-model.sh` và `download-model.ps1:8` cùng trỏ tới `https://github.com/maiychrus25/OpenCoop-DX-OS/releases/download/models-2026.11`. Mỗi tệp tải về bị xoá và script thoát lỗi
 nếu SHA-256 khác `models.sha256` (`download-model.sh:39-42`).
