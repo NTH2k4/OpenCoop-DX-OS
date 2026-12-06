@@ -4,7 +4,7 @@
 name: Release
 
 # Push a SemVer tag (vX.Y.Z or vX.Y.Z-rc.N) to publish versioned images to GHCR
-# and a GitHub Release with the CHANGELOG notes, the source archive, the deployment bundle, SHA256SUMS and the source SBOM.
+# and a GitHub Release with the CHANGELOG notes, the source archive, the deployment bundle, SHA256SUMS and the SBOMs (source and one per image).
 on:
   push:
     tags: ["v*.*.*"]
@@ -99,6 +99,11 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
+          # org.opencontainers.image.licenses stays as the action sets it: the licence of the project's own code (MIT).
+          # The description says what else the image holds.
+          labels: |
+            org.opencontainers.image.description=OpenCoop DX-OS ${{ matrix.service }} image. It contains third-party components under other licences, including GPL and LGPL; the list, the licence texts and where to get their source are in /usr/share/doc/opencoop-dx-os/NOTICE.md inside the image and in docs/olp-2026/license-compliance.md of the repository.
+            org.opencontainers.image.documentation=https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/olp-2026/license-compliance.md
 
       - name: Build and push image
         uses: docker/build-push-action@v5
@@ -116,6 +121,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: read
     env:
       VERSION: ${{ needs.verify.outputs.version }}
       PRERELEASE: ${{ needs.verify.outputs.prerelease }}
@@ -126,10 +132,28 @@ jobs:
       - name: Build source archive and deployment bundle
         run: bash scripts/package-release.sh "$VERSION" dist
 
+      # The images were pushed by the job above; Syft reads them from the registry with this login.
+      - name: Log into ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # One SPDX file per published image: sbom.sh names it after the image (ghcr.io_<owner>_<repo>-<service>_<version>.spdx.json),
+      # it is renamed to <service>.spdx.json, and every file is listed in SHA256SUMS before the release is created.
       - name: Write software bill of materials (SPDX JSON)
         run: |
-          bash scripts/sbom.sh dist
+          prefix="ghcr.io/${GITHUB_REPOSITORY,,}"
+          services=(web api postgres scanner migrate dataops agent telegram zalo outbox)
+          images=()
+          for s in "${services[@]}"; do images+=("$prefix-$s:$VERSION"); done
+          bash scripts/sbom.sh dist "${images[@]}"
+          for s in "${services[@]}"; do
+            mv "dist/$(printf '%s' "$prefix-$s:$VERSION" | tr '/:@' '___').spdx.json" "dist/$s.spdx.json"
+          done
           (cd dist && sha256sum source.spdx.json >> SHA256SUMS)
+          for s in "${services[@]}"; do (cd dist && sha256sum "$s.spdx.json" >> SHA256SUMS); done
 
       - name: Write release notes
         run: |
@@ -155,8 +179,9 @@ jobs:
 
           - \`opencoop-dx-os-${VERSION}-source.tar.gz\`: the source, every file tracked at tag \`v${VERSION}\`. Build from it as the README says.
           - \`opencoop-dx-os-${VERSION}-deploy.tar.gz\`: the deployment bundle (compose files, configuration, database and platform scripts, no web application source). It starts the published images listed above.
-          - \`SHA256SUMS\`: the checksums of both archives and of \`source.spdx.json\`. Check the files you downloaded with \`sha256sum -c --ignore-missing SHA256SUMS\` (\`shasum -a 256 -c --ignore-missing SHA256SUMS\` on macOS).
+          - \`SHA256SUMS\`: the checksums of both archives and of every \`.spdx.json\` file. Check the files you downloaded with \`sha256sum -c --ignore-missing SHA256SUMS\` (\`shasum -a 256 -c --ignore-missing SHA256SUMS\` on macOS).
           - \`source.spdx.json\`: the software bill of materials (SPDX JSON) of the source.
+          - \`<service>.spdx.json\` (\`web\`, \`api\`, \`postgres\`, \`scanner\`, \`migrate\`, \`dataops\`, \`agent\`, \`telegram\`, \`zalo\`, \`outbox\`): the software bill of materials (SPDX JSON) of the image of that service, with the exact packages and versions it holds. Each image also carries its notice of third-party components and the licence texts at \`/usr/share/doc/opencoop-dx-os/\`.
 
           ## Deploy
 
@@ -175,4 +200,5 @@ jobs:
           [[ "$PRERELEASE" == "true" ]] && flags+=(--prerelease)
           gh release create "$GITHUB_REF_NAME" \
             "dist/opencoop-dx-os-${VERSION}-source.tar.gz" "dist/opencoop-dx-os-${VERSION}-deploy.tar.gz" \
-            dist/SHA256SUMS dist/source.spdx.json "${flags[@]}"
+            dist/SHA256SUMS dist/source.spdx.json \
+            dist/{web,api,postgres,scanner,migrate,dataops,agent,telegram,zalo,outbox}.spdx.json "${flags[@]}"
