@@ -121,7 +121,8 @@ second table.
   files. The project's own ten images (`ghcr.io/maiychrus25/opencoop-dx-os-<service>`) are built from this repository and
   redistribute third-party GPL and LGPL components (PostGIS and its libraries in `postgres`, `psycopg-binary` in `scanner` and
   `dataops`, the Debian or Alpine base system in every image except `outbox`); see `docs/olp-2026/license-compliance.md`
-  section 6.
+  section 6. From 2.0.1 each image carries a notice of these components and the GPL and LGPL licence texts in
+  `/usr/share/doc/opencoop-dx-os/` (source: `docker/image-notices/`).
 - **External model APIs** (Anthropic Messages API, OpenAI Chat Completions API, Groq) are optional, paid and off by default. The
   agent calls Anthropic and OpenAI with the Python standard library. The web chatbot uses the npm package `openai` (Apache-2.0,
   a direct dependency of `apps/web`, `ChatbotUseCase.ts`) as the client for the Groq endpoint and also for the local model behind
@@ -134,4 +135,4 @@ second table.
 ## 9. Software bill of materials
 
 `scripts/sbom.sh` writes an SPDX JSON bill of materials of the tracked source tree (and of any image named on its command
-line) with a pinned Syft. The release workflow attaches `source.spdx.json` to GitHub Releases from 2.0.0 on; none of the 51 releases published so far carries it.
+line) with a pinned Syft. The release workflow attaches `source.spdx.json` to GitHub Releases from 2.0.0 on; none of the 51 releases published so far carries it. From 2.0.1 it also attaches one SBOM per published image (`<service>.spdx.json`).
