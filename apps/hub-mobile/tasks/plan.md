@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # HTX-owned tours and assigned guides
 
 Owner decisions in the task supersede the earlier company model. Work stays inside hub-mobile; no commit, push, checkout, reset or stash.

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Lộ trình theo cổng nghiệm thu — không ấn định Sprint khi chưa có capacity
 
 | Cổng | Mục tiêu | Exit gate | Chủ trì |

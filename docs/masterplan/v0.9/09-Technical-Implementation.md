@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Technical implementation — các hợp đồng và quy tắc tích hợp
 
 **Phạm vi:** proposal dùng để Tech Lead review; không phải patch, migration chạy thật, hoặc tên API đã tồn tại. Giữ Next.js/Prisma/PostgreSQL/Keycloak/APISIX, workflow/event và plugin protocol hiện hành; không thay stack chỉ vì thuận tiện code mới.

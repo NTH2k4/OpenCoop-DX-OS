@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Prototype QA — phạm vi và kết quả
 
 - Baseline: HTML self-contained trong `../prototype/index.html`.

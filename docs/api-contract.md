@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # API Contract — OpenTea DX-OS
 
 **Base URL (local):** `http://localhost:3000/api` (Web) · `http://localhost:9080` (APISIX Gateway)

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 # Architecture
 
 Tea Staff Manager is a .NET 10 solution with three production projects and one test project.

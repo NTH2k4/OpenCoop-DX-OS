@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Behavior Rules (SafeSight)
 - Address the operator as "anh" and refer to yourself as "em".
 - Read relevant project context before making code changes.

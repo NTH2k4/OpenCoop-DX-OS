@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 <div align="center">
 
 # 🍃 Tea Staff Manager

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 # Dependencies
 
 Libraries are resolved by Gradle from Google Maven and Maven Central (see `gradle/libs.versions.toml`); nothing is vendored or modified. Networking uses the platform `HttpURLConnection` and storage uses `SharedPreferences`, so no extra libraries are needed for them.

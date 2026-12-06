@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Product As-Is — baseline và bằng chứng
 
 ## Căn cứ kiểm toán v0.1

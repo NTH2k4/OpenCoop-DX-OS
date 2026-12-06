@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # OpenCoop DX-OS — Product Master Plan v0.9
 
 **03/12/2026 | Product Consolidation | Bản bàn giao có điều kiện (không phải v1.0 đã nghiệm thu)**

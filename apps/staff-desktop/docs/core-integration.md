@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 # Connecting to the OpenTea DX-OS core
 
 Out of the box Tea Staff Manager runs offline (SQLite + a local owner account). This guide moves it onto the DX-OS core so the cooperative uses **one account** (Keycloak SSO) and **one database** (PostgreSQL) across all of its apps, following the core's mini-app rules (`docs/miniapps.md` in the core repository).

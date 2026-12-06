@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Đặc tả HPDI/DTI/Vitality — WP03, WP04
 
 **Nguồn:** DX-OS in Action, TS. Tạ Tuấn Anh, §2.1–2.6, bản Markdown người dùng cung cấp (CC BY 4.0). QĐ 1567/QĐ-BKHCN ngày 30/06/2025: https://mst.gov.vn/van-ban-phap-luat/25121.htm. Bản tra cứu phụ lục: https://thuvienphapluat.vn/van-ban/Doanh-nghiep/Quyet-dinh-1567-QD-BKHCN-2025-Bo-tieu-chi-danh-gia-muc-do-chuyen-doi-so-doanh-nghiep-663482.aspx .

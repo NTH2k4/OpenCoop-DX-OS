@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Sources (all accessed 2026-12-01; no site stated terms of use on the pages read. Facts and short paraphrases only.)
 Ids are cited in reference.json. "search" = only the search-result summary was read, not the full page (lower confidence).
 

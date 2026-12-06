@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # UX traceability — 76/76 PF
 
 Giữ nguyên ID, Evidence (C/P/U), quyết định và WP từ `03-Master-Gap-Analysis.md` của Master Plan v0.9. Ánh xạ UX/view là đề xuất; các vấn đề vận hành, backend, pháp lý, nghiên cứu và hoãn **không biến thành yêu cầu tạo màn hình**. Không sửa backlog/gate gốc. Test `QA-PF` tham chiếu workbook v0.9; chưa phải kết quả thực chạy trên OpenCoop.

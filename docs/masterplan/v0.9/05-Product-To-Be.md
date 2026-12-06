@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Kiến trúc sản phẩm mục tiêu — giữ lõi, kết nối năng lực
 
 **Tính chất:** kiến trúc logic đề xuất, không phải topology đang chạy hay phê duyệt xây mới. Tất cả ADR được review tại G0–G2.

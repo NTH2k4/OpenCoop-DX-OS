@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Trang giới thiệu dự án (site/)
 
 Thư mục này là trang công khai của dự án, phục vụ tại `https://opentea.ahvlabs.com/` (nginx trên máy chủ demo, dựng bằng `scripts/build-site.sh`). GitHub Pages chỉ còn chuyển hướng địa chỉ cũ `https://maiychrus25.github.io/OpenCoop-DX-OS/` sang đó, giữ nguyên đường dẫn.

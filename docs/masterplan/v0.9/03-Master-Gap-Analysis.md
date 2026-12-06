@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Master Gap Analysis — PF-01 đến PF-76
 
 C: xác nhận từ code/branch tại baseline (không có nghĩa production bug), P: đã có một phần hoặc bằng chứng chưa đủ, U: chưa đủ bằng chứng; VERIFY/DEFER không phải ticket xây mới. Ưu tiên PF giữ nguyên từ chuỗi nghiên cứu trước; task có thể điều chỉnh P0/P1/P2 vì phạm vi/rủi ro.

@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Dependencies — OpenCoop DX-OS
 
 This document lists all third-party libraries and services used in the project,

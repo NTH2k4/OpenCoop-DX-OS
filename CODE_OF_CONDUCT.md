@@ -1,3 +1,8 @@
+<!--
+SPDX-License-Identifier: CC-BY-4.0
+SPDX-FileCopyrightText: 2014 Contributor Covenant authors
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Tiêu chuẩn Đạo đức (Code of Conduct)
 
 ## Cam kết của chúng tôi
@@ -73,5 +78,6 @@ Tiêu chuẩn Đạo đức này được tham khảo và điều chỉnh từ [
 ---
 
 **Dự án:** OpenCoop DX-OS — Hệ điều hành chuyển đổi số mã nguồn mở đa hợp tác xã  
-**Giấy phép:** MIT License  
+**Giấy phép của phần mềm:** MIT License  
+**Giấy phép của văn bản này:** CC BY 4.0, như Contributor Covenant v2.1 mà nó dựa trên (`LICENSES/CC-BY-4.0.txt`)  
 **Copyright (c) 2026 OpenTea Developers**

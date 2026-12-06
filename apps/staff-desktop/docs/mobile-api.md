@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 Vu Dinh Dat
+-->
 # Staff API contract (v1)
 
 Served by Tea Staff Manager on `http://<pc-address>:5080` (port configurable in Settings, or headless with `--serve`). JSON uses camelCase; enums are strings. Errors return `{"message": "<Vietnamese text>"}` with status 400 (rule violation) or 401 (missing/expired token).

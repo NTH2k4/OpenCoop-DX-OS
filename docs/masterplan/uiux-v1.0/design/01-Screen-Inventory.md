@@ -1,3 +1,7 @@
+<!--
+SPDX-License-Identifier: MIT
+SPDX-FileCopyrightText: 2026 OpenTea Developers
+-->
 # Screen Inventory — baseline Workspace v4 và DX-OS
 
 **Căn cứ:** Git tree được truy xuất từ 2 commit cố định, `OpenCoop-UI-Workspace@f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a` và `OpenCoop-DX-OS@0209a50a6d3339ab69e535b57a8da33923558bcf`. Cả hai tree không bị truncate; mỗi repo có 118 file `page.tsx` trong `apps/web/src/app`. 116 đường dẫn chung, 2 riêng mỗi repo, hợp 120 đường dẫn. Đây là kiểm kê route ở mức cây Git, **không phải kiểm toán runtime của từng page hay mọi nội dung iframe/mini-app**. Không tự kết luận page hoạt động hoặc role có quyền chỉ từ sự tồn tại đường dẫn.
