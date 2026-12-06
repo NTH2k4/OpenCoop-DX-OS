@@ -29,7 +29,7 @@ yml, yaml, xaml, prisma, Dockerfile, Containerfile, Makefile, `dxos`, `gradlew`;
 xcconfig, properties, storyboard, pbxproj, xcscheme, xcworkspacedata, xcsettings, toml, csproj, props. JSON không có chú thích nên không tính là nguồn; markdown, ảnh,
 phông, tệp khoá và tệp nhị phân cũng không (chúng nằm dưới `REUSE.toml`, xem mục 2, lớp c). Mỗi tệp thuộc các đuôi trên phải tự khai báo (trong tệp hoặc `.license`)
 hoặc nằm trong danh sách cho phép kèm loại và lý do; kiểm tra từ chối mẫu `*`/`**`, mẫu bắt đầu bằng ký tự đại diện, và mẫu khớp quá 100 tệp. Một dòng
-`SPDX-License-Identifier:` không có giá trị, hay một tệp `.license` rỗng, không được tính.
+mã định danh SPDX để trống, hay một tệp `.license` rỗng, không được tính.
 
 ## 2. Phân loại tệp theo thư mục cấp cao nhất
 
