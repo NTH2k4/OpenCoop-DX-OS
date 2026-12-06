@@ -669,3 +669,194 @@ jobs:
       - name: Tear down
         if: always()
         run: docker compose -p docker down -v --remove-orphans || true
+
+  # Condition 4.5 (WP06): the published release must run from its downloaded bundle, outside any source checkout. Pull mode only; the job has
+  # no actions/checkout on purpose. It downloads the release assets, checks them against the release's own SHA256SUMS, unpacks the deployment bundle
+  # under RUNNER_TEMP and starts it with the published images, with the commands a first deployment of the package uses. Known gap, not fixed here:
+  # ./dxos and the dxos-cli compose service need a source checkout, so this proves that the Core and the web run from the bundle, not that
+  # mini-apps can be installed from it.
+  bundle-outside-source:
+    name: Run the published release from its downloaded bundle (no checkout)
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'pull'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENTEA_VERSION: ${{ needs.prepare.outputs.version }}
+      OPENTEA_IMAGE_PREFIX: ${{ needs.prepare.outputs.prefix }}
+    steps:
+      - name: Free Runner Disk
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      # 2.0.0 and later ship opencoop-dx-os-<version>-deploy.tar.gz; 1.46.0 and earlier ship opentea-dx-os-<version>.tar.gz.
+      - name: Download the release assets, check SHA256SUMS, unpack the bundle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DL="$RUNNER_TEMP/release-assets"; X="$RUNNER_TEMP/bundle"
+          mkdir -p "$DL" "$X"
+          gh release download "v$OPENTEA_VERSION" --repo "$GITHUB_REPOSITORY" --dir "$DL"
+          cd "$DL"
+          if [ -f "opencoop-dx-os-$OPENTEA_VERSION-deploy.tar.gz" ]; then BUNDLE="opencoop-dx-os-$OPENTEA_VERSION-deploy.tar.gz"
+          elif [ -f "opentea-dx-os-$OPENTEA_VERSION.tar.gz" ]; then BUNDLE="opentea-dx-os-$OPENTEA_VERSION.tar.gz"
+          else echo "::error::release v$OPENTEA_VERSION has neither a -deploy.tar.gz nor an opentea-dx-os-$OPENTEA_VERSION.tar.gz asset"; exit 1; fi
+          [ -f SHA256SUMS ] || { echo "::error::release v$OPENTEA_VERSION has no SHA256SUMS asset"; exit 1; }
+          # Only the files that were downloaded are checked; the bundle itself must be one of them and must say OK.
+          sha256sum -c --ignore-missing SHA256SUMS | tee "$RUNNER_TEMP/sha-check.txt"
+          grep -qxF "$BUNDLE: OK" "$RUNNER_TEMP/sha-check.txt" || { echo "::error::$BUNDLE is not listed in SHA256SUMS or does not match it"; exit 1; }
+          tar -xzf "$BUNDLE" -C "$X"
+          set -- "$X"/*/
+          [ "$#" -eq 1 ] && [ -d "$1" ] || { echo "::error::the bundle must hold exactly one top folder"; exit 1; }
+          BUNDLE_DIR="${1%/}"
+          case "$BUNDLE_DIR/" in "$GITHUB_WORKSPACE"/*) echo "::error::the bundle folder is inside the workspace"; exit 1;; esac
+          echo "BUNDLE_DIR=$BUNDLE_DIR" >> "$GITHUB_ENV"
+          {
+            echo "## Release v$OPENTEA_VERSION run from its downloaded bundle, outside any source checkout"
+            echo "- bundle file: \`$BUNDLE\`, SHA-256 \`$(sha256sum "$BUNDLE" | cut -d' ' -f1)\` (checked against the release's SHA256SUMS)"
+            echo "- working directory: \`$BUNDLE_DIR\` (workspace is \`$GITHUB_WORKSPACE\`; this job has no checkout step)"
+          } > "$RUNNER_TEMP/proof.md"
+
+      - name: Pull the published images
+        run: |
+          for s in web api postgres scanner migrate dataops agent telegram zalo outbox; do
+            img="$OPENTEA_IMAGE_PREFIX-$s:$OPENTEA_VERSION"
+            docker pull --quiet "$img" > /dev/null || { echo "::error::published image $img cannot be pulled; pull mode never builds a local one"; exit 1; }
+          done
+
+      # Copied from the acceptance job (inline YAML there, no script to reuse), but from the bundle's own docker/.env.local.example:
+      # random secrets, masked, kept in secrets.txt for the scrub, never printed.
+      - name: Write docker/.env.local with random secrets (from the bundle's example file)
+        shell: bash
+        run: |
+          cd "$BUNDLE_DIR"
+          cp docker/.env.local.example docker/.env.local
+          set_env() { grep -v "^$1=" docker/.env.local > docker/.env.local.tmp || true; echo "$1=$2" >> docker/.env.local.tmp; mv docker/.env.local.tmp docker/.env.local; }
+          rnd() { RND="$(openssl rand -hex 24)"; echo "::add-mask::$RND"; echo "$RND" >> "$RUNNER_TEMP/secrets.txt"; }
+          rnd; PG=$RND
+          set_env POSTGRES_PASSWORD "$PG"
+          set_env DATABASE_URL "postgresql://agrimarket:$PG@postgres:5432/agrimarket"
+          for k in AUTH_SECRET KEYCLOAK_CLIENT_SECRET KEYCLOAK_ADMIN_PASSWORD HASURA_GRAPHQL_ADMIN_SECRET MINIO_ACCESS_KEY MINIO_SECRET_KEY N8N_ENCRYPTION_KEY DXOS_INTERNAL_GATEWAY_SECRET DXOS_TELEGRAM_CALLBACK_KEY DXOS_OUTBOX_SECRET DXOS_MQTT_INGEST_PASSWORD; do
+            rnd; set_env "$k" "$RND"
+          done
+          rnd; A=$RND; rnd; B=$RND; rnd; C=$RND; rnd; D=$RND
+          set_env DXOS_MQTT_DEVICES "TC:$A,LB:$B,ST:$C,BT:$D"
+          set_env AUTH_URL "http://localhost:3000"
+          set_env KC_PUBLIC_ISSUER "http://localhost:8080/realms/agrimarket"
+          # Evidence signing key: fresh Ed25519 PEM on one line with literal \n; the base64 body line is the secret (re-drawn while it holds a "/").
+          while :; do EVPEM="$(openssl genpkey -algorithm ed25519)"; EVBODY="$(sed -n 2p <<<"$EVPEM")"; case "$EVBODY" in */*) ;; *) break ;; esac; done
+          echo "::add-mask::$EVBODY"; echo "$EVBODY" >> "$RUNNER_TEMP/secrets.txt"
+          set_env DXOS_EVIDENCE_SIGNING_KEY "'${EVPEM//$'\n'/\\n}'"
+          if grep -vE '^(#|$)' docker/.env.local | grep -vqE '^[A-Za-z_][A-Za-z0-9_]*=' || grep -q 'add-mask' docker/.env.local; then
+            echo "docker/.env.local is malformed" >&2; exit 1
+          fi
+
+      # The first-deployment block of the package (docs/upgrading.md "Triển khai một bản phát hành"; the README block of 1.46.0): the model
+      # files come from the bundle's own download-model.sh, then postgres, platform-init, migrate, platform-init again, the rest.
+      # ollama-init is skipped as in the acceptance job (a model pull nothing probed needs). A 1.46.0 compose has n8n outside any profile, so
+      # it is stopped right after the start; 2.0.0 puts it behind the workflow profile and it never starts.
+      - name: Start the stack from the bundle folder
+        shell: bash
+        run: |
+          cd "$BUNDLE_DIR"
+          bash download-model.sh
+          COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+          $COMPOSE up -d --wait postgres
+          $COMPOSE run --rm platform-init
+          echo "- platform-init (first run) exited 0" >> "$RUNNER_TEMP/proof.md"
+          $COMPOSE --profile tools run --rm migrate
+          echo "- migrate exited 0" >> "$RUNNER_TEMP/proof.md"
+          $COMPOSE run --rm platform-init
+          echo "- platform-init (second run) exited 0" >> "$RUNNER_TEMP/proof.md"
+          $COMPOSE up -d --no-build
+          # No pipe into an early-exiting reader: grep -q would end the pipe at the first match and pipefail would skip the stop silently.
+          SERVICES="$($COMPOSE config --services)"
+          if grep -qx n8n <<<"$SERVICES"; then $COMPOSE stop n8n; fi
+          RUNNING="$($COMPOSE ps --services --status running)"
+          if grep -qx n8n <<<"$RUNNING"; then echo "::error::n8n is running; the bundle job must not start it"; exit 1; fi
+          echo "- n8n is not running (stopped on a release whose compose starts it by default, never started where it sits behind the workflow profile)" >> "$RUNNER_TEMP/proof.md"
+
+      - name: Probe the running program
+        shell: bash
+        run: |
+          cd "$BUNDLE_DIR"
+          COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+          # The web has no healthcheck: wait, bounded (60 tries, 5 s apart), for its health route, its login page and the realm of Keycloak.
+          curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:3000/api/health
+          echo "- web /api/health answers without an error status on port 3000" >> "$RUNNER_TEMP/proof.md"
+          curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:3000/login
+          echo "- web /login answers without an error status on port 3000" >> "$RUNNER_TEMP/proof.md"
+          curl --silent --show-error --fail --retry 60 --retry-delay 5 --retry-connrefused --retry-all-errors --max-time 5 -o /dev/null http://localhost:8080/realms/agrimarket/.well-known/openid-configuration
+          echo "- Keycloak realm agrimarket answers without an error status on port 8080" >> "$RUNNER_TEMP/proof.md"
+          WT="$(git rev-parse --is-inside-work-tree 2>&1 || true)"
+          {
+            echo "- git rev-parse --is-inside-work-tree in the bundle folder (it must fail): \`$WT\`"
+            echo "- running services: $($COMPOSE ps --services --status running | tr '\n' ' ')"
+          } >> "$RUNNER_TEMP/proof.md"
+          if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then echo "::error::the bundle folder is inside a git work tree"; exit 1; fi
+
+      # The probe script ships in the bundle (platform/tests, whole directory) and needs only docker/.env.local, curl, jq and python3 (its totp helper
+      # sits beside it), so it runs from the unpacked folder: the strongest proof.
+      - name: Run the bundle's own release-acceptance.sh
+        shell: bash
+        run: |
+          cd "$BUNDLE_DIR"
+          set -o pipefail
+          bash platform/tests/release-acceptance.sh 2>&1 | tee "$RUNNER_TEMP/bundle-probe-output.txt"
+          echo "- platform/tests/release-acceptance.sh from the bundle: all probes passed" >> "$RUNNER_TEMP/proof.md"
+
+      - name: Job summary
+        if: always()
+        shell: bash
+        run: |
+          PASS="$(grep -c '^PASS' "$RUNNER_TEMP/bundle-probe-output.txt" 2>/dev/null || true)"
+          FAIL="$(grep -c '^FAIL' "$RUNNER_TEMP/bundle-probe-output.txt" 2>/dev/null || true)"
+          {
+            cat "$RUNNER_TEMP/proof.md" 2>/dev/null || echo "## no proof lines were written"
+            echo "- probe lines of the bundle script: ${PASS:-0} PASS, ${FAIL:-0} FAIL"
+            echo "- known gap: \`./dxos\` and the \`dxos-cli\` service need a source checkout, so this proves that the Core and the web run from the bundle, not that mini-apps can be installed from it"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect compose logs
+        if: always()
+        shell: bash
+        run: |
+          [ -d "$BUNDLE_DIR" ] || exit 0
+          cd "$BUNDLE_DIR"
+          COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+          $COMPOSE logs --no-color --timestamps > "$RUNNER_TEMP/bundle-compose.log" 2>&1 || true
+          $COMPOSE ps -a > "$RUNNER_TEMP/bundle-compose-ps.txt" 2>&1 || true
+
+      # Same scrub as the acceptance job: GitHub masks only the step log, so every generated value is blanked in the files first. Fails closed.
+      - name: Scrub secrets from the artifact files
+        id: scrub
+        if: always()
+        shell: bash
+        run: |
+          [ -f "$RUNNER_TEMP/secrets.txt" ] || { echo "no secrets file: nothing was generated"; exit 1; }
+          for f in bundle-compose.log bundle-compose-ps.txt bundle-probe-output.txt; do
+            [ -f "$RUNNER_TEMP/$f" ] || continue
+            while read -r v; do [ -n "$v" ] && sed -i "s/$v/***/g" "$RUNNER_TEMP/$f"; done < "$RUNNER_TEMP/secrets.txt"
+            if grep -qFf "$RUNNER_TEMP/secrets.txt" "$RUNNER_TEMP/$f"; then echo "secret still present in $f" >&2; exit 1; fi
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scrub.outcome == 'success'
+        with:
+          name: bundle-outside-source-logs
+          path: |
+            ${{ runner.temp }}/bundle-compose.log
+            ${{ runner.temp }}/bundle-compose-ps.txt
+            ${{ runner.temp }}/bundle-probe-output.txt
+          if-no-files-found: warn
+
+      - name: Tear down
+        if: always()
+        shell: bash
+        run: |
+          [ -d "$BUNDLE_DIR" ] || exit 0
+          cd "$BUNDLE_DIR"
+          docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml down -v
