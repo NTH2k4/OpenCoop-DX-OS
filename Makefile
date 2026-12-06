@@ -260,6 +260,7 @@ lint:
 	actionlint
 	bash scripts/appkit-sync.sh --check
 	bash scripts/sdk-sync.sh --check
+	bash scripts/image-notices-sync.sh --check
 	python3 scripts/realm-production.py --check
 
 # Runs every agent scenario suite with one provider and appends the table to docs/benchmark.md (how to run it is there).
@@ -279,6 +280,11 @@ appkit-sync:
 .PHONY: sdk-sync
 sdk-sync:
 	bash scripts/sdk-sync.sh
+
+# Copy docker/image-notices into the build context of each published image (run after editing the notice or the licence texts).
+.PHONY: image-notices-sync
+image-notices-sync:
+	bash scripts/image-notices-sync.sh
 
 # Adds the public PKCE client of the Android app to a running realm (a new machine gets it from the realm file).
 # Runs kcadm inside the keycloak container with the container's own admin variables; creates the client only when it is missing.

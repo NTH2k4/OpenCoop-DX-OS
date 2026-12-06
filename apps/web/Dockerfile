@@ -21,5 +21,7 @@ RUN apk add --no-cache openssl
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
+# Third-party notice and licence texts (docker/image-notices, copied here by scripts/image-notices-sync.sh).
+COPY image-notices /usr/share/doc/opencoop-dx-os/
 EXPOSE 3000
 CMD ["node", "server.js"]

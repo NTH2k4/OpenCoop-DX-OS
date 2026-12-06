@@ -503,6 +503,8 @@ jobs:
         run: bash scripts/appkit-sync.sh --check
       - name: SDK Data Check
         run: bash scripts/sdk-sync.sh --check
+      - name: Image Notices Check
+        run: bash scripts/image-notices-sync.sh --check
       - name: Mini-app Kit Unit Tests
         run: cd platform/appkit && python -m pip install -r ../../miniapps/tea-shop/requirements-dev.txt && python -m pytest tests -q -W error
       - name: Prepare Mini-app Test Schemas

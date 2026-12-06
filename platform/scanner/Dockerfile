@@ -6,5 +6,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY dxos_scanner ./dxos_scanner
+# Third-party notice and licence texts (docker/image-notices, copied here by scripts/image-notices-sync.sh).
+COPY image-notices /usr/share/doc/opencoop-dx-os/
 USER scanner
 CMD ["python", "-m", "dxos_scanner"]

@@ -10,5 +10,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /dxos-outbox .
 # No shell, no package manager: only the binary (health check: `/dxos-outbox healthcheck`). Writes only /tmp (tmpfs).
 FROM scratch
 COPY --from=build /dxos-outbox /dxos-outbox
+# Third-party notice and licence texts (docker/image-notices, copied here by scripts/image-notices-sync.sh).
+COPY image-notices /usr/share/doc/opencoop-dx-os/
 USER 10001:10001
 ENTRYPOINT ["/dxos-outbox"]

@@ -7,6 +7,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY dxos_dataops ./dxos_dataops
+# Third-party notice and licence texts (docker/image-notices, copied here by scripts/image-notices-sync.sh).
+COPY image-notices /usr/share/doc/opencoop-dx-os/
 USER dataops
 # Preinstall the extension so nothing is downloaded at runtime.
 RUN python -c "import duckdb; duckdb.sql('INSTALL httpfs')"

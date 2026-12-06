@@ -7,4 +7,6 @@ WORKDIR /app
 COPY schema.prisma /app/schema.prisma
 COPY migrations /app/migrations
 COPY database-url.js /app/database-url.js
+# Third-party notice and licence texts (docker/image-notices, copied here by scripts/image-notices-sync.sh).
+COPY image-notices /usr/share/doc/opencoop-dx-os/
 CMD ["sh", "-c", "DATABASE_URL=\"$(node /app/database-url.js)\" exec prisma migrate deploy --schema /app/schema.prisma"]
