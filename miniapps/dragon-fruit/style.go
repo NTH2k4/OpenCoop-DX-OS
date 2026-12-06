@@ -46,7 +46,9 @@ func (s *Server) publicStyle(w http.ResponseWriter, r *http.Request) {
 //go:embed static/dragon-fruit-fonts.css
 var fontsStylesheet []byte
 
-//go:embed static/fonts/BeVietnamPro-Regular.woff2 static/fonts/BeVietnamPro-SemiBold.woff2 static/fonts/BeVietnamPro-Bold.woff2
+// OFL.txt is embedded with the fonts so the licence travels with every copy of the binary; the route never serves it.
+//
+//go:embed static/fonts/BeVietnamPro-Regular.woff2 static/fonts/BeVietnamPro-SemiBold.woff2 static/fonts/BeVietnamPro-Bold.woff2 static/fonts/OFL.txt
 var fontFiles embed.FS
 
 const (
@@ -61,10 +63,10 @@ func (s *Server) fieldFonts(w http.ResponseWriter, _ *http.Request, _ Claims) {
 	_, _ = w.Write(fontsStylesheet)
 }
 
-// fieldFont serves one embedded font file; any other name is a 404 (the embedded set is the allowlist).
+// fieldFont serves one embedded font file; any other name, and the licence text, is a 404 (the allowlist is the woff2 files).
 func (s *Server) fieldFont(w http.ResponseWriter, r *http.Request, _ Claims) {
 	data, err := fontFiles.ReadFile("static/fonts/" + path.Base(r.PathValue("file")))
-	if err != nil || path.Base(r.PathValue("file")) != r.PathValue("file") {
+	if err != nil || path.Base(r.PathValue("file")) != r.PathValue("file") || path.Ext(r.PathValue("file")) != ".woff2" {
 		http.NotFound(w, r)
 		return
 	}
