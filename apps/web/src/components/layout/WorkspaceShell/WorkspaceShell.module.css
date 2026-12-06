@@ -472,6 +472,12 @@
   isolation: isolate;
 }
 
+/* A modal dialog opened by the page inside this window must cover the system bar (600) and the Dock (550): the window is a
+   stacking context at 20+, so the dialog's own z-index cannot lift it. Inline z-index on the window needs !important here. */
+.osWindow:has([aria-modal='true']) {
+  z-index: 700 !important;
+}
+
 .osWindow[hidden] {
   display: none !important;
 }
