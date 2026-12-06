@@ -179,7 +179,7 @@ jobs:
             docker pull --quiet "$img" > /dev/null || { echo "::error::published image $img cannot be pulled; pull mode never builds a local one"; exit 1; }
           done
 
-      # Every image carries the third-party notice and the four licence texts (docker/image-notices of this checkout). A container is
+      # Every image carries the third-party notice and the five licence texts (docker/image-notices of this checkout). A container is
       # created (never started, so it also works for the scratch image), the folder is copied out and compared byte for byte.
       # Images of releases before 2.0.1 never had these files, so pull mode skips them.
       - name: Check the notice and licence texts inside every image
@@ -197,7 +197,7 @@ jobs:
             cid="$(docker create "$img")"
             docker cp "$cid:/usr/share/doc/opencoop-dx-os/." "$out" || { docker rm "$cid" > /dev/null; echo "::error::$img has no /usr/share/doc/opencoop-dx-os"; exit 1; }
             docker rm "$cid" > /dev/null
-            for f in NOTICE.md licenses/GPL-2.0.txt licenses/GPL-3.0.txt licenses/LGPL-2.1.txt licenses/LGPL-3.0.txt; do
+            for f in NOTICE.md licenses/GPL-2.0.txt licenses/GPL-3.0.txt licenses/LGPL-2.0.txt licenses/LGPL-2.1.txt licenses/LGPL-3.0.txt; do
               cmp "docker/image-notices/$f" "$out/$f" || { echo "::error::$img: $f is missing or differs from docker/image-notices/$f"; exit 1; }
             done
             echo "$img carries the notice and the licence texts"

@@ -80,7 +80,7 @@ jobs:
           # The description says what else the image holds.
           labels: |
             org.opencontainers.image.revision=${{ github.event.workflow_run.head_sha }}
-            org.opencontainers.image.description=OpenCoop DX-OS ${{ matrix.service }} image. It contains third-party components under other licences, including GPL and LGPL; the list, the licence texts and where to get their source are in /usr/share/doc/opencoop-dx-os/NOTICE.md inside the image and in docs/olp-2026/license-compliance.md of the repository.
+            org.opencontainers.image.description=OpenCoop DX-OS ${{ matrix.service }} image. It contains third-party components under other licences; for most images these include GPL and LGPL components. The list, the licence texts and where to get their source are in /usr/share/doc/opencoop-dx-os/NOTICE.md inside the image and in docs/olp-2026/license-compliance.md of the repository.
             org.opencontainers.image.documentation=https://github.com/${{ github.repository }}/blob/${{ github.event.workflow_run.head_sha }}/docs/olp-2026/license-compliance.md
 
       - name: Build and push image

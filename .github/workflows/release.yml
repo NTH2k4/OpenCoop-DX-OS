@@ -102,7 +102,7 @@ jobs:
           # org.opencontainers.image.licenses stays as the action sets it: the licence of the project's own code (MIT).
           # The description says what else the image holds.
           labels: |
-            org.opencontainers.image.description=OpenCoop DX-OS ${{ matrix.service }} image. It contains third-party components under other licences, including GPL and LGPL; the list, the licence texts and where to get their source are in /usr/share/doc/opencoop-dx-os/NOTICE.md inside the image and in docs/olp-2026/license-compliance.md of the repository.
+            org.opencontainers.image.description=OpenCoop DX-OS ${{ matrix.service }} image. It contains third-party components under other licences; for most images these include GPL and LGPL components. The list, the licence texts and where to get their source are in /usr/share/doc/opencoop-dx-os/NOTICE.md inside the image and in docs/olp-2026/license-compliance.md of the repository.
             org.opencontainers.image.documentation=https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/docs/olp-2026/license-compliance.md
 
       - name: Build and push image
@@ -131,6 +131,14 @@ jobs:
 
       - name: Build source archive and deployment bundle
         run: bash scripts/package-release.sh "$VERSION" dist
+
+      # Syft fetches the ten images (two are large: api with TensorFlow, migrate on buildpack-deps) into the runner's temporary space;
+      # the images are already pushed, so running out of disk here would leave no release. Same step as release-acceptance.yml.
+      - name: Free Runner Disk
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
 
       # The images were pushed by the job above; Syft reads them from the registry with this login.
       - name: Log into ghcr.io
