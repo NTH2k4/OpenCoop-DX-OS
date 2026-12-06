@@ -218,6 +218,8 @@ make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong contai
 
 Tệp model được tải riêng và kiểm tra SHA-256 theo [`models.sha256`](./models.sha256). Để nạp dữ liệu demo cho database mới, làm theo [dev-setup](./docs/dev-setup.md) (bao gồm yêu cầu Node.js và Python khi chạy công cụ phát triển).
 
+Hệ chính (lõi, web, mini-app và công cụ `dxos`) được dựng hoàn toàn bằng công cụ nguồn mở (Docker, GNU Make, Node.js, Python, Go) trên Linux, macOS hoặc Windows (WSL 2). Ba thành phần đi kèm là tuỳ chọn, không cần để dựng hay chạy hệ chính: hai ứng dụng máy tính `apps/staff-desktop` và `apps/tea-iot` dùng WPF nên chỉ dựng được trên Windows, bằng .NET SDK nguồn mở; bản iOS của `apps/hub-mobile` cần Xcode của Apple, còn bản Android của nó và `apps/staff-mobile` dựng bằng Flutter, Gradle và Android SDK.
+
 ### 3. Chạy lõi không cần giao diện
 
 Trên một stack thử nghiệm riêng đã cấu hình:

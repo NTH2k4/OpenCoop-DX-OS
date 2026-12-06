@@ -149,6 +149,8 @@ make up-headless
 # one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see the [2.0.0] section of CHANGELOG.md.
 ```
 
+The main system (Core, web, mini-apps and the `dxos` tool) builds with open-source tools only (Docker, GNU Make, Node.js, Python, Go) on Linux, macOS or Windows (WSL 2). Three companion parts are optional and are not needed to build or run it: the desktop apps `apps/staff-desktop` and `apps/tea-iot` use WPF and build only on Windows, with the open-source .NET SDK; the iOS build of `apps/hub-mobile` needs Apple's Xcode, while its Android build and `apps/staff-mobile` use Flutter, Gradle and the Android SDK.
+
 Do not run a bare `docker compose up`: it has no migration and loads no mini-app routes. Step-by-step setup: [docs/dev-setup.md](./docs/dev-setup.md) (Vietnamese).
 
 ### Build, Test & Structure Verification
