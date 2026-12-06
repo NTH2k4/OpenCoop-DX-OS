@@ -44,7 +44,7 @@ OpenCoop tiếp cận vấn đề từ kiến trúc: xây dựng **một lõi d�
 
 Dự án được phát triển dựa trên phương pháp luận [Hệ điều hành Doanh nghiệp số (DX-OS)](https://opendigitransform.gitbook.io/dx-os) của TS. Tạ Tuấn Anh, theo chủ đề [DX-OS Open-Core — OLP PMNM 2026](https://www.vfossa.vn/tin-tuc/de-thi-phan-mem-nguon-mo-olp-2026-798.html).
 
-> **Lưu ý phiên bản:** Bản phát hành công khai được đối chiếu tại thời điểm biên tập là [v1.46.0](https://github.com/maiychrus25/OpenCoop-DX-OS/releases/tag/v1.46.0). Nhánh `main` có thêm các thay đổi chưa phát hành, bao gồm lớp Workspace và các công việc Wave mới. Xem [CHANGELOG](./CHANGELOG.md), [tài liệu hệ thống](./docs/README.md) và [giới hạn đã biết](./docs/deviation-register.md) trước khi đánh giá trạng thái triển khai. Các bằng chứng của một phiên bản không mặc nhiên áp dụng cho phiên bản khác.
+> **Lưu ý phiên bản:** Bản phát hành mà tài liệu này mô tả là [v2.0.0](https://github.com/maiychrus25/OpenCoop-DX-OS/releases/tag/v2.0.0), bao gồm lớp Workspace và các công việc Wave mới. Xem [CHANGELOG](./CHANGELOG.md), [tài liệu hệ thống](./docs/README.md) và [giới hạn đã biết](./docs/deviation-register.md) trước khi đánh giá trạng thái triển khai. Các bằng chứng của một phiên bản không mặc nhiên áp dụng cho phiên bản khác.
 
 ## Kiến trúc H-P-D-I: từ tác nghiệp đến điều hành thông minh
 
@@ -171,11 +171,11 @@ Yêu cầu: Git, Docker, Docker Compose (v2.24+ theo hướng dẫn hiện tại
 ```bash
 git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
 cd OpenCoop-DX-OS
-git checkout v1.46.0
+git checkout v2.0.0
 cp .env.example .env.local
 cp docker/.env.local.example docker/.env.local
 # Dien cac bien va secret theo docs/dev-setup.md truoc khi chay.
-make demo-up OPENTEA_VERSION=1.46.0
+make demo-up OPENTEA_VERSION=2.0.0
 ```
 
 Mở `http://localhost:3000`. Tài khoản, OTP demo và luồng trình diễn được hướng dẫn tại [docs/dev-setup.md](./docs/dev-setup.md). Lệnh tải model và chuẩn bị dữ liệu demo theo cấu hình của phiên bản; không chạy lại trên database production.
@@ -183,16 +183,24 @@ Mở `http://localhost:3000`. Tài khoản, OTP demo và luồng trình diễn �
 <details>
 <summary>Triển khai hoặc nâng cấp từ gói phát hành <code>tar.gz</code> (image GHCR dựng sẵn)</summary>
 
+Từ trang bản phát hành, tải `opencoop-dx-os-2.0.0-deploy.tar.gz` (gói triển khai, không có Makefile) và `SHA256SUMS`; tải thêm `opencoop-dx-os-2.0.0-source.tar.gz` (mã nguồn tại tag) nếu muốn dựng từ nguồn. Quy trình đầy đủ, kể cả lùi về bản trước, nằm ở [docs/upgrading.md](./docs/upgrading.md).
+
 ```bash
+# Kiểm tổng kiểm của tệp đã tải (macOS: shasum -a 256 -c --ignore-missing SHA256SUMS), giải nén và vào thư mục gói
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf opencoop-dx-os-2.0.0-deploy.tar.gz && cd opencoop-dx-os-2.0.0-deploy
+export OPENTEA_VERSION=2.0.0
 # Lần đầu triển khai gói phát hành (thứ tự bắt buộc: postgres -> platform-init -> migrate -> platform-init -> up -d --no-build)
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
 $COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
 $COMPOSE up -d --wait postgres && $COMPOSE run --rm platform-init && $COMPOSE --profile tools run --rm migrate && $COMPOSE run --rm platform-init && $COMPOSE up -d --no-build
 
 # Nâng cấp gói đang chạy (giữ nguyên docker/.env.local từ thư mục cũ, dừng web và n8n trước khi migrate)
-$COMPOSE stop web n8n
+$COMPOSE --profile workflow stop web n8n
 $COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
 $COMPOSE up -d --wait postgres && $COMPOSE run --rm platform-init && $COMPOSE --profile tools run --rm migrate && $COMPOSE run --rm platform-init && $COMPOSE up -d --no-build && $COMPOSE restart hasura apisix
+# n8n thuộc profile `workflow`: `up -d` không bật lại nó; nếu bạn dùng n8n, bật bằng:
+$COMPOSE --profile workflow up -d n8n
 ```
 
 </details>
@@ -205,6 +213,7 @@ Sau bước clone và cấu hình môi trường ở trên, thực hiện:
 bash download-model.sh
 make platform-up
 make web-up
+make demo-base-seed   # dữ liệu mẫu hai HTX TC và LB, chạy trong container
 ```
 
 Tệp model được tải riêng và kiểm tra SHA-256 theo [`models.sha256`](./models.sha256). Để nạp dữ liệu demo cho database mới, làm theo [dev-setup](./docs/dev-setup.md) (bao gồm yêu cầu Node.js và Python khi chạy công cụ phát triển).
@@ -238,8 +247,8 @@ Không cần chỉ tin vào phần mô tả sản phẩm. Các tài liệu và l
 
 | Nội dung đánh giá | Bằng chứng trong kho |
 | --- | --- |
-| Tự do sử dụng, sửa đổi và phân phối | [MIT](./LICENSE), [REUSE.toml](./REUSE.toml), [DEPENDENCIES.md](./DEPENDENCIES.md), [LICENSES](./LICENSES/) |
-| Tái lập sản phẩm | [Makefile](./Makefile), [Docker Compose](./docker/docker-compose.yml), [Releases](https://github.com/maiychrus25/OpenCoop-DX-OS/releases), [CHANGELOG](./CHANGELOG.md) |
+| Tự do sử dụng, sửa đổi và phân phối | [MIT](./LICENSE), [REUSE.toml](./REUSE.toml), [DEPENDENCIES.md](./DEPENDENCIES.md), [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md), [license-compliance](./docs/olp-2026/license-compliance.md), [LICENSES](./LICENSES/) |
+| Tái lập sản phẩm | [Makefile](./Makefile), [Docker Compose](./docker/docker-compose.yml), [SBOM](./scripts/sbom.sh), [Releases](https://github.com/maiychrus25/OpenCoop-DX-OS/releases), [CHANGELOG](./CHANGELOG.md) |
 | Cô lập tenant, tính toàn vẹn dữ liệu | [Database integration](./scripts/db-integration.sh), [platform tests](./platform/tests), [quy tắc hệ thống](./docs/rules-and-limits.md) |
 | Tính mở và khả năng cắm ứng dụng | [Manifest schema](./platform/apps/manifest.schema.json), [SDK](./platform/cli), [mini-app smoke](./platform/tests/smoke-sectors.sh) |
 | AI, bằng chứng và kiểm toán | [Agent](./platform/agent), [PostgreSQL init scripts](./platform/postgres/init), [API contract](./docs/api-contract.md) |
@@ -268,12 +277,12 @@ Kết quả kiểm thử cần đối chiếu với commit/tag và loại stack 
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Lõi đa HTX, nghiệp vụ tham chiếu, plugin, AI có người duyệt | Nền tảng của bản phát hành v1.46.0; xem release và giới hạn cụ thể |
-| Workspace OS, Studio DTI · HPDI · Vitality, AI Command Center mở rộng | Có mã trên nhánh `main` tại thời điểm biên tập; chưa đồng nhất với release v1.46.0 |
-| `org-hrm`, `org-erp` | Có manifest trên `main`; phạm vi hiện tại là danh bạ/phòng ban/hồ sơ và tài sản cố định, không phải một bộ HRM/ERP đầy đủ |
+| Lõi đa HTX, nghiệp vụ tham chiếu, plugin, AI có người duyệt | Có trong bản phát hành v2.0.0; xem release và giới hạn cụ thể |
+| Workspace OS, Studio DTI · HPDI · Vitality, AI Command Center mở rộng | Có trong bản phát hành v2.0.0; xem giới hạn cụ thể |
+| `org-hrm`, `org-erp` | Có manifest trong bản phát hành v2.0.0; phạm vi hiện tại là danh bạ/phòng ban/hồ sơ và tài sản cố định, không phải một bộ HRM/ERP đầy đủ |
 | Các Wave mới, quản trị dữ liệu và chính sách phê duyệt mở rộng | Theo cờ tính năng và cổng nghiệm thu; xem CHANGELOG, tài liệu và CI |
 
-Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; một số thay đổi bảo mật và tính năng mới chưa nằm trong v1.46.0. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
+Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; nhiều tính năng sau 1.46.0 nằm sau công tắc `DXOS_*` (ví dụ `DXOS_MONEY_STEP_UP`, `DXOS_DOC_LIFECYCLE`) và tắt theo mặc định trong v2.0.0. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
 
 ## Khám phá kho mã nguồn
 
@@ -295,7 +304,7 @@ OpenCoop-DX-OS/
 | --- | --- |
 | Hiểu dự án và quyết định thiết kế | [Documentation index](./docs/README.md) · [ADR](./docs/adr/) |
 | Cài đặt, vận hành và quy tắc | [Dev setup](./docs/dev-setup.md) · [Rules and limits](./docs/rules-and-limits.md) |
-| Tra cứu hướng dẫn nâng cấp/rollback của v1.46.0 | [README tại commit tham chiếu (mục Releases)](https://github.com/maiychrus25/OpenCoop-DX-OS/blob/ba172ae786f7256af72a281aafa9db65a877c6d8/README.md#-bản-phát-hành-releases) |
+| Triển khai, nâng cấp và lùi phiên bản | [Upgrading](./docs/upgrading.md) |
 | Tích hợp hoặc phát triển plugin | [API contract](./docs/api-contract.md) · [Mini-app guide](./docs/miniapps.md) |
 | Đọc chiến lược chất lượng và giới hạn | [Testing strategy](./docs/testing-strategy.md) · [Rules and limits](./docs/rules-and-limits.md) · [Deviation register](./docs/deviation-register.md) |
 | Hiểu lớp Workspace đang tích hợp | [Workspace layer](./docs/workspace-layer.md) · [CHANGELOG](./CHANGELOG.md) |
@@ -306,7 +315,7 @@ OpenCoop hoan nghênh các đóng góp về nghiệp vụ HTX, plugin ngành m�
 
 ## Giấy phép và ghi nhận
 
-Mã nguồn dự án phát hành theo [MIT](./LICENSE). Các thành phần lõi sử dụng giấy phép nguồn mở được OSI công nhận theo [DEPENDENCIES.md](./DEPENDENCIES.md); mỗi thành phần và tài nguyên giữ giấy phép tương ứng. n8n (Sustainable Use License) và dịch vụ LLM bên ngoài được phân tách như các tích hợp tùy chọn, không được trình bày là thành phần OSI. Xem [REUSE.toml](./REUSE.toml) và [LICENSES/](./LICENSES/) để tra cứu thông tin bản quyền và giấy phép.
+Mã nguồn dự án phát hành theo [MIT](./LICENSE). Các thành phần lõi sử dụng giấy phép nguồn mở được OSI công nhận theo [DEPENDENCIES.md](./DEPENDENCIES.md); mỗi thành phần và tài nguyên giữ giấy phép tương ứng. n8n (Sustainable Use License) và dịch vụ LLM bên ngoài được phân tách như các tích hợp tùy chọn, không được trình bày là thành phần OSI. Xem [REUSE.toml](./REUSE.toml) và [LICENSES/](./LICENSES/) để tra cứu thông tin bản quyền và giấy phép. Tài liệu bên thứ ba mà kho mã mang theo được liệt kê trong [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); n8n tắt theo mặc định (`make up-workflow` bật nó, [ADR 0008](./docs/adr/0008-n8n-optional-component.md)), và mỗi bản phát hành từ 2.0.0 kèm một SBOM SPDX.
 
 Phương pháp luận tham chiếu: TS. **Tạ Tuấn Anh (OpenDigiTransform)**, [Hệ điều hành Doanh nghiệp số (DX-OS)](https://opendigitransform.gitbook.io/dx-os), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCoop là phần hiện thực hóa do đội ngũ OpenCoop Developers phát triển; không ngụ ý tác giả phương pháp luận hay ban tổ chức xác nhận hoặc bảo chứng sản phẩm.
 

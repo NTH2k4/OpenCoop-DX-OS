@@ -31,6 +31,7 @@ Thư mục `docs/` là nguồn sự thật về nghiệp vụ, kiến trúc 3 t�
 - [api-contract.md](./api-contract.md) — Hợp đồng API của Web App, Internal Agent/Telegram/Staff endpoints, `/api/internal/app-core/*` và Mini-app Gateway.
 - [miniapps.md](./miniapps.md) — Chuẩn phát triển Mini-app Tầng 3 (`app.yaml`, AppKit, Hasura RLS, `./dxos` & `dxos-cli` SDK 3 ngôn ngữ).
 - [dev-setup.md](./dev-setup.md) — Hướng dẫn khởi chạy cục bộ, `db-integration.sh`, nâng cấp/lùi bản và kịch bản seed 4 HTX (`TC`, `ST`, `LN`, `MX`).
+- [upgrading.md](./upgrading.md) — Triển khai một bản phát hành, nâng cấp một cài đặt đang chạy và lùi về bản trước (các khối cho cài từ mã nguồn và từ gói phát hành).
 - [testing-strategy.md](./testing-strategy.md) — Chiến lược kiểm thử Unit, Integration, E2E Playwright, `sector-acceptance` và Smoke Platform.
 - [deviation-register.md](./deviation-register.md) — Sổ theo dõi các sai lệch kỹ thuật & nghiệp vụ đã ghi nhận.
 - [benchmark.md](./benchmark.md) — Kết quả đo kiểm bộ kịch bản Agentic AI theo từng nhà cung cấp mô hình.

@@ -6,7 +6,7 @@
 #   export OPENTEA_VERSION=1.2.0
 #   docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-agent dxos-outbox dxos-telegram dxos-zalo
 #   (dxos-simulator, profile demo, shares the dataops image; add it to pull only when running the demo)
-#   (see README "Bản phát hành" for the order: postgres, platform-init, migrate, platform-init again, rest, then `--profile tools run --rm ollama-init`;
+#   (see docs/upgrading.md "Triển khai một bản phát hành" for the order: postgres, platform-init, migrate, platform-init again, rest, then `--profile tools run --rm ollama-init`;
 #   set the secrets in docker/.env.local first: the broker refuses change_me* passwords and SeaweedFS refuses placeholder MINIO_* keys;
 #   --env-file on every command is what makes Compose read them, without it the defaults published in this repo apply)
 #   ollama and ollama-init use the public pinned ollama/ollama image, so they need no override here.
