@@ -10,6 +10,13 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 OpenTea Developers"
 SPDX-License-Identifier = "MIT"
 
+# The staff apps and the IoT station were written by one contributor and merged in; each folder's LICENSE names the holder.
+[[annotations]]
+path = ["apps/staff-desktop/**", "apps/staff-mobile/**", "apps/tea-iot/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Vu Dinh Dat"
+SPDX-License-Identifier = "MIT"
+
 # dxos-cli plugin templates: the header of a template file holds the placeholder `__YEAR__ __PUBLISHER__`, filled in by `dxos init`.
 # The generated plugin is checked by platform/cli/tests/test_sdk.py (init, then `dxos reuse`).
 [[annotations]]

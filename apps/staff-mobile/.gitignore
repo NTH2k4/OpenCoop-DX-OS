@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 Vu Dinh Dat
 .gradle/
 build/
 /local.properties
