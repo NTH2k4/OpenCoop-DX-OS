@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 OpenTea Developers
+# Source files that may stay without an inline SPDX header or a .license sidecar (read by scripts/license-header-check.py).
+# Line format: category | path pattern | one-line reason.   categories: binary, generated, data, lockfile, third-party, origin-unknown
+# `*` stays inside one folder, `**` crosses folders. Keep this list short; a project-written file gets a header instead.
+
+generated | apps/web/next-env.d.ts | rewritten by `next dev` and `next build` ("should not be edited"), so a header would not survive

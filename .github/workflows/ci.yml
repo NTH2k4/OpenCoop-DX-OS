@@ -379,6 +379,9 @@ jobs:
       - name: REUSE compliance
         uses: fsfe/reuse-action@9a55738c6490d015afe69ad187520395d2b7a1fa  # v6.0.0
 
+      - name: Licence header check (every source file states its own licence)
+        run: python3 scripts/license-header-check.py
+
       - name: Secret scan (gitleaks)
         run: |
           docker run --rm -v "$PWD:/repo" \
