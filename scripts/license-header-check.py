@@ -27,8 +27,14 @@ HEADER_LINES = 30
 SOURCE_EXTENSIONS = {
     ".ts", ".tsx", ".js", ".mjs", ".cjs", ".py", ".go", ".sh", ".ps1", ".cs", ".kt", ".kts", ".java", ".dart",
     ".swift", ".h", ".m", ".sql", ".css", ".html", ".yml", ".yaml", ".xaml", ".prisma", ".bat",
+    ".jsx", ".scss", ".vue", ".gradle", ".c", ".cpp", ".rs", ".graphql", ".ftl", ".tf", ".rb", ".php", ".lua", ".bash", ".zsh",
+    # markup and config formats that can carry a comment; .json cannot, so it stays out (REUSE.toml covers it)
+    ".xml", ".xcconfig", ".properties", ".plist", ".storyboard", ".pbxproj", ".xcscheme", ".xcworkspacedata", ".xcsettings",
+    ".toml", ".csproj", ".props",
 }
-SOURCE_NAMES = {"Dockerfile", "Makefile", "dxos", "gradlew"}
+SOURCE_NAMES = {"Dockerfile", "Containerfile", "Makefile", "dxos", "gradlew"}
+MAX_PATTERN_MATCHES = 100  # an allowlist line that covers more tracked files than this is a blanket, not an exception
+STATES_LICENSE = re.compile(rb"SPDX-License-" rb"Identifier:[ \t]*[A-Za-z0-9]")  # split so reuse does not read it as a tag
 CATEGORIES = {"binary", "generated", "data", "lockfile", "third-party", "origin-unknown"}
 
 
@@ -65,6 +71,9 @@ def load_allowlist(path: Path) -> list[tuple[str, re.Pattern[str], str]]:
         parts = [p.strip() for p in line.split("|", 2)]
         if len(parts) != 3 or not all(parts) or parts[0] not in CATEGORIES:
             raise SystemExit(f"{path}:{number}: expected `category | pattern | reason`, category one of {sorted(CATEGORIES)}")
+        first = parts[1].split("/", 1)[0]
+        if "/" in parts[1] and "*" in first or parts[1] in ("*", "**"):
+            raise SystemExit(f"{path}:{number}: pattern `{parts[1]}` must start with a literal folder name, not a wildcard")
         rules.append((parts[0], glob_to_regex(parts[1]), parts[1]))
     return rules
 
@@ -72,7 +81,11 @@ def load_allowlist(path: Path) -> list[tuple[str, re.Pattern[str], str]]:
 def has_inline_header(path: Path) -> bool:
     with path.open("rb") as handle:
         head = b"".join(handle.readline() for _ in range(HEADER_LINES))
-    return b"SPDX-License-Identifier" in head
+    return STATES_LICENSE.search(head) is not None
+
+
+def has_sidecar(root: Path, path: str, tracked: set[str]) -> bool:
+    return path + ".license" in tracked and STATES_LICENSE.search((root / (path + ".license")).read_bytes()) is not None
 
 
 def main(argv: list[str]) -> int:
@@ -85,6 +98,10 @@ def main(argv: list[str]) -> int:
     rules = load_allowlist(args.allowlist or root / "scripts" / "license-header-allowlist.txt")
     files = tracked_files(root)
     tracked = set(files)
+    for category, regex, pattern in rules:
+        hits = sum(1 for f in files if regex.match(f))
+        if hits > MAX_PATTERN_MATCHES:
+            raise SystemExit(f"allowlist pattern `{pattern}` matches {hits} tracked files (limit {MAX_PATTERN_MATCHES}); name a narrower path")
 
     classes: collections.Counter[str] = collections.Counter()
     folders: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
@@ -96,7 +113,7 @@ def main(argv: list[str]) -> int:
             klass = "sidecar-file"
         elif has_inline_header(root / path):
             klass = "inline"
-        elif path + ".license" in tracked:
+        elif has_sidecar(root, path, tracked):
             klass = "sidecar"
         elif not is_source(path):
             klass = "other-not-source"

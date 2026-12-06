@@ -62,4 +62,42 @@ def test_reuse_toml_does_not_excuse_a_source_file(tmp_path: Path) -> None:
 def test_bad_allowlist_line_is_rejected(tmp_path: Path) -> None:
     result = _run(_repo(tmp_path, "nonsense | x.ts | reason\n"))
     assert result.returncode != 0
+
+
+def test_identifier_without_a_value_does_not_count(tmp_path: Path) -> None:
+    repo = _repo(tmp_path)
+    (repo / "empty.go").write_text("// SPDX-License-Identifier:\npackage x\n", encoding="utf-8")
+    result = _run(repo)
+    assert result.returncode == 1 and "  empty.go" in result.stdout
+
+
+def test_empty_sidecar_does_not_count(tmp_path: Path) -> None:
+    repo = _repo(tmp_path)
+    (repo / "side.py").write_text("print(1)\n", encoding="utf-8")
+    (repo / "side.py.license").write_text("", encoding="utf-8")
+    assert _run(repo).returncode == 1
+
+
+def test_blanket_allowlist_patterns_are_refused(tmp_path: Path) -> None:
+    for pattern in ("**", "*", "*/**", "**/*.ts"):
+        sub = tmp_path / pattern.replace("*", "s").replace("/", "_")
+        sub.mkdir()
+        assert _run(_repo(sub, f"generated | {pattern} | hides everything\n")).returncode != 0, pattern
+
+
+def test_allowlist_pattern_matching_too_many_files_is_refused(tmp_path: Path) -> None:
+    repo = _repo(tmp_path, "generated | gen/** | too broad\n")
+    (repo / "gen").mkdir()
+    for number in range(101):
+        (repo / "gen" / f"f{number}.ts").write_text("export {};\n", encoding="utf-8")
+    result = _run(repo)
+    assert result.returncode != 0 and "limit" in (result.stderr + result.stdout)
+
+
+def test_xml_and_properties_files_are_source(tmp_path: Path) -> None:
+    repo = _repo(tmp_path)
+    (repo / "a.xml").write_text("<a/>\n", encoding="utf-8")
+    (repo / "b.properties").write_text("k=v\n", encoding="utf-8")
+    result = _run(repo)
+    assert result.returncode == 1 and "  a.xml" in result.stdout and "  b.properties" in result.stdout
 # REUSE-IgnoreEnd
