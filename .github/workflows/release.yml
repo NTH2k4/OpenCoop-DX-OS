@@ -127,7 +127,9 @@ jobs:
         run: bash scripts/package-release.sh "$VERSION" dist
 
       - name: Write software bill of materials (SPDX JSON)
-        run: bash scripts/sbom.sh dist
+        run: |
+          bash scripts/sbom.sh dist
+          (cd dist && sha256sum source.spdx.json >> SHA256SUMS)
 
       - name: Write release notes
         run: |

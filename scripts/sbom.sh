@@ -6,8 +6,8 @@
 # Usage: scripts/sbom.sh <output-dir> [image ...]
 #   <output-dir>/source.spdx.json        the tracked files at HEAD (git archive, so untracked files such as .env never enter)
 #   <output-dir>/<image-name>.spdx.json  one per image named on the command line (the image must be pullable or local)
-# Syft is downloaded once into $SYFT_CACHE (default ~/.cache/dxos-syft) and checked against the SHA-256 below, which comes
-# from the project's published syft_1.57.2_checksums.txt. A `syft` already on PATH is used only when it reports the same version.
+# Syft is downloaded into $SYFT_CACHE (default ~/.cache/dxos-syft) and checked against the SHA-256 below, which comes
+# from the project's published syft_1.57.2_checksums.txt, on every run. Only that verified binary is used.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,23 +25,23 @@ esac
 
 sha256_of() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
 
-if command -v syft >/dev/null 2>&1 && [[ "$(syft version 2>/dev/null | awk '/^Version:/ {print $2}')" == "$SYFT_VERSION" ]]; then
-  SYFT="$(command -v syft)"
-else
-  CACHE="${SYFT_CACHE:-$HOME/.cache/dxos-syft}/$SYFT_VERSION"
-  SYFT="$CACHE/syft"
-  if [[ ! -x "$SYFT" ]]; then
-    mkdir -p "$CACHE"
-    tarball="$CACHE/syft.tar.gz"
-    curl -fsSL -o "$tarball" "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_${SYFT_OS_ARCH}.tar.gz"
-    if [[ "$(sha256_of "$tarball")" != "$SYFT_SHA256" ]]; then
-      echo "sbom.sh: Syft ${SYFT_VERSION} archive does not match the pinned SHA-256" >&2
-      rm -f "$tarball"
-      exit 1
-    fi
-    tar -xzf "$tarball" -C "$CACHE" syft
+# Always the archive downloaded from the release and checked against the pinned hash (a `syft` on PATH is not trusted).
+# The cached archive is re-hashed on every run, then unpacked fresh.
+CACHE="${SYFT_CACHE:-$HOME/.cache/dxos-syft}/$SYFT_VERSION"
+tarball="$CACHE/syft.tar.gz"
+mkdir -p "$CACHE"
+if [[ ! -f "$tarball" ]] || [[ "$(sha256_of "$tarball")" != "$SYFT_SHA256" ]]; then
+  rm -f "$tarball"
+  curl -fsSL -o "$tarball" "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_${SYFT_OS_ARCH}.tar.gz"
+  if [[ "$(sha256_of "$tarball")" != "$SYFT_SHA256" ]]; then
+    echo "sbom.sh: Syft ${SYFT_VERSION} archive does not match the pinned SHA-256" >&2
+    rm -f "$tarball"
+    exit 1
   fi
 fi
+rm -f "$CACHE/syft"
+tar -xzf "$tarball" -C "$CACHE" syft
+SYFT="$CACHE/syft"
 
 mkdir -p "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"
