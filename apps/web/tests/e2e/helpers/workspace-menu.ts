@@ -72,7 +72,9 @@ async function tileAction(page: Page, tile: Locator, ...actions: RegExp[]): Prom
  */
 async function closeShellWindowOf(page: Page, title: string): Promise<void> {
   const dialog = await openLauncher(page)
-  await dialog.getByRole('searchbox', { name: GRID_SEARCH }).fill(title)
+  const search = dialog.getByRole('searchbox', { name: GRID_SEARCH })
+  await search.fill(title)
+  await expect(search).toHaveValue(title)
   const tile = dialog.getByRole('button', { name: title, exact: true })
   const menu = page.getByRole('menu')
   const close = menu.getByRole('menuitem', { name: /^Đóng cửa sổ$/ })
@@ -84,6 +86,8 @@ async function closeShellWindowOf(page: Page, title: string): Promise<void> {
   await expect(close).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
+  // The shell gives the focus back to the tile on the next animation frame (dismissAppMenu); a fill of the search box before that loses its key press.
+  await expect(tile).toBeFocused()
 }
 
 type EntryOptions = { href?: string; app?: string; exact?: boolean }
@@ -105,13 +109,17 @@ export async function menuEntry(page: Page, label: string | undefined, opts: Ent
   const links = (dialog: Locator) => (label ? dialog.locator(link).filter({ hasText: label }) : dialog.locator(link))
   let dialog = await openLauncher(page)
   await expect(dialog.locator(TILE).first()).toBeVisible() // the menu is rendered: an empty result below is a real absence
-  await dialog.getByRole('searchbox', { name: GRID_SEARCH }).fill(query)
+  const search = dialog.getByRole('searchbox', { name: GRID_SEARCH })
+  await search.fill(query)
+  await expect(search).toHaveValue(query)
   const titles = await dialog.locator(TILE).evaluateAll(tiles => tiles.map(tile => tile.getAttribute('aria-label') ?? ''))
   const single: string[] = []
   const trail: string[] = [`tiles for "${query}": ${JSON.stringify(titles)}`]
   for (const title of titles) {
     dialog = await openLauncher(page)
-    await dialog.getByRole('searchbox', { name: GRID_SEARCH }).fill(query)
+    const searchBox = dialog.getByRole('searchbox', { name: GRID_SEARCH })
+    await searchBox.fill(query)
+    await expect(searchBox).toHaveValue(query)
     await tileAction(page, dialog.getByRole('button', { name: title, exact: true }), /^Chức năng$/, /^(Mở|Hiện cửa sổ)$/)
     const back = dialog.getByRole('button', { name: 'Tất cả ứng dụng' })
     // Either the pages of the app are listed, or the app opened its only page in a window and the launcher closed.
