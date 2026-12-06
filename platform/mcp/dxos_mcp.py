@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VERSION = "2.1.0"
+VERSION = "2.1.1"
 PROTOCOL_VERSION = "2025-06-18"
 CLIENT_ID = "dxos-mcp"
 DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"

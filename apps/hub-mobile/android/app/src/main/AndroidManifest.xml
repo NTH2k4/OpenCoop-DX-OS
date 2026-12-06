@@ -1,3 +1,6 @@
+<!-- SPDX-License-Identifier: BSD-3-Clause -->
+<!-- SPDX-FileCopyrightText: 2014 The Flutter Authors -->
+<!-- SPDX-FileCopyrightText: 2026 OpenTea Developers -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Network for HttpHubRepository (the core through the gateway). The sample repository needs none. -->
     <uses-permission android:name="android.permission.INTERNET"/>

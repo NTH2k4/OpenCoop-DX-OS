@@ -137,8 +137,8 @@ make platform-up && make web-up
 make demo-base-seed && make demo-seed && make demo-seed-shrimp && make demo-seed-lychee && make demo-seed-rice
 ./dxos demo accounts
 
-# 3. Or run prebuilt release images (v2.1.0)
-make demo-up OPENTEA_VERSION=2.1.0
+# 3. Or run prebuilt release images (v2.1.1)
+make demo-up OPENTEA_VERSION=2.1.1
 
 # 4. Run headless Core only (no web UI)
 make up-headless
@@ -149,7 +149,7 @@ make up-headless
 # one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see the [2.0.0] section of CHANGELOG.md.
 ```
 
-The main system (Core, web, mini-apps and the `dxos` tool) builds with open-source tools only (Docker, GNU Make, Node.js, Python, Go) on Linux, macOS or Windows (WSL 2). Three companion parts are optional and are not needed to build or run it: the desktop apps `apps/staff-desktop` and `apps/tea-iot` use WPF and build only on Windows, with the open-source .NET SDK; the iOS build of `apps/hub-mobile` needs Apple's Xcode, while its Android build and `apps/staff-mobile` use Flutter, Gradle and the Android SDK.
+**Product scope.** The product is the main system: Core, web, mini-apps and the `dxos` tool. It builds with open-source tools only (Docker, GNU Make, Node.js, Python, Go) on Linux, macOS or Windows (WSL 2); the deployment package and the ten images of a release hold the main system only (the source package is the whole repository). The four apps under `apps/` are optional companions: they are not in the deployment package and are not needed to build or run the main system. `apps/staff-desktop` and `apps/tea-iot` use WPF, build with the open-source .NET SDK and run on Windows only; `apps/hub-mobile` and `apps/staff-mobile` are Android apps built with Flutter, Gradle and the Android SDK. The repository tracks no Xcode project and no binary of a build tool (no `ios/` folder, no `gradle-wrapper.jar`).
 
 Do not run a bare `docker compose up`: it has no migration and loads no mini-app routes. Step-by-step setup: [docs/dev-setup.md](./docs/dev-setup.md) (Vietnamese).
 

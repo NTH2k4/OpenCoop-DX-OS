@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 -->
 # Về Xứ Chè — app di động gian hàng HTX (`hub-mobile`)
 
-Một app Flutter (Dart) cho Android và iOS, nhiều vai trong một mã nguồn. Đây là **khung sườn (skeleton) mốc M3** theo
+Một app Flutter (Dart) cho Android (kèm bản web dùng thử), nhiều vai trong một mã nguồn. Thư mục `ios/` không nằm trong kho (xem "Bản iOS" bên dưới). Đây là **khung sườn (skeleton) mốc M3** theo
 `docs/specs/2026-11-16-multirole-app-direction.md` (nhánh `docs/37-multirole-app-direction`) và
 `docs/specs/2026-11-15-htx-storefront-app-direction.md` (nhánh `docs/htx-storefront-direction`). Hai tài liệu đó là nguồn
 sự thật; chỗ khác nhau thì bản 2026-11-16 thắng.
@@ -79,8 +79,7 @@ Cần Flutter 3.41.7 (Dart 3.11.5). Một lệnh, từ thư mục này:
 ./tool/build.sh check    # chỉ analyze và test (không cần Android SDK)
 ```
 
-APK nằm ở `build/app/outputs/flutter-apk/app-release.apk`. Dựng APK cần Android SDK và JDK; dựng iOS
-(`flutter build ios`) bắt buộc trên Mac có Xcode. Chạy thử khi phát triển:
+APK nằm ở `build/app/outputs/flutter-apk/app-release.apk`. Dựng APK cần Android SDK và JDK. Chạy thử khi phát triển:
 
 ```bash
 flutter pub get && flutter run
@@ -229,7 +228,11 @@ Cách app xử lý đăng nhập (`lib/data/keycloak_auth_service.dart`):
   `manager` > `officer` > `farmer`. Người dùng không có vai nào trong số đó chỉ được vào nếu token ghi rõ vai `customer`; ngược lại bị từ chối (và không lưu gì). Vai `guide` (nhân viên dẫn tour) được nhận; vai `operator` cũ không còn.
 - Access và refresh token chỉ nằm trong `flutter_secure_storage` (Android Keystore / iOS Keychain) và bộ nhớ, không ở `shared_preferences`, không vào nhật ký hay thông báo lỗi.
 - Token được làm mới trước khi hết hạn (còn dưới 60 giây) và một lần sau mỗi 401. Refresh token bị từ chối (`invalid_grant`) thì xoá token, đăng xuất và về màn hình đầu; lỗi mạng thì giữ phiên.
-- Android: `manifestPlaceholders["appAuthRedirectScheme"] = "vn.opentea.hubmobile"` trong `android/app/build.gradle.kts`. iOS: scheme `vn.opentea.hubmobile` trong `ios/Runner/Info.plist`.
+- Android: `manifestPlaceholders["appAuthRedirectScheme"] = "vn.opentea.hubmobile"` trong `android/app/build.gradle.kts`.
+
+### Bản iOS
+
+Kho không theo dõi thư mục `ios/`: bản iOS chưa từng được dựng hay chạy thử, và dựng nó cần Xcode (công cụ nguồn đóng, chỉ có trên macOS). Ai muốn dựng thì tạo lại bằng `flutter create --platforms ios .` trong thư mục này, rồi thêm vào `ios/Runner/Info.plist` scheme chuyển hướng `vn.opentea.hubmobile` (`CFBundleURLTypes`) và các dòng mô tả quyền máy ảnh, thư viện ảnh mà `image_picker` và `camera` yêu cầu. Bản cuối cùng của thư mục này nằm ở thẻ `v2.1.0`. Người dùng iPhone dùng bản web (mini-app `hub-mobile` hướng dẫn thêm vào màn hình chính).
 
 Chưa gộp #41/#43 thì chế độ dùng thử (`HUB_USE_MOCK=true`, mặc định) và `HUB_DEV_TOKEN` ở bản debug vẫn chạy như cũ.
 

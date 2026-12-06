@@ -33,6 +33,14 @@ phông, tệp khoá và tệp nhị phân cũng không (chúng nằm dưới `RE
 hoặc nằm trong danh sách cho phép kèm loại và lý do; kiểm tra từ chối mọi mẫu có ký tự đại diện ở đoạn đường dẫn đầu tiên (kể cả `*`, `**`, `*.ts`, `**.xml`) và mẫu khớp quá 100 tệp tracked. Một dòng
 mã định danh SPDX để trống, hay một tệp `.license` rỗng, không được tính.
 
+**Cập nhật ngày 2026-12-07, nhánh bản 2.1.1.** Các bảng ở mục 2, 3 và 4 mô tả cây đến bản 2.1.0. Trên nhánh bản 2.1.1 có năm điều khác, đo lại bằng cùng các lệnh của mục 1:
+
+- Thư mục `apps/hub-mobile/ios` (41 tệp của khuôn `flutter create`, gồm `Runner-Bridging-Header.h` và tệp `.license` của nó, `project.pbxproj`, `Info.plist`, các biểu tượng) không còn được theo dõi. Mọi dòng bên dưới nhắc tới tệp trong `ios/` nói về cây cũ.
+- `apps/staff-mobile/gradle/wrapper/gradle-wrapper.jar`, `gradlew` và `gradlew.bat` không còn được theo dõi; `gradle-wrapper.properties` mang dòng `Apache-2.0` trong tệp, chú thích `REUSE.toml` của nhóm này đã bỏ.
+- Chín tệp khuôn Android của `apps/hub-mobile` (`gradle.properties`, ba `AndroidManifest.xml`, hai `launch_background.xml`, hai `styles.xml`, `gradle/wrapper/gradle-wrapper.properties`) mang dòng `BSD-3-Clause` và thông báo `2014 The Flutter Authors` trong tệp (hai tệp dự án đã sửa có thêm `2026 OpenTea Developers`). Khuôn Flutter còn 18 tệp: 16 có thông báo trong tệp, `android/.gitignore` và `.metadata` qua `REUSE.toml`.
+- Năm biểu tượng `android/app/src/main/res/mipmap-*/ic_launcher.png` là dấu hiệu của dự án (thu nhỏ từ `apps/web/public/icon-512x512.png`), không còn là logo Flutter của khuôn; chú thích BSD-3-Clause riêng của chúng trong `REUSE.toml` đã bỏ, chúng thuộc nhãn mặc định MIT của dự án.
+- Số đo: 5171 tệp theo dõi = 4731 có dòng SPDX trong tệp + 16 có tệp `.license` đi kèm + 16 tệp `.license` + 2 trong danh sách cho phép (`apps/web/next-env.d.ts`, `apps/web/prisma/migrations/migration_lock.toml`, đều do công cụ ghi lại) + 406 tệp không phải nguồn; `reuse lint` báo `5139 / 5139`.
+
 ## 2. Phân loại tệp theo thư mục cấp cao nhất
 
 Lớp: (a) có `SPDX-License-Identifier` ngay trong tệp; (b) nguồn có tệp `.license` đi kèm; (c) không nguồn, không có (a) hay (b), chỉ nằm
@@ -94,7 +102,7 @@ Tệp `.bak`/`-v2` không được tạo. Tệp tiêu đề cũ ở 3 tệp side
 | Be Vietnam Pro (5 thư mục, mục 7; thư mục thứ năm là `miniapps/dragon-fruit/static/fonts`) | The Be Vietnam Pro Project Authors, 2021 | OFL-1.1 | `REUSE.toml:43-47` |
 | `piper-voices/vi_VN-vais1000-medium.onnx.json` | Rhasspy contributors; tác giả kho VAIS-1000 | CC-BY-4.0 | `REUSE.toml:36-40`; thẻ mô hình https://huggingface.co/rhasspy/piper-voices/raw/main/vi/vi_VN/vais1000/medium/MODEL_CARD (đọc ngày 2026-12-06) ghi `License: https://creativecommons.org/licenses/by/4.0/` |
 | `ai-models/class_names.txt` | CuongKenn và ICTU-OpenAgri Contributors | MIT | `REUSE.toml:29-33`, `ai-models/ATTRIBUTION.md:23-27`; `LICENSE` của kho gốc (https://raw.githubusercontent.com/CuongKenn/ICTU-OpenAgri/main/LICENSE, đọc ngày 2026-12-06) ghi `MIT License` và `Copyright (c) 2025 CuongKenn and ICTU-OpenAgri Contributors` |
-| `platform/demo/reference/*/weather.csv` (3 tệp) | Open-Meteo.com | CC-BY-4.0 | `REUSE.toml:58-62`; ghi công trong `SOURCES.md` từng thư mục |
+| `platform/demo/reference/*/weather.csv` (3 tệp) | Open-Meteo.com | CC-BY-4.0 | `REUSE.toml:51-55`; ghi công trong `SOURCES.md` từng thư mục |
 | `apps/staff-desktop`, `apps/staff-mobile`, `apps/tea-iot` (tệp có `SPDX-FileCopyrightText: 2026 Vu Dinh Dat`) | Vu Dinh Dat | MIT | `apps/*/LICENSE:3`; tiêu đề trong tệp, ví dụ `apps/staff-desktop/src/TeaStaff.Core/Domain/Enums.cs:2`. Khác chủ bản quyền với `LICENSE` gốc (`OpenTea Developers`) nhưng cùng MIT |
 
 Mã định danh SPDX ngoài `MIT` trong tiêu đề tệp: `Apache-2.0` ở hai tệp `gradlew`/`gradlew.bat`, và `BSD-3-Clause` ở 8 tệp của `apps/hub-mobile` (4 chỉ Flutter Authors: `AppDelegate.swift`, `SceneDelegate.swift`, `RunnerTests.swift`, `android/build.gradle.kts`; 4 thêm OpenTea Developers: `MainActivity.kt`, `settings.gradle.kts`, `app/build.gradle.kts`, `analysis_options.yaml`). Số 8 đếm bằng lệnh: tìm các tệp theo dõi có dòng `BSD-3-Clause` ở đầu tệp, trừ các tệp `.license`. Quét bằng một đoạn Python đọc 3000 byte đầu mỗi tệp theo dõi.

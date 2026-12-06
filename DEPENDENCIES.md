@@ -385,7 +385,7 @@ The project's own code is under the **MIT License**. What it depends on falls in
 4. **Web services called at run time.** No code of theirs is distributed with the project; each has its own terms of use. They are
    listed under "External services" below and under "Agent external providers" above.
 
-Third-party files kept in the repository (fonts, the Gradle wrapper, Flutter template files, a voice configuration) and their
+Third-party files kept in the repository (fonts, Flutter template files, a voice configuration) and their
 licences are listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and annotated in `REUSE.toml`.
 
 ---
@@ -430,7 +430,7 @@ None of these is needed to build or start the stack. No client library of theirs
 | [kotlinx.serialization JSON](https://github.com/Kotlin/kotlinx.serialization) | 1.12.0 | Apache-2.0 | JSON models |
 | AndroidX ExifInterface | 1.4.2 | Apache-2.0 | Upright evidence photos |
 | Android Gradle Plugin / Kotlin (build) | 9.5.1 / 2.4.21 | Apache-2.0 | Build toolchain |
-| Gradle (build) | `gradle-wrapper.jar` is the official wrapper of Gradle 8.14 (SHA-256 `7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172`, checked in CI against Gradle's published value); the distribution it downloads is 9.9.0 (`gradle-wrapper.properties`) | Apache-2.0 | Build tool; see THIRD_PARTY_NOTICES.md section 2 |
+| Gradle (build) | 9.9.0 (`gradle-wrapper.properties`); installed by the person who builds, no Gradle binary is tracked | Apache-2.0 | Build tool; see THIRD_PARTY_NOTICES.md section 2 |
 | [Robolectric](https://github.com/robolectric/robolectric) (test) | 4.17 | MIT | JVM UI tests |
 | JUnit 4 (test) | 4.13.2 | EPL-1.0 | Unit tests |
 
