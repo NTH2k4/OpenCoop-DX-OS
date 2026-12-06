@@ -4,6 +4,14 @@ This document lists all third-party libraries and services used in the project,
 along with their licenses, to ensure full transparency and license compliance.
 
 > **Project License:** MIT License
+>
+> Everything else the repository carries (binaries, images, fonts, generated and template files) and what is deliberately not bundled:
+> [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). `scripts/check-dependencies-doc.py` (run in CI) fails when a direct dependency of
+> a manifest is not named in the first (package) cell of a table row below. It reads `package.json`, every `*requirements*.txt`
+> (including `platform/builder/allowed-requirements.txt`), `pyproject.toml`, `go.mod`, `pubspec.yaml` and `*.csproj`; it does
+> **not** read `apps/staff-mobile/gradle/libs.versions.toml`, the Dockerfiles, the compose files or apt packages, which are kept by
+> hand. It searches the whole catalogue, not one project's section, so a package listed for one project satisfies another
+> project's manifest: keep each project's table complete when you add a dependency.
 
 ---
 
@@ -16,7 +24,7 @@ along with their licenses, to ensure full transparency and license compliance.
 | [next](https://github.com/vercel/next.js) | 14.2.5 | MIT | React framework for full-stack web |
 | [react](https://github.com/facebook/react) | ^18 | MIT | UI component library |
 | [react-dom](https://github.com/facebook/react) | ^18 | MIT | React DOM renderer |
-| [next-auth](https://github.com/nextauthjs/next-auth) | 5.0.0-beta.32 | ISC | Authentication (Keycloak OIDC) |
+| [next-auth](https://github.com/nextauthjs/next-auth) | ^5.0.0-beta.32 | ISC | Authentication (Keycloak OIDC) |
 | [@prisma/client](https://github.com/prisma/prisma) | ^5.18.0 | Apache-2.0 | Database ORM client |
 | [zod](https://github.com/colinhacks/zod) | ^3.23.8 | MIT | Schema validation |
 | [leaflet](https://github.com/Leaflet/Leaflet) | ^1.9.4 | BSD-2-Clause | Interactive GIS maps |
@@ -67,6 +75,17 @@ along with their licenses, to ensure full transparency and license compliance.
 | [tsconfig-paths](https://github.com/dividab/tsconfig-paths) | 3.15.0 | MIT | Resolves the `@/` path alias when `npm run demo-seed` runs the app code under ts-node |
 | [identity-obj-proxy](https://github.com/keyz/identity-obj-proxy) | ^3.0.0 | MIT | CSS module mocking for tests |
 | [tw-animate-css](https://github.com/tailwindlabs/tailwindcss) | ^1.4.0 | MIT | Tailwind animation utilities |
+| [@types/node, @types/react, @types/react-dom, @types/jest, @types/leaflet, @types/minio, @types/qrcode](https://github.com/DefinitelyTyped/DefinitelyTyped) | ^20, ^18, ^18, ^30.0.0, ^1.9.14, ^7.1.0, ^1.5.6 | MIT | TypeScript type declarations only (no run-time code) |
+
+Transitive npm packages named on purpose (all locked in `apps/web/package-lock.json`; licences from the package's own LICENSE file, because the registry entry has no `license` field for the first two):
+
+| Package | Version | License | How it enters the build |
+|---------|---------|---------|-------------------------|
+| [busboy](https://github.com/mscdex/busboy) | 1.6.0 | MIT | Dependency of `next` 14.2.5; not a direct dependency |
+| [streamsearch](https://github.com/mscdex/streamsearch) | 1.1.0 | MIT | Dependency of `busboy` |
+| [splaytree-ts](https://github.com/SBanksX/splaytree-ts) | 1.0.2 | BSD-3-Clause | Dependency of `polyclip-ts` 0.16.8, which is a dependency of `@geoman-io/leaflet-geoman-free`; the registry entry misspells the licence as "BDS-3-Clause", the LICENSE file is BSD 3-Clause |
+
+The same names and licences of every other transitive package are in the lock file; `THIRD_PARTY_NOTICES.md` explains what is carried in the repository besides these packages.
 
 ---
 
@@ -113,8 +132,11 @@ ImageNet weights it downloads are credited in `ai-models/ATTRIBUTION.md`.
 | n8n | `n8nio/n8n:2.47.2` | Sustainable Use License* | Workflow automation |
 | SeaweedFS | `chrislusf/seaweedfs:4.50` | Apache-2.0 | S3-compatible object storage (replaces MinIO); started with `-volume.max=100` so more than one bucket fits |
 | ClamAV | `clamav/clamav-debian:1.4.6` | GPL-2.0 | Antivirus daemon (network service, not linked) |
-| Python | `python:3.12.15-slim-bookworm` | PSF | Base image of `dxos-scanner`, `dxos-dataops`, `dxos-cli`, `dxos-zalo` (its stub `dxos-zalo-stub` runs from the same image) and the mini-apps `hello`, `tea-tour`, `leaf-purchase`, `tea-shop`, `farm-supply`, `custom-books`, `htx-dashboard` and `tea-cupping`, and of `ai-models/tea` training (not a Compose service) |
+| Python | `python:3.12.15-slim-bookworm` | PSF | Base image of `dxos-scanner`, `dxos-dataops`, `dxos-cli`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (its stub `dxos-zalo-stub` runs from the same image) and the mini-apps `hello`, `hub-mobile`, `tea-tour`, `leaf-purchase`, `tea-shop`, `farm-supply`, `custom-books`, `htx-dashboard`, `tea-cupping`, `ocop-dossier` and `workshop-hygiene`, and of `ai-models/tea` training (not a Compose service) |
 | Node.js | `node:22.22-alpine3.24` | MIT | Base image of the sample mini-app `hello-node` (standard library only, no npm package) |
+| Node.js (web) | `node:20-alpine` (`apps/web/Dockerfile`, build and run stages), `node:20.19.5-bookworm` (`apps/web/prisma/Dockerfile`, migrations) | MIT | Base images of `dxos-web` and the schema migration job |
+| Python (disease API) | `python:3.11-slim` (`apps/disease-api/Dockerfile`) | PSF-2.0 | Base image of the disease detection API |
+| Go and `scratch` | `golang:1.27-alpine` (build stage), `scratch` (final stage) | BSD-3-Clause | Build image of the Go plugins and `platform/outbox`; the final images hold one static binary and no operating system files |
 | Mosquitto | `eclipse-mosquitto:2.1.2-alpine` | EPL-2.0 | MQTT broker (network service, not linked) |
 | Ollama | `ollama/ollama:0.40.15` | MIT | Local LLM runtime (network service, no host port) |
 | qwen2.5:0.5b | pulled by `ollama-init`, pinned by digest ID | Apache-2.0 | Default in-house LLM (model weights, not bundled in any image) |
@@ -285,6 +307,17 @@ Go 1.27, built into a `FROM scratch` image like `shrimp-farm`. One direct depend
 |---------|---------|---------|---------|
 | [jackc/pgx](https://github.com/jackc/pgx) | v5.13.0 | MIT | PostgreSQL driver and pool for the plugin's own schema; the same pin as `shrimp-farm` and `dragon-fruit` |
 
+### Go plugins and services (`miniapps/{coop-finance,coop-ledger,dragon-fruit,lychee-orchard,org-erp,org-hrm,rice-coop,shrimp-farm}`, `platform/outbox`)
+
+Go 1.27, each module built in `golang:1.27-alpine` (BSD-3-Clause) into a `FROM scratch` image with `go build`; `go.sum` of each module pins the hash of every module (`go mod download` in the Dockerfile). `org-hrm` (people and departments) and `org-erp` (organisation assets) are mini-app plugins like the others; `coop-finance`, `coop-ledger` and `platform/outbox` use the same single driver. Direct dependencies, and how each enters:
+
+| Package | Version | License | Purpose |
+|---------|---------|---------|---------|
+| [jackc/pgx](https://github.com/jackc/pgx) | v5.13.0 | MIT | PostgreSQL driver and pool; direct in every module above |
+| [rsc.io/qr](https://pkg.go.dev/rsc.io/qr) | v0.2.0 | BSD-3-Clause | QR code encoder (Go authors' library, pure Go); direct in `dragon-fruit` and `shrimp-farm` (imported from `qr.go`) and in `org-erp` (imported from `server.go`, public QR labels of an asset) |
+
+Indirect packages (the same in all nine modules, versions in `go.mod`, hashes in `go.sum`; licences read from each module's LICENSE file in the official module proxy): `jackc/pgpassfile` v1.0.0 (MIT), `jackc/pgservicefile` (MIT), `jackc/puddle/v2` v2.2.3 (MIT), `golang.org/x/sync` v0.22.0 (BSD-3-Clause), `golang.org/x/text` v0.41.0 (BSD-3-Clause).
+
 > **\* n8n License Note:** n8n uses the Sustainable Use License (fair-code, source-available,
 > not OSI-approved). DX-AgriMarket does NOT import, link, or bundle n8n source code.
 > Communication is exclusively via HTTP API. n8n is an optional, replaceable component.
@@ -343,7 +376,10 @@ affect the project's MIT licensing.
 | [SQLitePCLRaw.lib.e_sqlite3](https://github.com/ericsink/SQLitePCL.raw) | 3.53.3 | Apache-2.0 | Native SQLite build |
 | [Npgsql.EntityFrameworkCore.PostgreSQL](https://github.com/npgsql/efcore.pg) | 10.0.3 | PostgreSQL | Storage in the core schema `app_staff_work` |
 | Microsoft.AspNetCore.App (shared framework) | 10.0 | MIT | REST API for the mobile app |
-| xunit / xunit.runner.visualstudio (test) | 2.9.3 / 3.1.4 | Apache-2.0 | Unit tests |
+| xunit (test) | 2.9.3 | Apache-2.0 | Unit tests |
+| xunit.runner.visualstudio (test) | 3.1.4 | Apache-2.0 | Test runner for Visual Studio and `dotnet test` |
+| Microsoft.NET.Test.Sdk (test) | 17.14.1 | MIT | Test host |
+| coverlet.collector (test) | 6.0.4 | MIT | Code coverage collector |
 
 ## Staff Mobile App (`apps/staff-mobile`)
 
@@ -353,7 +389,8 @@ affect the project's MIT licensing.
 | Jetpack Compose BOM (ui, material3, icons-extended) | 2026.09.00 | Apache-2.0 | UI toolkit |
 | [kotlinx.serialization JSON](https://github.com/Kotlin/kotlinx.serialization) | 1.12.0 | Apache-2.0 | JSON models |
 | AndroidX ExifInterface | 1.4.2 | Apache-2.0 | Upright evidence photos |
-| Android Gradle Plugin / Kotlin / Gradle wrapper (build) | 9.5.1 / 2.4.21 / 9.9.0 | Apache-2.0 | Build toolchain |
+| Android Gradle Plugin / Kotlin (build) | 9.5.1 / 2.4.21 | Apache-2.0 | Build toolchain |
+| Gradle (build) | `gradle-wrapper.jar` is the official wrapper of Gradle 8.14 (SHA-256 `7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172`, checked in CI against Gradle's published value); the distribution it downloads is 9.9.0 (`gradle-wrapper.properties`) | Apache-2.0 | Build tool; see THIRD_PARTY_NOTICES.md section 2 |
 | [Robolectric](https://github.com/robolectric/robolectric) (test) | 4.17 | MIT | JVM UI tests |
 | JUnit 4 (test) | 4.13.2 | EPL-1.0 | Unit tests |
 
@@ -363,7 +400,10 @@ affect the project's MIT licensing.
 |---------|---------|---------|---------|
 | [MQTTnet](https://github.com/dotnet/MQTTnet) | 4.3.7.1207 | MIT | MQTT client publishing to the core broker |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | 8.4.2 | MIT | MVVM base classes |
-| xUnit, Microsoft.NET.Test.Sdk, coverlet (test) | 2.9.3 / 17.14.1 / 6.0.4 | Apache-2.0 / MIT / MIT | Unit tests |
+| xunit (test) | 2.9.3 | Apache-2.0 | Unit tests |
+| xunit.runner.visualstudio (test) | 3.1.4 | Apache-2.0 | Test runner |
+| Microsoft.NET.Test.Sdk (test) | 17.14.1 | MIT | Test host |
+| coverlet.collector (test) | 6.0.4 | MIT | Code coverage collector |
 
 Full lists with notes: `apps/staff-desktop/DEPENDENCIES.md` and `apps/staff-mobile/DEPENDENCIES.md`.
 ## CI checks (`.github/workflows/ci.yml`, job "REUSE & Secret Scan")
