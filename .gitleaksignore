@@ -2,8 +2,10 @@
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 # Findings already in history, reviewed on 2026-11-29: test fixtures (fake keys the secret gate must catch), smoke placeholders,
 # CI dummy values and hashes in vendored BMAD docs. No live secret. A new finding fails CI until a person reviews it.
-1ddfe570b8d0f104d0820dcffae97831065dbd47:platform/builder/tests/test_gates.py:aws-access-token:148
-2fa6660b1ed0dffaf1de7dbec029dfb26634c908:platform/cli/tests/test_dxos_script.py:generic-api-key:189
+# 2026-12-06: fifteen entries carry a new commit id. The history was replaced that day (commit messages only), which changed
+# commit ids; each entry names the same file, rule and line as before. No entry was added or removed.
+769bb0cb2657ca314d9439f17b8a559e5f89a290:platform/builder/tests/test_gates.py:aws-access-token:148
+fbe3cfe4b82c37b69a7b5315528d0f17dfb8b43d:platform/cli/tests/test_dxos_script.py:generic-api-key:189
 3a639e96283616f55f9cd1f311eeb57f10d2c764:.agent/skills/bmad-tea/resources/knowledge/api-testing-patterns.md:generic-api-key:681
 3a639e96283616f55f9cd1f311eeb57f10d2c764:.agent/skills/bmad-testarch-atdd/resources/knowledge/api-testing-patterns.md:generic-api-key:681
 3a639e96283616f55f9cd1f311eeb57f10d2c764:.agent/skills/bmad-testarch-automate/resources/knowledge/api-testing-patterns.md:generic-api-key:681
@@ -70,16 +72,16 @@
 3a639e96283616f55f9cd1f311eeb57f10d2c764:_bmad/tea/workflows/testarch/bmad-testarch-test-design/resources/knowledge/api-testing-patterns.md:generic-api-key:681
 3a639e96283616f55f9cd1f311eeb57f10d2c764:_bmad/tea/workflows/testarch/bmad-testarch-test-review/resources/knowledge/api-testing-patterns.md:generic-api-key:681
 3a639e96283616f55f9cd1f311eeb57f10d2c764:_bmad/tea/workflows/testarch/bmad-testarch-trace/resources/knowledge/api-testing-patterns.md:generic-api-key:681
-413570c37051a7d1870328ab6194d3924fe0c3cf:platform/tests/smoke-platform.sh:generic-api-key:215
-63837d3e8502255ed06277fd689abaaff3f8603f:apps/web/__tests__/app/session-cookie-size.test.ts:generic-api-key:25
-6ae40191946b90b10d46d157e322e5f734d2b6d5:apps/web/scratch_fix_id.js:generic-api-key:7
-76f0ac688dd9408cdc1524768e5c145cabe90534:platform/tests/smoke-zalo.sh:generic-api-key:68
-931f29961df300cba1ff811a411777479ca56abc:apps/web/src/__tests__/application/useCases/export-qr-usecase.test.ts:generic-api-key:63
-93a2fbfc92ff28c5a5bc232a1c9da4e07a04a222:apps/hub-mobile/test/data/core/hub_api_write_test.dart:generic-api-key:27
-a1f6fe966dca0e1afa56a03c08c955c7eb68a668:apps/web/src/__tests__/domain/telegram/callback-data-v2.test.ts:generic-api-key:18
-a1f6fe966dca0e1afa56a03c08c955c7eb68a668:apps/web/src/__tests__/domain/telegram/callback-data-v2.test.ts:generic-api-key:40
-b299ba63e4dc70a383b80f544b6311cf10e951b9:apps/web/src/__tests__/application/useCases/export-qr-usecase.test.ts:generic-api-key:17
-bae4e803eabaf2f6287d825b3ab2804fb3657dca:apps/hub-mobile/test/data/core/diagnosis_http_test.dart:generic-api-key:18
-c93fc3df8347baaec288f74d5ca0d47d38f36fe6:apps/hub-mobile/lib/data/local_store.dart:generic-api-key:24
-d667f45ea482441a0352f81a9208baa21e74e6f6:.github/workflows/ci.yml:generic-api-key:138
-fa4414548b472be4c64d449db687c1a1ad886c96:apps/web/scratch_fix_id.js:generic-api-key:7
+47a312aae6048d0031105c11dffe359a3274f47e:platform/tests/smoke-platform.sh:generic-api-key:215
+6d6cbf6ca2325461125a6b27b73f6d8825ec70e0:apps/web/__tests__/app/session-cookie-size.test.ts:generic-api-key:25
+25a752bfdbf90822aee5e2ddc315837419c8f624:apps/web/scratch_fix_id.js:generic-api-key:7
+bf61d4b5cbff6c47f359295797beab97715a2181:platform/tests/smoke-zalo.sh:generic-api-key:68
+a8a4f83d0a61b89d859af317084907c760460b50:apps/web/src/__tests__/application/useCases/export-qr-usecase.test.ts:generic-api-key:63
+419898b8ba0d94ea87fc229fe5929894b2adb040:apps/hub-mobile/test/data/core/hub_api_write_test.dart:generic-api-key:27
+547c50ddb221e66536e4e37c44bdc2f48ca804eb:apps/web/src/__tests__/domain/telegram/callback-data-v2.test.ts:generic-api-key:18
+547c50ddb221e66536e4e37c44bdc2f48ca804eb:apps/web/src/__tests__/domain/telegram/callback-data-v2.test.ts:generic-api-key:40
+ede202090007694890cb84e5e93a33b7eda76ed1:apps/web/src/__tests__/application/useCases/export-qr-usecase.test.ts:generic-api-key:17
+19faa372cf5e047d6a4230a5d43a836c21eb30bb:apps/hub-mobile/test/data/core/diagnosis_http_test.dart:generic-api-key:18
+746c3781257a04db0afd29030eeedf6dcd432412:apps/hub-mobile/lib/data/local_store.dart:generic-api-key:24
+96bc7e2eb940d37a1ab1a501d4cc9bad7943310b:.github/workflows/ci.yml:generic-api-key:138
+596509124e2e4f948509532d6003228af50b2509:apps/web/scratch_fix_id.js:generic-api-key:7
