@@ -26,5 +26,5 @@ Nhóm **OpenCoop Developers** sẽ xác nhận trong vòng 3 ngày làm việc, 
 
 - **Zero-Trust tại biên:** mọi API lõi chỉ truy cập qua APISIX với JWT do Keycloak cấp (kiểm tra chữ ký, issuer, audience `dx-os-core`); gateway loại bỏ header `x-hasura-admin-secret` từ phía client.
 - **Cách ly thuê ước:** dữ liệu được lọc theo claim `htx_code` (chỉ admin Keycloak được gán) bằng quyền cấp dòng của Hasura; Hasura chỉ cho đọc.
-- **MFA:** bản `1.46.0` và cũ hơn chưa bắt buộc TOTP. Mục `[Unreleased]` của [CHANGELOG.md](./CHANGELOG.md) thêm luồng đăng nhập bắt buộc mã dùng một lần cho `platform_admin`, `manager` và `accountant` trên cài mới (realm được nhập ở lần khởi động đầu); chi tiết và cách nâng cấp một cài đang chạy ở [docs/dev-setup.md](./docs/dev-setup.md).
+- **MFA:** bản `1.46.0` không bắt buộc TOTP. Mục `[Unreleased]` của [CHANGELOG.md](./CHANGELOG.md) thêm luồng đăng nhập bắt buộc mã dùng một lần cho `platform_admin`, `manager` và `accountant` trên cài mới (realm được nhập ở lần khởi động đầu). Một cài đang chạy giữ realm cũ của nó; chưa có quy trình nâng cấp được ghi lại cho việc này.
 - **Triển khai:** production chỉ chạy image dựng sẵn đã ghim phiên bản; phải thay toàn bộ secret mặc định (Hasura từ chối khởi động với admin secret mẫu).

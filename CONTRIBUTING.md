@@ -46,11 +46,11 @@ Trước khi code, hãy chắc chắn bạn đã đọc qua các tài liệu c�
 ### 2.1a Chạy kiểm thử trước khi gửi PR
 
 ```bash
-cd apps/web && npm run check     # schema, ESLint, TypeScript, contract test, build
-cd apps/web && npm test          # Jest
+(cd apps/web && npm run check)   # schema, ESLint, TypeScript, contract test, build
+(cd apps/web && npm test)        # Jest
 pytest platform/tests -q         # kiểm thử platform (cần pip install -r platform/cli/requirements-dev.txt)
 bash scripts/validate-structure.sh
-python3 scripts/check-doc-links.py   # không có liên kết tài liệu nào hỏng
+python3 scripts/check-doc-links.py   # liên kết và ảnh tương đối trong các tệp .md phải trỏ tới tệp có trong git
 python3 scripts/check-dependencies-doc.py   # DEPENDENCIES.md nêu mọi thư viện trực tiếp
 ```
 
@@ -164,7 +164,7 @@ refactor(lot): extract withdrawal calculation to service
 
 ### 4.6 License Header
 
-Mọi file mới do dự án viết **phải** có header SPDX (kiểm bằng `reuse lint` trong CI, theo [REUSE 3.3](https://reuse.software/)). [REUSE.toml](./REUSE.toml) điền bản quyền và giấy phép cho tệp không ghi được header (ảnh, JSON...) và ghi riêng giấy phép của tệp bên thứ ba. Ví dụ cho `.ts` / `.tsx`:
+Mọi file mới do dự án viết **phải** tự ghi giấy phép bằng header SPDX. CI có hai kiểm tra khác nhau: `reuse lint` (REUSE 3.3) chỉ chứng minh mọi tệp có bản quyền và giấy phép *đâu đó*, vì [REUSE.toml](./REUSE.toml) phủ `**` nên nó không bắt được tệp thiếu header; `python3 scripts/license-header-check.py` mới chứng minh tệp nguồn tự ghi giấy phép (header SPDX, tệp `.license` bên cạnh, hoặc dòng trong `scripts/license-header-allowlist.txt`). REUSE.toml điền bản quyền và giấy phép cho tệp không ghi được header (ảnh, JSON...) và ghi riêng giấy phép của tệp bên thứ ba. Ví dụ cho `.ts` / `.tsx`:
 
 ```typescript
 // SPDX-License-Identifier: MIT
@@ -237,21 +237,32 @@ Trước khi submit PR, hãy tự kiểm tra:
 
 ## 8. CI/CD Pipeline
 
-PR của bạn sẽ được kiểm tra tự động qua các bước:
+PR của bạn sẽ được kiểm tra tự động bởi `.github/workflows/ci.yml` (workflow "CI Quality Gate"), một dòng cho mỗi job:
 
-| Check | Mô tả |
-|-------|-------|
-| **Lint & Type Check** | ESLint + `tsc --noEmit` |
-| **Unit Tests** | Vitest test suite |
-| **Production Build** | `next build` thành công |
-| **Lint FastAPI** | Ruff + mypy cho Python code |
-| **Lint n8n Workflows** | Validate JSON workflow format |
-| **Validate Scripts & Structure** | Cấu trúc, tên tài liệu, `DEPENDENCIES.md`, liên kết tài liệu |
-| **REUSE & Secret Scan** | `reuse lint` và gitleaks trên toàn bộ lịch sử |
-| **Docker Compose Smoke** | Khởi động `postgres` và `keycloak`, chạy `scripts/smoke-test.sh` |
-| **Browser Smoke** | Playwright kiểm tra login flow |
+| Job | Chạy gì |
+|-----|---------|
+| **Lint & Type Check** | `prisma validate`, ESLint, `tsc --noEmit` |
+| **Lint FastAPI** | `py_compile`, pytest của `disease-api`, test huấn luyện mô hình chè, kiểm checksum mô hình |
+| **Lint n8n Workflows** | Kiểm định dạng JSON của `workflows/` |
+| **Change Scope** | Quyết định job dựng stack nào phải chạy theo phần mã bị đổi |
+| **Unit Tests** | Jest (`npm test -- --ci`) |
+| **Database Integration Tests** | `scripts/db-integration.sh --ci` trên Postgres dùng một lần |
+| **Wave 6 Layout Screens** | Playwright, spec bố cục Wave 6 |
+| **Story 0.1 Browser Smoke** | Playwright, luồng Story 0.1 |
+| **Production Build** | `npm run build` (Next.js) |
+| **Validate Scripts & Structure** | Cấu trúc và tên tài liệu, `DEPENDENCIES.md`, liên kết tài liệu, độ thuần của domain, checksum Gradle wrapper |
+| **REUSE & Secret Scan** | `reuse lint`, `scripts/license-header-check.py`, gitleaks trên toàn bộ lịch sử |
+| **Docker Compose Smoke Test** | Khởi động `postgres` và `keycloak`, chạy `scripts/smoke-test.sh` |
+| **Platform Unit Tests** | Test của outbox (Go), scanner, dataops, agent, telegram, zalo, CLI, appkit và mini-app; `platform/tests`; kiểm manifest |
+| **Platform Smoke Test** | `make platform-up`, `make web-up` và các smoke của nền tảng, agentic, outbox |
+| **Browser Smoke (Core)** | Playwright trên stack đã dựng |
+| **Browser Smoke (Store & Apps)** | Playwright cho Kho ứng dụng và mini-app |
+| **Mini-app Smoke** | Cài và kiểm mini-app trên stack |
+| **Builder Smoke** | Kiểm nhà máy mini-app (builder) |
+| **sdk-quickstart** | Mẫu `dxos init` của SDK (Python, Node, Go) |
+| **Sector Acceptance** | `platform/tests/smoke-sectors.sh` |
 
-Tất cả checks phải **PASS** trước khi PR được review.
+Job dựng stack có thể được bỏ qua khi PR không đổi mã (xem job Change Scope). Mọi job chạy phải **PASS** trước khi PR được review.
 
 ---
 

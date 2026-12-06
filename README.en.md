@@ -98,7 +98,7 @@ flowchart TB
     T3 -.->|"core.outbox & /api/internal/app-core/*"| T2
 ```
 
-**Workspace OS.** The web interface is a desktop-style "operating system" (lock screen, Dock, launcher, quick search, app windows per role) in `apps/web/src/components/layout/WorkspaceShell/`, used by the `/manager`, `/officer` and `/farmer` pages through `AppShell`. Its scope and its hooks into the Core are described in [docs/workspace-layer.md](./docs/workspace-layer.md) (Vietnamese); the code-organisation decision is [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (partly superseded, see the note at its end).
+**Workspace OS.** The web interface is a desktop-style "operating system" (lock screen, Dock, launcher, quick search, app windows per role) in `apps/web/src/components/layout/WorkspaceShell/`, used by the `/manager`, `/officer`, `/accountant` and `/farmer` pages through `AppShell`. Its scope and its hooks into the Core are described in [docs/workspace-layer.md](./docs/workspace-layer.md) (Vietnamese); the code-organisation decision is [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (partly superseded, see the note at its end).
 
 Besides the five sectors, the tree has two organisation-wide plugins, `org-hrm` (departments and staff directory) and `org-erp` (fixed assets and QR inventory labels), plus `tea-shop`, `tea-tour` and two sample apps. The full list is `ls miniapps/*/app.yaml`; four apps (`leaf-purchase`, `farm-supply`, `htx-dashboard`, `hub-mobile`) are frozen and hidden unless `DXOS_LABS` is on.
 
@@ -108,7 +108,7 @@ Besides the five sectors, the tree has two organisation-wide plugins, `org-hrm` 
 
 - **Project license:** [MIT](./LICENSE) with full [REUSE 3.3](./REUSE.toml) SPDX compliance (`reuse lint` + `gitleaks` enforced in CI).
 - **100% OSI Core:** PostgreSQL 16 (PostgreSQL License), PostGIS (GPL-2.0-or-later), pgvector (PostgreSQL License), Keycloak 24, Apache APISIX 3.19, Hasura 2.51, SeaweedFS 4.50 (Apache-2.0), ClamAV (GPL-2.0), Mosquitto (EPL-2.0), Ollama + `qwen2.5:0.5b` (MIT / Apache-2.0), Piper & whisper.cpp (MIT), and custom services `dxos-outbox`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (MIT).
-- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to each release.
+- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to releases from the next one on (no release so far carries an SBOM).
 
 ---
 
@@ -137,7 +137,8 @@ make up-headless
 
 # Optional parts are off by default: n8n (non-OSI) with `make up-workflow`; voice with `make up-voice`; the other
 # groups (`up-docs`, `up-sensors`, `up-ai`, `up-chat`, `up-agent`) are listed in README.md (Vietnamese).
-# Features added after 1.46.0 sit behind `DXOS_*` switches that are off; see the "Unreleased" part of CHANGELOG.md.
+# Some features added after 1.46.0 sit behind `DXOS_*` switches that are off by default; others (the Workspace OS shell,
+# one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see "Unreleased" in CHANGELOG.md.
 ```
 
 Do not run a bare `docker compose up`: it has no migration and loads no mini-app routes. Step-by-step setup: [docs/dev-setup.md](./docs/dev-setup.md) (Vietnamese).

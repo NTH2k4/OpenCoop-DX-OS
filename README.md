@@ -80,7 +80,7 @@ OpenCoop DX-OS là hệ điều hành chuyển đổi số mã nguồn mở (**M
 
 ![Mô hình 3 tầng OpenCoop DX-OS](./docs/diagrams/platform-layers.svg)
 
-**Giao diện Workspace OS.** Giao diện web là một "hệ điều hành màn hình": màn khoá, Dock, trình khởi chạy, tìm kiếm nhanh và cửa sổ ứng dụng cho từng vai trò, nằm ở `apps/web/src/components/layout/WorkspaceShell/` và được các trang `/manager`, `/officer`, `/farmer` dùng qua `AppShell`. Phạm vi và các điểm móc vào Lõi được mô tả trong [docs/workspace-layer.md](./docs/workspace-layer.md); quyết định tổ chức mã ở [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (một phần đã được thay thế, xem ghi chú cuối ADR).
+**Giao diện Workspace OS.** Giao diện web là một "hệ điều hành màn hình": màn khoá, Dock, trình khởi chạy, tìm kiếm nhanh và cửa sổ ứng dụng cho từng vai trò, nằm ở `apps/web/src/components/layout/WorkspaceShell/` và được các trang `/manager`, `/officer`, `/accountant`, `/farmer` dùng qua `AppShell`. Phạm vi và các điểm móc vào Lõi được mô tả trong [docs/workspace-layer.md](./docs/workspace-layer.md); quyết định tổ chức mã ở [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (một phần đã được thay thế, xem ghi chú cuối ADR).
 
 > 📋 **Dành cho Giám khảo OLP PMNM 2026:** Xem đối chiếu đầy đủ **6 tiêu chí PoF (50 điểm)**, **4 lệnh kiểm chứng 4 nguyên lý**, **giấy phép OSI vs tùy chọn** tại [`docs/judging-guide.md`](./docs/judging-guide.md) và kịch bản trình diễn + Q&A tại [`docs/demo-and-qa.md`](./docs/demo-and-qa.md).
 
@@ -506,6 +506,7 @@ cd apps/web
 npm run check        # schema → ESLint → TypeScript → contract test → build
 npm test             # unit test (Jest)
 npm run test:e2e     # end-to-end (Playwright)
+cd ../..             # về thư mục gốc của repo cho các lệnh dưới đây
 
 make platform-smoke  # kiểm tra nền tảng trên stack đang chạy
 make apps-smoke      # kiểm tra mini-app đã cài (sau npm run seed)
@@ -515,7 +516,7 @@ bash scripts/validate-structure.sh && python3 scripts/check-doc-links.py        
 python3 scripts/check-dependencies-doc.py                                                 # DEPENDENCIES.md khớp manifest
 ```
 
-`make test` và `make lint` (xem `Makefile`) chạy Jest và lint trên máy; chúng cần Node.js 20+ (Python 3.11+ cho `pytest`).
+`make test` chạy Jest và `make lint` chạy ESLint cùng `actionlint` và vài script Python (xem `Makefile`) trên máy; chúng cần Node.js 20+, `actionlint` và `python3` (Python 3.11+ cho `pytest`).
 
 Mọi Pull Request vào `main` đi qua **CI Quality Gate** trên GitHub Actions: lint, type-check, unit test, smoke trình duyệt, production build và smoke Docker Compose. Chiến lược chi tiết: [docs/testing-strategy.md](./docs/testing-strategy.md).
 
@@ -575,7 +576,7 @@ OpenCoop-DX-OS/
 - Các thành phần lõi đều có giấy phép OSI (MIT, Apache-2.0, PostgreSQL License, BSD, GPL): PostgreSQL với PostGIS và pgvector, Keycloak, APISIX, Hasura, SeaweedFS, Ollama với `qwen2.5:0.5b`, Piper, whisper.cpp, và các dịch vụ `dxos-agent`, `dxos-telegram`, `dxos-zalo`.
 - **Không phải OSI và không bắt buộc:** n8n (Sustainable Use License). Groq, OpenAI và Anthropic là tích hợp HTTP tuỳ chọn, cần khoá API riêng.
 - Giấy phép từng gói, kèm phiên bản: [DEPENDENCIES.md](./DEPENDENCIES.md); thành phần bên thứ ba không do dự án viết (phông chữ, Gradle wrapper...) và nguồn gốc của chúng: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); khai báo REUSE: [REUSE.toml](./REUSE.toml).
-- SBOM: `bash scripts/sbom.sh <thư mục>` ghi SBOM SPDX JSON của mã nguồn; workflow phát hành đính kèm tệp đó vào bộ tệp của mỗi bản phát hành.
+- SBOM: `bash scripts/sbom.sh <thư mục>` ghi SBOM SPDX JSON của mã nguồn; workflow phát hành đính kèm tệp đó vào bộ tệp của các bản phát hành từ bản kế tiếp (chưa có bản đã phát hành nào mang SBOM).
 
 ---
 
