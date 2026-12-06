@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The HPDI block on `/manager/dashboard` moves below the operations board and the link row, for every manager.** It is now a `<section id="dashboard-hpdi">` after those two blocks; before, a `<div>` above them. This holds with any switch setting, a fresh install included.
+- **With Showcase mode and the HPDI-Mini switch both on, the dashboard shows one HPDI section.** The separate tea H-P-D-I card is not shown and its data is not loaded; the HPDI-Mini card and the Vitality panel sit together under the title "Trục H–P–D–I & Sức sống số". When Action Hub is also on, the HPDI-Mini card names the standard formula (`hpdi-formula@1.0.0`, `H = 100 − (P + D + I)`) in place of the "not yet opened" line and points to the Studio bar above it.
+- **The HPDI-Mini legend cells are boxed**, wherever the HPDI-Mini card is shown.
+- **The DTI · HPDI · Vitality studio no longer carries demo or judging-panel wording.** The heading, the toolbar label, the methodology note, the Vitality note and one archetype badge now describe a comparison of digital capability instead of a presentation to a panel. No score or formula changes.
+- **Four switch-gated read routes are marked `force-dynamic`.** `GET /api/care/tickets`, `/api/care/tickets/stats`, `/api/care/tickets/summary` and `/api/staff-tasks/orphans` read their switch (`DXOS_CARE_TICKETS`, `DXOS_STAFF_TASK_HANDOVER`) when a request arrives, so the answer always follows the switch as it is at that moment and a build cannot keep an answer made while the switch was off. Their answers do not otherwise change.
+
 ## [2.0.1] - 2026-12-07
 
 Why 2.0.1: a licence and release-hygiene change, no change to what the software does. Each of the ten container images now carries a notice of its third-party components and the GNU licence texts, the image labels carry directions, and the release attaches one SBOM per image. Compared with the tag `v2.0.0` (commit `6fdd362e4`), only the files named below changed: the notice and licence texts (`docker/image-notices/` and its copies `image-notices/` in the ten build contexts), the ten Dockerfiles (one `COPY` line each), `scripts/image-notices-sync.sh`, `REUSE.toml` and `LICENSES/LicenseRef-FSF-verbatim.txt`, the workflows `ci.yml`, `release.yml`, `docker-publish.yml` and `release-acceptance.yml`, the tests under `platform/tests`, the `Makefile`, the version files, both READMEs, `docs/upgrading.md`, `docs/miniapps.md`, `docs/olp-2026/license-compliance.md`, `THIRD_PARTY_NOTICES.md`, this changelog and the day log of 2026-12-07.
