@@ -35,8 +35,13 @@ test('a signed-in manager sees no demo interface and no sample window', async ({
 
 test('Spotlight offers no sample entries and opens no sample window', async ({ page }) => {
   await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
-  await page.keyboard.press('Control+K')
   const input = page.getByRole('combobox', { name: 'Tìm ứng dụng hoặc thao tác' })
+  // The shell listens for the shortcut only once it has loaded in the browser, and loginAs returns before that: a press that comes
+  // too early is lost for good (seen on a freshly recreated web container), so it is repeated until the Spotlight is open.
+  await expect(async () => {
+    if (!(await input.isVisible())) await page.keyboard.press('Control+K')
+    await expect(input).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 30_000 })
   for (const query of ['', 'tai lieu', 'thanh vien', 'xuong ai', 'kho ung dung']) {
     await input.fill(query)
     await expect(page.getByRole('option').filter({ hasText: 'Bản mẫu' })).toHaveCount(0)
