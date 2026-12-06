@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Mini-app `dragon-fruit` (0.4.0): a look of its own.** The pages now take their colours from the fruit (pink skin, green scale tips, white flesh with faint seeds, one orange-red for every refusal), with a dark-mode palette of its own. A header with the fruit drawn in inline SVG and a saw-tooth edge; orchards as cards with a slice badge per variety; flowering cycles, lighting totals and cold rooms as tiles with a big number and an edge by state (a cold room out of range gets a strong orange-red band); market badges on tickets and lots; a wider gate banner; a label with a pink frame and a slice in the corner. The public trace page becomes a product page: a journey from bloom to cold room and an SVG temperature bar whose green band is the thresholds of the lot's own cold room (the band and its sentence are left out when the room is unknown). Be Vietnam Pro (OFL-1.1, the same files as in `apps/web`) is served by the plugin to signed-in pages only, through two new handlers (`/field/dragon-fruit-fonts.css` and `/field/fonts/<file>`, the three woff2 files; the licence text is embedded with them and never served); the public page keeps system fonts so a visitor spends no request on them. No script and no style attribute, as the proxy's CSP asks. Besides CSS, templates and static files, the plugin gains three template helpers (`thousands`, `tempX`, `tempW`) and the two font routes; the E2E story follows the new markup.
+
 ### Changed
 
 - **The HPDI block on `/manager/dashboard` moves below the operations board and the link row, for every manager.** It is now a `<section id="dashboard-hpdi">` after those two blocks; before, a `<div>` above them. This holds with any switch setting, a fresh install included.

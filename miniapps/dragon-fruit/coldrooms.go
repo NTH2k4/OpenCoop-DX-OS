@@ -168,6 +168,9 @@ func (s *Server) deactivateColdRoom(w http.ResponseWriter, r *http.Request, c Cl
 type TempRange struct {
 	Count    int
 	Min, Max float64
+	// SafeMin and SafeMax are the thresholds of the lot's cold room, drawn as the green band; HasSafe is false when the room is unknown.
+	SafeMin, SafeMax float64
+	HasSafe          bool
 }
 
 // rangeOf reduces readings to their count, lowest and highest value.

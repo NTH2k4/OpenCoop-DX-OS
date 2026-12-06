@@ -1,12 +1,342 @@
 /* SPDX-License-Identifier: MIT
    SPDX-FileCopyrightText: 2026 OpenTea Developers */
 
-/* The dragon fruit palette of spec section 1.4, as edges and marks only, so the text keeps the shared theme's contrast
-   in light and dark mode: white flesh #A3155A, red flesh #8E1446, yellow skin #F2C230, ready to harvest #3F7A1F,
-   a blocking gate #C2410C (always with an icon, so it never reads as the pink of the fruit). The web proxy's CSP allows
-   style-src 'self' only, so the palette is this file of the app, never an inline <style>. */
-.variety-white { box-shadow: inset 6px 0 #A3155A; }
+/* The look of the dragon fruit plugin, on top of the shared /dxos-app.css. Every colour is taken from the fruit:
+   the pink skin, the green tips of its scales, the white or red flesh and its black seeds. The web proxy sends pages
+   with style-src 'self' and no 'unsafe-inline', so all of it lives here, never in a style attribute.
+   Contrast: every text colour below is at least 4.5:1 on the background it sits on, in light and in dark mode. */
+
+/* ---------- 1. Palette ---------- */
+:root {
+  --df-skin: #D6246E;        /* the pink skin: primary buttons, the header */
+  --df-skin-deep: #A3155A;   /* the shade of the skin: hover, headings, links */
+  --df-blush: #FCE4EF;       /* a pale pink: table heads, soft fills */
+  --df-bract: #6BA539;       /* the green tips of the scales: the header edge */
+  --df-stem: #3F7A1F;        /* the green of the stem: secondary buttons, "ready" */
+  --df-flesh: #FBF8F3;       /* the white flesh: the page */
+  --df-red-flesh: #8E1446;
+  --df-yellow-skin: #F2C230;
+  --df-seed: #1F1A1C;        /* the black seeds: text */
+  --df-grey: #6E6266;        /* secondary text */
+  --df-line: #EADFE3;        /* borders */
+  --df-card: #FFFFFF;
+  --df-gate: #C2410C;        /* a refusal of a gate */
+  --df-gate-bg: #FFF1EA;
+  --df-gate-ink: #7C2D12;
+  --df-seed-dots: rgba(31, 26, 28, 0.07);
+
+  /* The shared tokens the base stylesheet reads, coloured like the fruit. */
+  --color-primary: var(--df-skin);
+  --color-primary-hover: var(--df-skin-deep);
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-subtle: var(--df-blush);
+  --color-surface-page: var(--df-flesh);
+  --color-surface-card: var(--df-card);
+  --color-ink-primary: var(--df-seed);
+  --color-border-default: var(--df-line);
+  --color-border-subtle: var(--df-line);
+  --color-surface-overlay: var(--df-card);
+  --color-border-focus: var(--df-skin);
+  --color-info: var(--df-skin-deep);
+  --color-info-subtle: var(--df-blush);
+  --shadow-card: none;
+}
+
+/* Dark mode follows the shared stylesheet: the system choice unless the shell forces a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --df-skin: #F0508E;
+    --df-skin-deep: #F77FAD;
+    --df-blush: #3A1426;
+    --df-bract: #8CC95A;
+    --df-stem: #8CC95A;
+    --df-flesh: #160D11;
+    --df-seed: #F5EDEF;
+    --df-grey: #C7B8BD;
+    --df-line: #43303A;
+    --df-card: #20141A;
+    --df-gate: #FB923C;
+    --df-gate-bg: #33180B;
+    --df-gate-ink: #FED7AA;
+    --df-seed-dots: rgba(245, 237, 239, 0.05);
+    --color-primary-foreground: #2A0614;
+  }
+}
+:root[data-theme="dark"] {
+  --df-skin: #F0508E;
+  --df-skin-deep: #F77FAD;
+  --df-blush: #3A1426;
+  --df-bract: #8CC95A;
+  --df-stem: #8CC95A;
+  --df-flesh: #160D11;
+  --df-seed: #F5EDEF;
+  --df-grey: #C7B8BD;
+  --df-line: #43303A;
+  --df-card: #20141A;
+  --df-gate: #FB923C;
+  --df-gate-bg: #33180B;
+  --df-gate-ink: #FED7AA;
+  --df-seed-dots: rgba(245, 237, 239, 0.05);
+  --color-primary-foreground: #2A0614;
+}
+
+/* ---------- 2. Page: white flesh with faint seeds ---------- */
+body {
+  color: var(--df-seed);
+  background-color: var(--df-flesh);
+  background-image: radial-gradient(var(--df-seed-dots) 1.1px, transparent 1.6px);
+  background-size: 26px 22px;
+}
+main { max-width: 1040px; }
+h1, h2, h3 { color: var(--df-skin-deep); letter-spacing: -0.01em; }
+h2 { margin-top: var(--spacing-6); }
+a { color: var(--df-skin-deep); }
+p, td, label { color: var(--df-seed); }
+
+/* ---------- 3. Header: the skin, cut like the green tips of the scales ---------- */
+.df-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin: calc(-1 * var(--spacing-4)) calc(-1 * var(--spacing-4)) var(--spacing-8);
+  padding: var(--spacing-5) var(--spacing-6) var(--spacing-8);
+  color: #FFFFFF;
+  background: linear-gradient(115deg, #D6246E 0%, #A3155A 70%, #8E1446 100%);
+}
+.df-hero-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -17px;
+  width: 100%;
+  height: 18px;
+  display: block;
+}
+.df-hero-edge path { fill: var(--df-bract); }
+.df-logo { flex: none; width: 56px; height: 56px; }
+.df-brand { margin: 0; color: #FFFFFF; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.df-hero-title { margin: 0; color: #FFFFFF; font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+/* ---------- 4. Buttons ---------- */
+button {
+  background: var(--df-skin);
+  border-color: var(--df-skin);
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+}
+button:hover { background: var(--df-skin-deep); border-color: var(--df-skin-deep); }
+button.secondary, a.button.secondary {
+  color: var(--df-stem);
+  background: var(--df-card);
+  border: 1.5px solid var(--df-stem);
+}
+button.secondary:hover { color: var(--color-primary-foreground); background: var(--df-stem); border-color: var(--df-stem); }
+
+/* ---------- 5. Tables and forms ---------- */
+table { border-color: var(--df-line); background: var(--df-card); }
+thead th {
+  color: var(--df-skin-deep);
+  background: var(--df-blush);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+tbody tr:hover td { background: color-mix(in srgb, var(--df-blush) 40%, transparent); }
+form { border-color: var(--df-line); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--df-skin) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- 6. Variety: a slice of the fruit (pink skin, flesh, seeds) ---------- */
+.df-slice {
+  display: inline-block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  vertical-align: middle;
+  border: 4px solid #D6246E;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#1F1A1C 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  box-shadow: 0 0 0 2px var(--df-card);
+}
+.df-slice-red { background-color: #B0174F; background-image: radial-gradient(#1F1A1C 1.1px, transparent 1.5px); }
+.df-slice-yellow { border-color: #F2C230; }
+.df-slice-lg { width: 64px; height: 64px; border-width: 7px; background-size: 9px 9px; }
+.df-variety { display: inline-flex; align-items: center; gap: var(--spacing-2); font-weight: 600; }
+
+/* The left edge of a row or card names the variety, as before. */
+.variety-white { box-shadow: inset 6px 0 #D6246E; }
 .variety-red { box-shadow: inset 6px 0 #8E1446; }
 .variety-yellow { box-shadow: inset 6px 0 #F2C230; }
-.ready { box-shadow: inset 6px 0 #3F7A1F; }
-.gate { border-left: 6px solid #C2410C; padding-left: 0.75rem; }
+.ready { box-shadow: inset 6px 0 var(--df-stem); }
+
+/* ---------- 7. Orchard cards ---------- */
+.df-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--spacing-4);
+  margin: 0 0 var(--spacing-6);
+  padding: 0;
+  list-style: none;
+}
+.df-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  background: var(--df-card);
+  border: 1px solid var(--df-line);
+  border-top: 5px solid #D6246E;
+  border-radius: 10px;
+}
+.df-card.variety-red { border-top-color: #8E1446; box-shadow: none; }
+.df-card.variety-yellow { border-top-color: #F2C230; box-shadow: none; }
+.df-card.variety-white { box-shadow: none; }
+.df-card-head { display: flex; align-items: center; gap: var(--spacing-3); }
+.df-card-head a { font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+.df-card-name { margin: 0; color: var(--df-grey); font-size: 0.9rem; }
+.df-big { margin: 0; color: var(--df-seed); font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.df-big small { color: var(--df-grey); font-size: 0.85rem; font-weight: 600; }
+.df-meta { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin: 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.df-meta li { padding: 2px 8px; color: var(--df-seed); background: var(--df-blush); border-radius: 6px; }
+.df-meta li.df-off { color: var(--df-grey); background: transparent; border: 1px dashed var(--df-line); }
+
+/* ---------- 8. Figures: big number, small label, edge by state ---------- */
+.df-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--spacing-3);
+  margin: 0 0 var(--spacing-5);
+  padding: 0;
+  list-style: none;
+}
+.df-stat {
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--df-card);
+  border: 1px solid var(--df-line);
+  border-left: 6px solid #D6246E;
+  border-radius: 8px;
+}
+.df-stat-ok { border-left-color: var(--df-stem); }
+.df-stat-alert { border-left-color: var(--df-gate); border-left-width: 10px; background: var(--df-gate-bg); }
+.df-stat form, .df-stat p { margin: var(--spacing-2) 0 0; }
+.df-stat-value { display: block; color: var(--df-seed); font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.df-stat-label { display: block; color: var(--df-grey); font-size: 0.82rem; font-weight: 600; }
+.df-stat-alert .df-stat-value, .df-stat-alert .df-stat-label { color: var(--df-gate-ink); }
+
+/* Cold rooms out of range: a strong orange-red band, the text stays dark on light orange. */
+.df-cold-alert td:first-child { box-shadow: inset 8px 0 var(--df-gate); }
+.df-cold-alert td { background: var(--df-gate-bg); }
+
+/* ---------- 9. Status pills ---------- */
+.pill { font-weight: 600; }
+.df-pill-open { color: var(--df-skin-deep); background: var(--df-blush); }
+.df-pill-harvest { color: #FFFFFF; background: #3F7A1F; }
+.df-pill-closed { color: var(--df-grey); background: transparent; border: 1px solid var(--df-line); }
+.pill.danger { color: #FFFFFF; background: #C2410C; }
+.pill.warn { color: #7C2D12; background: #FFEDD5; }
+.df-market {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 1px 6px;
+  text-align: center;
+  color: #FFFFFF;
+  background: #6E6266;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.df-market-VN { background: #3F7A1F; }
+.df-market-CN { background: #B91C1C; }
+.df-market-EU { background: #1D4ED8; }
+.df-market-US, .df-market-JP, .df-market-KR { background: #5B21B6; }
+
+/* ---------- 10. Weighing: the weight and the amount read from afar ---------- */
+td[data-label="Khối lượng (kg)"], td[data-label="Thành tiền"] { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+input[name="weight_kg"], input[name="kg_out"] { font-size: 1.35rem; font-weight: 700; }
+
+/* ---------- 11. A refusal of a gate (PHI, PUC/PHC, segregation, mass balance) ---------- */
+.error.gate {
+  padding: var(--spacing-4) var(--spacing-5);
+  color: var(--df-gate-ink);
+  background: var(--df-gate-bg);
+  border: 1px solid color-mix(in srgb, var(--df-gate) 45%, transparent);
+  border-left: 8px solid var(--df-gate);
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+/* ---------- 12. Flowering cycles on the orchard page ---------- */
+.df-cycles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--spacing-3); margin: 0 0 var(--spacing-4); padding: 0; list-style: none; }
+.df-cycle { padding: var(--spacing-3) var(--spacing-4); background: var(--df-card); border: 1px solid var(--df-line); border-radius: 10px; }
+.df-cycle-lighting { border-style: dashed; border-color: #F2C230; }
+.df-cycle h3 { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); margin: 0 0 var(--spacing-2); font-size: 1.05rem; }
+.df-cycle p { margin: 0 0 var(--spacing-1); font-size: 0.9rem; }
+
+/* ---------- 13. Public trace page: the lot presented like the product ---------- */
+.df-hero-public { padding-bottom: var(--spacing-10); }
+.df-hero-public .df-hero-title { font-size: 1.9rem; }
+.df-lot-code { margin: var(--spacing-1) 0 0; color: #FFE4F0; font-family: var(--font-family-mono); font-size: 0.95rem; }
+.df-journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0 0 var(--spacing-6); padding: 0; list-style: none; }
+.df-journey li {
+  position: relative;
+  padding: var(--spacing-3) var(--spacing-3) var(--spacing-3) var(--spacing-5);
+  border-top: 4px solid var(--df-bract);
+  background: var(--df-card);
+}
+.df-journey li + li { border-left: 1px solid var(--df-line); }
+.df-journey b { display: block; color: var(--df-skin-deep); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.df-journey span { display: block; color: var(--df-seed); font-weight: 600; }
+.df-temp { display: block; width: 100%; max-width: 520px; height: auto; margin: var(--spacing-2) 0 var(--spacing-1); }
+.df-temp .df-temp-scale { fill: var(--df-blush); }
+.df-temp .df-temp-safe { fill: color-mix(in srgb, var(--df-stem) 30%, transparent); }
+.df-temp .df-temp-range { fill: var(--df-skin); }
+.df-temp text { fill: var(--df-grey); font-size: 11px; }
+.df-qr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4); padding: var(--spacing-4); background: var(--df-card); border: 1px solid var(--df-line); border-radius: 10px; }
+
+/* ---------- 14. Label: pink frame, a slice in the corner, clear in black and white ---------- */
+.df-label {
+  position: relative;
+  max-width: 640px;
+  padding: var(--spacing-6);
+  background: #FFFFFF;
+  color: #1F1A1C;
+  border: 3px solid #D6246E;
+  border-radius: 12px;
+}
+.df-label .df-slice { position: absolute; top: -26px; right: -26px; background-color: #FFFFFF; }
+.df-label h1 { margin-right: 40px; color: #1F1A1C; }
+.df-label p { color: #1F1A1C; }
+.df-label table, .df-label th, .df-label td { color: #1F1A1C; background: #FFFFFF; }
+@media print {
+  body { background: #FFFFFF; padding: 0; }
+  .df-hero, .actions { display: none; }
+  .df-label { border-color: #000000; }
+}
+
+/* ---------- 15. Phones ---------- */
+@media (max-width: 640px) {
+  .df-hero { margin-bottom: var(--spacing-6); padding: var(--spacing-4) var(--spacing-4) var(--spacing-6); }
+  .df-hero-title { font-size: 1.25rem; }
+  .df-logo { width: 44px; height: 44px; }
+  .df-journey li + li { border-left: 0; }
+  .df-label .df-slice { right: 0; }
+}
+
+/* ---------- 16. Small fixes of the shared look inside the plugin ---------- */
+/* A form inside a tile or a card is just its button, not a second card. */
+.df-stat form, .df-cycle form, .df-card form { padding: 0; background: none; border: 0; box-shadow: none; }
+/* Notes and empty states in the soft pink of the fruit instead of the shared blue. */
+.notice, .empty { color: var(--df-skin-deep); background: var(--df-blush); border-color: var(--df-line); }
+/* A key and value table (trace page, label): on a phone the shared stylesheet stacks the cells and prints each cell's
+   label before it, so the key column would show twice. */
+@media (max-width: 640px) {
+  table.df-facts th { display: none; }
+}

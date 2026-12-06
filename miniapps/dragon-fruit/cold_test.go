@@ -115,6 +115,18 @@ func TestPublicTraceShowsTheColdRoomRange(t *testing.T) {
 	}
 }
 
+// The green band of the public page is the band of the lot's own cold room, not a fixed 5 to 8 °C.
+func TestPublicTraceDrawsTheBandOfTheLotsColdRoom(t *testing.T) {
+	server, store, core := lotsFixture(t)
+	_ = store.SaveColdRoom(bg, "BT", ColdRoom{Code: "KL-01", Name: "Kho lạnh 1", MinTempC: 2, MaxTempC: 6})
+	mustStatus(t, do(server, "POST", "/intake/batches", officer, batchForm("CN", "480", ticketIDs(store, "A/CN", "B/CN"))), http.StatusSeeOther)
+	mustStatus(t, do(server, "POST", "/intake/lots", manager, url.Values{"batch_id": {store.packing().batches["BT"][0].ID}, "cold_room_code": {"KL-01"}}), http.StatusSeeOther)
+	core.coldReadings = map[string][]Reading{"KL-01/temperature": {{Value: 3}, {Value: 4}}}
+	rec := do(server, "GET", "/public/BT/lot/"+store.packing().lots["BT"][0].QRToken, "", nil)
+	mustContain(t, rec, "vùng bảo quản 2.0 đến 6.0 °C", `<rect class="df-temp-safe" x="`+tempX(2)+`"`, `width="`+tempW(2, 6)+`"`)
+	mustNotContain(t, rec, "5 đến 8", "vùng an toàn")
+}
+
 func TestPublicTraceSurvivesTheCoreBeingDown(t *testing.T) {
 	server, store, core := lotsFixture(t)
 	mustStatus(t, do(server, "POST", "/intake/batches", officer, batchForm("CN", "480", ticketIDs(store, "A/CN", "B/CN"))), http.StatusSeeOther)

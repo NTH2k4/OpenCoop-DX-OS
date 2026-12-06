@@ -17,7 +17,7 @@ Libraries are always fetched at build time from their registry. Lock files exist
 
 | Files | Source | Licence | Why it may be carried |
 |-------|--------|---------|-----------------------|
-| `apps/hub-mobile/assets/fonts` (TTF), `apps/web/src/app/fonts`, `docker/keycloak/themes/agrimarket/login/resources/fonts`, `site/assets/fonts` (woff2) | Be Vietnam Pro 1.002, Google Fonts `ofl/bevietnampro`; the site copy comes from the npm package `@fontsource/be-vietnam-pro` 5.3.0. The woff2 files were converted from the TTF files | OFL-1.1 | The SIL Open Font License allows redistribution and embedding with the licence text; each folder holds its `OFL.txt` (`OFL-1.1.txt` in `site`), and `LICENSES/OFL-1.1.txt` is the REUSE copy |
+| `apps/hub-mobile/assets/fonts` (TTF), `apps/web/src/app/fonts`, `docker/keycloak/themes/agrimarket/login/resources/fonts`, `miniapps/dragon-fruit/static/fonts` (the Regular, SemiBold and Bold files only, byte-identical to the `apps/web/src/app/fonts` ones), `site/assets/fonts` (woff2) | Be Vietnam Pro 1.002, Google Fonts `ofl/bevietnampro`; the site copy comes from the npm package `@fontsource/be-vietnam-pro` 5.3.0. The woff2 files were converted from the TTF files | OFL-1.1 | The SIL Open Font License allows redistribution and embedding with the licence text; each folder holds its `OFL.txt` (`OFL-1.1.txt` in `site`), and `LICENSES/OFL-1.1.txt` is the REUSE copy |
 
 ## 2. Gradle wrapper (`apps/staff-mobile/gradle/wrapper`, `gradlew`, `gradlew.bat`)
 
@@ -50,12 +50,12 @@ properties file (Gradle 8.14, `-all` distribution); no jar is tracked there.
 
 Every tracked file whose name ends in an image, video, audio, font, archive, office, PDF, jar, model or database extension
 (`png jpg jpeg gif webp ico icns svg woff woff2 ttf otf eot jar zip gz tgz tar 7z mp4 webm mov mp3 wav ogg onnx keras h5 bin pdf xls xlsx doc docx ppt pptx so dll exe pfx apk ipa bmp tif tiff avif heic db sqlite parquet`)
-falls under exactly one group below. At the time of writing there are **222** such files. To re-count a group, list them with
+falls under exactly one group below. At the time of writing there are **225** such files. To re-count a group, list them with
 `git ls-files | grep -iE '\.(<extensions above joined by |>)$'` and filter by the paths in the group's row.
 
 | Group | Files | Count | What they are | Origin and licence |
 |-------|-------|-------|---------------|--------------------|
-| Fonts | section 1 | 18 | Be Vietnam Pro | OFL-1.1 |
+| Fonts | section 1 | 21 | Be Vietnam Pro | OFL-1.1 |
 | Gradle wrapper jar | section 2 | 1 | Gradle wrapper | Apache-2.0 |
 | Flutter template icons | section 3: `android/.../mipmap-*/ic_launcher.png` (5), `ios/Runner/Assets.xcassets/AppIcon.appiconset` (15), `LaunchImage.imageset` (3) | 23 | The Flutter logo as launcher icon and launch image (the Android `mipmap` icons and the iOS 1024 px icon were looked at: all the Flutter logo) | Template files of `flutter create`: BSD-3-Clause (The Flutter Authors); the logo itself is a Google trademark. Open item: replace them before a store release |
 | Generated demo products and clips | `apps/hub-mobile/assets/images/products/prod-01..05.jpg` (5), `apps/hub-mobile/assets/videos/short-1..12.mp4` and `short-1..12.jpg` (24) | 29 | Product pictures with invented packaging (brand "Trà Việt"), made with an image generator for this demo (`products/README.md`); the 12 slow-zoom clips and 12 first-frame posters in `apps/hub-mobile/assets/videos/` are deterministically generated from source by `python3 scripts/generate-project-media.py --videos` using `ffmpeg` (`videos/README.md`) | No third-party work is named as copied. The 24 clips and posters are derived via `ffmpeg` from the project-owned `products/prod-01..05.jpg` and procedural `hero.jpg`, `hero2.jpg`, and `dest.jpg` (`2026 OpenTea Developers`, MIT) |
@@ -67,7 +67,7 @@ falls under exactly one group below. At the time of writing there are **222** su
 | Planning spreadsheet | `docs/masterplan/v0.9/10-Delivery-Register.xlsx` | 1 | The delivery register of the Master Plan v0.9, added with the plan package (commit `f183a7cb0`) | Written by the project as part of the plan; no third-party source is named. Binary format: the same content is not kept as text |
 | Procedural illustrations (`scripts/generate-project-media.py`) | `apps/hub-mobile/assets/images/hero.jpg`, `hero2.jpg`, `dest.jpg` (3); `apps/web/public/images/tea-hills-mist.jpg`, `tea-hills-rain.jpg`, `tea-hills-sunrise.jpg` (3); `apps/web/public/images/handbook/*.jpg` (4); `apps/web/public/images/officer/tour-*.jpg` (3); `apps/web/src/**/*.webp` (33) and `apps/web/src/components/features/bulletin/tea-shoot.jpg` (1), for example `app/manager/dashboard/tea-picker.webp`, `tea-panorama.webp`, `processing/workshop-roaster.webp`, `members/members-team.webp`, `components/features/schedule/harvest-landscape.webp` (three earlier unreferenced placeholders — `apps/web/public/images/auth-hills.jpg`, `apps/web/src/app/manager/dashboard/tea-terraces.webp`, `docker/keycloak/themes/agrimarket/login/resources/img/keycloak-bg.png` — were deleted) | 47 | Deterministic tea-hill landscapes, pest-sign diagrams and page header/card illustrations rendered from source by `python3 scripts/generate-project-media.py` (`Pillow 13.0.0`, zero external image input) | Generated deterministically from repository source by `scripts/generate-project-media.py`; copyright `2026 OpenTea Developers`, licensed under MIT (`REUSE.toml`) |
 
-Counts: 18 + 1 + 23 + 29 + 11 + 73 + 9 + 4 + 1 + 47 + 6 = 222.
+Counts: 21 + 1 + 23 + 29 + 11 + 73 + 9 + 4 + 1 + 47 + 6 = 225.
 
 `REUSE.toml:7-11` labels every file that has no other annotation as MIT, `2026 OpenTea Developers`. For the Flutter-logo launcher icons and the generated product pictures that label is the repository default, not a statement of origin.
 

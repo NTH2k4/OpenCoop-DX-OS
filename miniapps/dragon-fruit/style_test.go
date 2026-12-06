@@ -34,3 +34,48 @@ func TestPaletteIsAStylesheetOfTheApp(t *testing.T) {
 	mustStatus(t, do(server, "GET", "/public/BT/dragon-fruit.css", "", nil), http.StatusOK)
 	mustStatus(t, do(server, "GET", "/public/b%20t/dragon-fruit.css", "", nil), http.StatusNotFound)
 }
+
+// Be Vietnam Pro comes from the app itself (the proxy's CSP allows fonts from 'self' only), for signed-in pages only.
+func TestFontsAreServedBySignedInPagesOnly(t *testing.T) {
+	server, store, _ := lotsFixture(t)
+	page := do(server, "GET", "/field/orchards", farmer, nil)
+	mustContain(t, page, `<link rel="stylesheet" href="/apps/dragon-fruit/field/dragon-fruit-fonts.css">`)
+	css := do(server, "GET", "/field/dragon-fruit-fonts.css", farmer, nil)
+	mustStatus(t, css, http.StatusOK)
+	mustContain(t, css, `url("fonts/BeVietnamPro-Regular.woff2")`, "Be Vietnam Pro")
+	font := do(server, "GET", "/field/fonts/BeVietnamPro-Bold.woff2", farmer, nil)
+	mustStatus(t, font, http.StatusOK)
+	if font.Header().Get("Content-Type") != "font/woff2" || font.Body.Len() < 10000 {
+		t.Errorf("font: %q, %d bytes", font.Header().Get("Content-Type"), font.Body.Len())
+	}
+	for _, bad := range []string{"OFL.txt", "nope.woff2", "..%2fdragon-fruit.css"} {
+		mustStatus(t, do(server, "GET", "/field/fonts/"+bad, farmer, nil), http.StatusNotFound)
+	}
+	mustStatus(t, do(server, "GET", "/field/fonts/BeVietnamPro-Bold.woff2", "", nil), http.StatusUnauthorized)
+	// The public page spends no request of the visitor's limit on fonts.
+	lot := lotOfFixture(t, server, store)
+	mustNotContain(t, do(server, "GET", "/public/BT/lot/"+lot.QRToken, "", nil), "dragon-fruit-fonts.css")
+}
+
+// The bar of the public page: positions are clamped to 0 to 15 °C, and a flat series still draws a mark inside the track.
+func TestTempBarGeometry(t *testing.T) {
+	cases := []struct {
+		name         string
+		lo, hi       float64
+		wantX, wantW string
+	}{
+		{"flat series keeps a mark", 6, 6, "210.0", "4.0"},
+		{"left edge", 0, 5, "10.0", "166.7"},
+		{"right edge pulls the mark inside the track", 15, 15, "506.0", "4.0"},
+		{"below zero is clamped to the left edge", -3, 0, "10.0", "4.0"},
+		{"above the scale is clamped", 20, 25, "506.0", "4.0"},
+	}
+	for _, c := range cases {
+		if got := tempX(c.lo); got != c.wantX {
+			t.Errorf("%s: tempX(%v) = %s, want %s", c.name, c.lo, got, c.wantX)
+		}
+		if got := tempW(c.lo, c.hi); got != c.wantW {
+			t.Errorf("%s: tempW(%v, %v) = %s, want %s", c.name, c.lo, c.hi, got, c.wantW)
+		}
+	}
+}

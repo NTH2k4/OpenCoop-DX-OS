@@ -315,6 +315,7 @@ Go 1.27, each module built in `golang:1.27-alpine` (BSD-3-Clause) into a `FROM s
 |---------|---------|---------|---------|
 | [jackc/pgx](https://github.com/jackc/pgx) | v5.13.0 | MIT | PostgreSQL driver and pool; direct in every module above |
 | [rsc.io/qr](https://pkg.go.dev/rsc.io/qr) | v0.2.0 | BSD-3-Clause | QR code encoder (Go authors' library, pure Go); direct in `dragon-fruit` and `shrimp-farm` (imported from `qr.go`) and in `org-erp` (imported from `server.go`, public QR labels of an asset) |
+| [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) font (Regular, SemiBold, Bold, woff2, the same files as `apps/web/src/app/fonts`), embedded in the `dragon-fruit` binary and served to signed-in pages from `miniapps/dragon-fruit/static/fonts` | 1.002 | OFL-1.1 | Typeface of the plugin's signed-in pages; licence text in `miniapps/dragon-fruit/static/fonts/OFL.txt`, embedded with the fonts |
 
 Indirect packages (the same in all nine modules, versions in `go.mod`, hashes in `go.sum`; licences read from each module's LICENSE file in the official module proxy): `jackc/pgpassfile` v1.0.0 (MIT), `jackc/pgservicefile` (MIT), `jackc/puddle/v2` v2.2.3 (MIT), `golang.org/x/sync` v0.22.0 (BSD-3-Clause), `golang.org/x/text` v0.41.0 (BSD-3-Clause).
 
