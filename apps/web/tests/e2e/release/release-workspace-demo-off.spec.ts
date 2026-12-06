@@ -21,6 +21,15 @@ async function expectNoDemoInterface(page: Page) {
   await expect(page.locator(SAMPLE_WINDOWS)).toHaveCount(0)
 }
 
+/**
+ * Signs the TC manager in and waits until the shell has mounted in the browser. loginAs returns when the address is right, which is
+ * before the shell has its key and click handlers; the desktop clock is drawn only after the mount (WorkspaceShell.tsx `mounted`).
+ */
+async function signInToShell(page: Page) {
+  await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
+  await expect(page.getByRole('complementary', { name: 'Ngày và giờ hiện tại tại Việt Nam' })).toBeVisible()
+}
+
 test('the login page shows no demo band, demo account box or demo chip', async ({ page }) => {
   await page.goto('/login')
   await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeVisible()
@@ -34,10 +43,10 @@ test('a signed-in manager sees no demo interface and no sample window', async ({
 })
 
 test('Spotlight offers no sample entries and opens no sample window', async ({ page }) => {
-  await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
+  await signInToShell(page)
   const input = page.getByRole('combobox', { name: 'Tìm ứng dụng hoặc thao tác' })
-  // The shell listens for the shortcut only once it has loaded in the browser, and loginAs returns before that: a press that comes
-  // too early is lost for good (seen on a freshly recreated web container), so it is repeated until the Spotlight is open.
+  // The shortcut toggles the Spotlight: it is pressed again only while the input is not there, so a press the page did not take
+  // costs one more round and not the probe. (That one press opens it with the input focused is checked in workspace/spotlight.spec.ts.)
   await expect(async () => {
     if (!(await input.isVisible())) await page.keyboard.press('Control+K')
     await expect(input).toBeVisible({ timeout: 2_000 })
@@ -50,9 +59,11 @@ test('Spotlight offers no sample entries and opens no sample window', async ({ p
 })
 
 test('every Dock item opens no sample window', async ({ page }) => {
-  await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
+  await signInToShell(page)
   const dock = page.getByRole('navigation', { name: 'Thanh ứng dụng Dock' })
+  await expect(dock.getByRole('button').first()).toBeVisible()
   const count = await dock.getByRole('button').count()
+  expect(count, 'the Dock has items to open').toBeGreaterThan(0)
   for (let index = 0; index < count; index += 1) {
     // Fresh locator each time: opening a window can re-render the dock.
     const button = dock.getByRole('button').nth(index)
@@ -65,7 +76,7 @@ test('every Dock item opens no sample window', async ({ page }) => {
 })
 
 test('every Launcher item opens no sample window', async ({ page }) => {
-  await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
+  await signInToShell(page)
   const titles = await (await openLauncher(page)).locator('button[aria-haspopup="menu"]').evaluateAll(tiles =>
     tiles.map(tile => tile.getAttribute('aria-label') ?? ''))
   await closeLauncher(page)
@@ -80,7 +91,7 @@ test('every Launcher item opens no sample window', async ({ page }) => {
 })
 
 test('a core app opens the real Core route, not a sample window', async ({ page }) => {
-  await loginAs(page, COOPS.TC.managerPhone, releasePassword(), 'manager')
+  await signInToShell(page)
   // The dashboard route window of the manager's first page covers the home tiles: minimize it first.
   await page.locator('[data-window-id="route"]').getByRole('button', { name: /^Thu nhỏ / }).click()
   const home = page.getByRole('region', { name: 'Không gian làm việc' })
