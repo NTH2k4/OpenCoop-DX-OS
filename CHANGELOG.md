@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The manager dashboard shows one HPDI section.** When the Showcase mode and the HPDI-Mini switch are both on, `/manager/dashboard` no longer shows the separate tea H-P-D-I card above the board. The HPDI-Mini card and the Vitality panel now sit together in one section titled "Trục H–P–D–I & Sức sống số", placed after the operations board, and the legacy tea HPDI figures are not loaded in that case. The HPDI-Mini card names the standard formula (`hpdi-formula@1.0.0`, `H = 100 − (P + D + I)`) in place of the "not yet opened" line, and its legend cells are boxed.
+- **The DTI · HPDI · Vitality studio no longer carries demo or judging-panel wording.** The heading, the toolbar label, the methodology note, the Vitality note and one archetype badge now describe a comparison of digital capability instead of a presentation to a panel. No score or formula changes.
+
+### Fixed
+
+- **Four switch-gated read routes are no longer cached at build time.** `GET /api/care/tickets`, `/api/care/tickets/stats`, `/api/care/tickets/summary` and `/api/staff-tasks/orphans` read their switch (`DXOS_CARE_TICKETS`, `DXOS_STAFF_TASK_HANDOVER`) when called; they are now `force-dynamic`, so a build made with the switch off cannot keep answering 404 after the switch is turned on.
+
 ## [2.0.0] - 2026-12-06
 
 Why 2.0.0: two changes alter what an operator sees after an upgrade. The Workspace OS (the OS shell, the DTI · HPDI · Vitality studio and the AI command centre) is now the web's interface, and `n8n` (Sustainable Use License, not OSI) is no longer started by default. Most of the Wave 4 to 6 features since 1.46.0 are behind `DXOS_*` switches that are off by default; the rest are security fixes and a few changes without a switch: the household phone is unique per cooperative (#286), the upload API answers a POST policy (#260), the bank change alert also goes to Telegram, and the new migrations apply to every database. The database changes are new migrations (see Upgrade notes).
