@@ -116,10 +116,12 @@ second table.
   It runs only as a separate, optional, replaceable container that the stack talks to over HTTP. No n8n code is copied, linked or
   shipped in an image of this project, and the exported workflows in `workflows/` are the project's own JSON. See
   [ADR 0001](./docs/adr/0001-n8n-workflow-engine.md).
-- **Container images** (PostgreSQL, Keycloak, APISIX, Hasura, SeaweedFS, ClamAV, Mosquitto, Ollama, Mattermost, whisper.cpp,
-  Piper) are pulled from their publishers at the pinned tag listed in `DEPENDENCIES.md`; the repository holds none of their
-  files. GPL and LGPL programs in them (PostGIS, ClamAV, `psycopg`, `poppler-utils`) are run as separate programs or loaded
-  dynamically without modification.
+- **Container images pulled from their publishers** (Keycloak, APISIX, Hasura, SeaweedFS, ClamAV, Mosquitto, Ollama,
+  Mattermost, whisper.cpp, Piper) are pulled at the pinned tag listed in `DEPENDENCIES.md`; the repository holds none of their
+  files. The project's own ten images (`ghcr.io/maiychrus25/opencoop-dx-os-<service>`) are built from this repository and
+  redistribute third-party GPL and LGPL components (PostGIS and its libraries in `postgres`, `psycopg-binary` in `scanner` and
+  `dataops`, the Debian or Alpine base system in every image except `outbox`); see `docs/olp-2026/license-compliance.md`
+  section 6.
 - **External model APIs** (Anthropic Messages API, OpenAI Chat Completions API, Groq) are optional, paid and off by default. The
   agent calls Anthropic and OpenAI with the Python standard library. The web chatbot uses the npm package `openai` (Apache-2.0,
   a direct dependency of `apps/web`, `ChatbotUseCase.ts`) as the client for the Groq endpoint and also for the local model behind
