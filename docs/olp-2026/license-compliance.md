@@ -57,7 +57,7 @@ là chính các tệp `.license` (17 tệp, đếm riêng).
 | `workflows` | 0 | 0 | 9 | 0 | 0 |
 | **Tổng** | **4573** | **17** | **507** | **17** | **602** |
 
-(Bảng theo thư mục là số liệu lúc viết, tổng 5114. Tổng tệp theo dõi hiện tại 5138 = 4585 (a) + 17 (b) + 519 (c: 493 tệp không phải nguồn và 26 tệp trong danh sách cho phép) + 17 tệp `.license`, theo `python3 scripts/license-header-check.py`. Lớp (c) của `apps` gồm 26 tệp trong danh sách cho phép: 24 loại `third-party` (tệp khuôn Flutter và Gradle wrapper, mục 4)
+(Bảng theo thư mục là số liệu lúc viết, tổng 5114. Tổng tệp theo dõi hiện tại sau khi thêm `scripts/generate-project-media.py` và xoá 3 ảnh thừa: 5137 = 4587 (a) + 17 (b) + 516 (c: 490 tệp không phải nguồn và 26 tệp trong danh sách cho phép) + 17 tệp `.license`, theo `python3 scripts/license-header-check.py`; `reuse lint` báo `5105 / 5105`. Lớp (c) của `apps` gồm 26 tệp trong danh sách cho phép: 24 loại `third-party` (tệp khuôn Flutter và Gradle wrapper, mục 4)
 và 2 loại `generated` (`apps/web/next-env.d.ts`, `apps/web/prisma/migrations/migration_lock.toml`), xem `scripts/license-header-allowlist.txt`. Cột "Trước khi sửa" đếm theo
 phiên bản đầu của kiểm tra, chưa tính các đuôi xml/plist/properties/toml thêm ở vòng sửa sau; với danh sách đuôi mới có thêm 28 tệp bị bắt: 23 tệp khuôn Flutter, `staff-mobile/.../gradle-wrapper.properties`, `migration_lock.toml` và 3 tệp `.properties` của giao diện Keycloak.) Số liệu lấy từ lần chạy cuối của `python3 scripts/license-header-check.py --by-folder`.
 Trước khi sửa: 602 tệp nguồn không tự khai báo. 575 chỉ có dòng văn xuôi `Copyright (c) 2026 OpenTea Developers / Licensed under the MIT License`
