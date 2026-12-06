@@ -118,7 +118,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: Bỏ app bonus và mặc định có lợi; chuẩn hóa KPI outcome theo ngành, provenance, coverage.
 - Nghiệm thu / kiểm chứng: Fixture 5 app, 0 asset/record không được điểm 95; có nhãn thiếu dữ liệu và lý do.
 - Task: WP04-01, WP04-02, WP04-03; Test: QA-PF-03.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/domain/vitality/organization-vitality.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/manager/dashboard/page.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/board/DirectorBoardView.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx
+- Link code/nguồn: [`apps/web/src/domain/vitality/organization-vitality.ts`](../../../apps/web/src/domain/vitality/organization-vitality.ts); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/manager/dashboard/page.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/board/DirectorBoardView.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx
 
 ### PF-04 — Hai repository và các nhánh đang phát triển lệch
 **P0 | Đã xác nhận đặc tính tại baseline | INTEGRATE | WP-01**
@@ -129,7 +129,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: Lập diff, chọn nguồn phát hành, ADR merge/rebase và contract test, không ghi đè UI.
 - Nghiệm thu / kiểm chứng: Build SHA tích hợp truy được cả hai đầu; CI bắt buộc và rollback thử nghiệm thành công.
 - Task: WP01-01, WP01-02, WP01-03; Test: QA-PF-04.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-UI-Workspace/actions/runs/46882171815
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; `OpenCoop-UI-Workspace actions run 46882171815`
 
 ### PF-05 — Cần phân biệt dữ liệu mẫu với dữ liệu thật trong Workspace
 **P0 | Đã xác nhận đặc tính tại baseline | FIX | WP-01**
@@ -141,7 +141,7 @@ R02: Pilot polish ghi nhận kế hoạch demo TC, không có transcript/UAT th�
 - Hướng xử lý: Inventory mock routes và cờ môi trường; gắn nhãn sandbox; real action chỉ báo thành công sau API.
 - Nghiệm thu / kiểm chứng: Tắt demo flag: không xuất hiện sample approve/install/records; API lỗi không báo thành công.
 - Task: WP01-04; Test: QA-PF-05.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/plans/2026-11-28-v1-24-olp-pilot-polish.md
+- Link code/nguồn: [`apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx); [`apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/plans/2026-11-28-v1-24-olp-pilot-polish.md
 
 ### PF-06 — Chưa đủ bằng chứng người dùng thật và ROI
 **P0 | Chưa đủ bằng chứng | VERIFY | WP-02**
@@ -190,7 +190,7 @@ H03: `WorkflowCoreService.ts`, `PostgresWorkflowCoreStore.ts`
 - Hướng xử lý: Inventory workflow, phiên bản, trạng thái, lỗi/retry; ưu tiên visibility và existing engine.
 - Nghiệm thu / kiểm chứng: Người điều phối truy trigger→run→error→retry→outcome theo correlation ID; không cần engine mới.
 - Task: WP12-01, WP12-02, WP12-03, WP12-04; Test: QA-PF-09.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; [`apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx`](../../../apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx)
 
 ### PF-10 — HRM và ERP mới ở phạm vi bước đầu
 **P1 | Có một phần / cần xác minh thêm | VERIFY | WP-14**
@@ -201,7 +201,7 @@ H03: `WorkflowCoreService.ts`, `PostgresWorkflowCoreStore.ts`
 - Hướng xử lý: Audit theo phạm vi pilot; chỉ hoàn thiện gap thực sự; tích hợp chuyên biệt trước tự xây.
 - Nghiệm thu / kiểm chứng: PO duyệt capability matrix, route/API/test có bằng chứng; ngoài pilot được hoãn.
 - Task: WP14-01, WP14-02, WP14-03; Test: QA-PF-10.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/miniapps/org-hrm/app.yaml; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/miniapps/org-erp/app.yaml; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps
+- Link code/nguồn: [`miniapps/org-hrm/app.yaml`](../../../miniapps/org-hrm/app.yaml); [`miniapps/org-erp/app.yaml`](../../../miniapps/org-erp/app.yaml); https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps
 
 ### PF-11 — Chưa có chuẩn chỉ số chung xuyên plugin
 **P1 | Có một phần / cần xác minh thêm | INTEGRATE | WP-16**
@@ -235,7 +235,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: Thiết kế home theo trách nhiệm: việc hôm nay, tiền, rủi ro, quyết định; mobile đơn giản.
 - Nghiệm thu / kiểm chứng: Mỗi vai hoàn thành tác vụ mục tiêu trên staging; ghi thời gian/lỗi, mục tiêu lãnh đạo ≤60s thử nghiệm.
 - Task: WP08-01, WP08-02, WP08-03; Test: QA-PF-13.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/manager/dashboard/page.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/board/DirectorBoardView.tsx
+- Link code/nguồn: [`apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx); [`apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/manager/dashboard/page.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/board/DirectorBoardView.tsx
 
 ### PF-14 — Cần đo hiệu quả thực tế của AI thay vì tỷ lệ duyệt
 **P1 | Đã xác nhận đặc tính tại baseline | IMPROVE | WP-21**
@@ -272,7 +272,7 @@ P04: Core staff tasks, UI workflow draft
 - Hướng xử lý: Gắn nhãn draft; nghiên cứu import/version/publish vào engine hiện hữu có kiểm duyệt.
 - Nghiệm thu / kiểm chứng: Draft không thực thi production; publish cần validate, quyền, version, rollback và audit.
 - Task: WP12-01, WP12-03; Test: QA-PF-16.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; [`apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx`](../../../apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx)
 
 ### PF-17 — Cần đồng bộ hướng dẫn sản phẩm với các phiên bản mới
 **P2 | Có một phần / cần xác minh thêm | IMPROVE | WP-01**
@@ -284,7 +284,7 @@ H08: `docs/demo-and-qa.md`, `docs/plans/2026-11-28-v1-24-olp-pilot-polish.md`
 - Hướng xử lý: Release note, route/manifest inventory, hướng dẫn đúng SHA; link kiểm thử.
 - Nghiệm thu / kiểm chứng: Doc smoke: mỗi route trong hướng dẫn hoạt động với role/flag của release; thay đổi có owner.
 - Task: WP01-01, WP01-03, WP01-04; Test: QA-PF-17.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-UI-Workspace/actions/runs/46882171815; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/demo-and-qa.md; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/plans/2026-11-28-v1-24-olp-pilot-polish.md
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; `OpenCoop-UI-Workspace actions run 46882171815`; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/demo-and-qa.md; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/plans/2026-11-28-v1-24-olp-pilot-polish.md
 
 ### PF-18 — Chưa hiện thực hóa đầy đủ kỷ luật 5 RÕ
 **P0 | Có một phần / cần xác minh thêm | INTEGRATE | WP-05**
@@ -319,7 +319,7 @@ H03: `WorkflowCoreService.ts`, `PostgresWorkflowCoreStore.ts`
 - Hướng xử lý: Kết nối inbox/notes/tasks/calendar/knowledge theo 1 luồng; ưu tiên reuse.
 - Nghiệm thu / kiểm chứng: Từ ghi chú tạo task, lên lịch, hoàn thành có link kết quả; reload không mất task.
 - Task: WP06-01, WP06-02, WP06-03; Test: QA-PF-20.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/agent/staff/StaffTaskService.ts
+- Link code/nguồn: [`apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/agent/staff/StaffTaskService.ts
 
 ### PF-21 — Chưa liên kết KPI, OKR với công việc và quy trình
 **P1 | Có một phần / cần xác minh thêm | INTEGRATE | WP-05**
@@ -342,7 +342,7 @@ I05: `improvement-metrics.ts` tính reject, chờ duyệt, missed days; A10/A11 
 - Hướng xử lý: Chốt triage capture, actionable, waiting, reference; priority MoSCoW và calendar adapter.
 - Nghiệm thu / kiểm chứng: Ghi chú không actionable chuyển reference; Must/Should/Could/Won't xử lý đúng, lịch không ghi đè không phép.
 - Task: WP06-01, WP06-02, WP06-03; Test: QA-PF-22.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/agent/staff/StaffTaskService.ts
+- Link code/nguồn: [`apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/agent/staff/StaffTaskService.ts
 
 ### PF-23 — Chưa hoàn thiện vòng đời tri thức CODE – PARA
 **P0 | Có một phần / cần xác minh thêm | IMPROVE | WP-07**
@@ -364,7 +364,7 @@ I05: `improvement-metrics.ts` tính reject, chờ duyệt, missed days; A10/A11 
 - Hướng xử lý: Home theo vai trò gồm truyền thông, khởi tạo việc, tri thức, hành động ưu tiên.
 - Nghiệm thu / kiểm chứng: Đăng nhập role: tìm SOP, mở đúng tác vụ, thấy việc cần làm mà không dò nhiều app.
 - Task: WP08-01, WP08-02, WP08-03; Test: QA-PF-24.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx
+- Link code/nguồn: [`apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceShell.tsx); [`apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx`](../../../apps/web/src/components/layout/WorkspaceShell/WorkspaceApps.tsx); https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/components/features/core-dashboard/CoreDashboard.tsx
 
 ### PF-25 — Thiếu quản trị giao tiếp nội bộ theo luồng
 **P1 | Có một phần / cần xác minh thêm | INTEGRATE | WP-09**
@@ -412,7 +412,7 @@ R01: `docs/business-analysis.md`, `docs/demo-and-qa.md`, nhiều plugin
 - Hướng xử lý: Gắn ngưỡng vào DX Journey và decision log; chọn build/integrate/hold dựa evidence.
 - Nghiệm thu / kiểm chứng: Yêu cầu mở rộng có bottleneck, load/TCO, phương án so sánh, exit criteria được duyệt.
 - Task: WP10-01, WP10-03; Test: QA-PF-28.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/api/health/route.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-UI-Workspace/actions/runs/46882171815; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/business-analysis.md; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/demo-and-qa.md
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/api/health/route.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; `OpenCoop-UI-Workspace actions run 46882171815`; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/business-analysis.md; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/docs/demo-and-qa.md
 
 ### PF-29 — Chuẩn hóa Poka-Yoke đa tầng
 **P0 | Có một phần / cần xác minh thêm | IMPROVE | WP-13**
@@ -457,7 +457,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: Correlation ID, outbox/dedupe, retry, DLQ/triage trên engine có sẵn.
 - Nghiệm thu / kiểm chứng: Retry qua nửa đêm, crash sau partial side effect không gửi/ghi trùng; tenant sai bị từ chối.
 - Task: WP12-01, WP12-02, WP12-04; Test: QA-PF-32.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/application/workflow-core/WorkflowCoreService.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/infrastructure/db/workflow-core/PostgresWorkflowCoreStore.ts; [`apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx`](../../../apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx)
 
 ### PF-33 — Phân lớp kiến trúc ứng dụng Hybrid
 **P1 | Có một phần / cần xác minh thêm | VERIFY | WP-14**
@@ -468,7 +468,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: ADR 3 lớp tương tác–lõi–tuân thủ; build vs integrate, không tự nhận kế toán pháp lý.
 - Nghiệm thu / kiểm chứng: Mỗi capability pilot có owner, interface, nguồn chuẩn, rủi ro pháp lý và phương án tích hợp.
 - Task: WP14-01, WP14-02, WP14-03; Test: QA-PF-33.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/miniapps/org-hrm/app.yaml; https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/miniapps/org-erp/app.yaml; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps
+- Link code/nguồn: [`miniapps/org-hrm/app.yaml`](../../../miniapps/org-hrm/app.yaml); [`miniapps/org-erp/app.yaml`](../../../miniapps/org-erp/app.yaml); https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps
 
 ### PF-34 — Quản trị dự án và phụ thuộc công việc
 **P1 | Chưa đủ bằng chứng | DEFER | WP-15**
@@ -479,7 +479,7 @@ D02: `ManagerDashboard`, `CoreDashboard`, `DirectorBoardUseCase` (audit trước
 - Hướng xử lý: Chỉ audit và thử tích hợp task hiện có nếu cần; không xây PM suite.
 - Nghiệm thu / kiểm chứng: PO xác nhận dự án có điểm nghẽn dependency; POC dependency và quyền trước khi mở scope.
 - Task: WP15-01, WP15-02; Test: QA-PF-34.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-UI-Workspace/blob/f74cd38935c9b6a3ffadd14cb92a5e62b27e4c4a/apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx
+- Link code/nguồn: [`apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx`](../../../apps/web/src/app/manager/ai/workflows/WorkflowEditor.tsx)
 
 ### PF-35 — Liên thông dữ liệu chủ giữa các plugin
 **P0 | Có một phần / cần xác minh thêm | INTEGRATE | WP-16**
@@ -965,4 +965,4 @@ EA02: `miniapps/`, manifest, `docs/demo-and-qa.md`; CI Store & Apps và Sector A
 - Hướng xử lý: TCO register theo tenant, chi phí 1 lần/định kỳ; ADR nâng cấp từng thành phần.
 - Nghiệm thu / kiểm chứng: Có bảng TCO, tải thực, phương án build/integrate/hold, upgrade/rollback test trước mở rộng.
 - Task: WP25-01, WP25-03; Test: QA-PF-76.
-- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/api/health/route.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; https://github.com/maiychrus25/OpenCoop-UI-Workspace/actions/runs/46882171815
+- Link code/nguồn: https://github.com/maiychrus25/OpenCoop-DX-OS/blob/0209a50a6d3339ab69e535b57a8da33923558bcf/apps/web/src/app/api/health/route.ts; https://github.com/maiychrus25/OpenCoop-DX-OS/actions/runs/46931961190; https://github.com/maiychrus25/OpenCoop-DX-OS/tree/0209a50a6d3339ab69e535b57a8da33923558bcf/miniapps; `OpenCoop-UI-Workspace actions run 46882171815`
