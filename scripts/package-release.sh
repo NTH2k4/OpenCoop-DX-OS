@@ -16,11 +16,13 @@ OUT_DIR="${2:?usage: package-release.sh <version> <output-dir>}"
 SOURCE_NAME="opencoop-dx-os-${VERSION}-source"
 DEPLOY_NAME="opencoop-dx-os-${VERSION}-deploy"
 
-# Everything the release compose stack mounts or needs at deploy time; no application source.
+# Everything the release compose stack mounts or needs at deploy time; no web application source.
 BUNDLE_PATHS=(
   LICENSE
   README.md
   CHANGELOG.md
+  THIRD_PARTY_NOTICES.md
+  DEPENDENCIES.md
   .env.example
   download-model.sh
   download-model.ps1

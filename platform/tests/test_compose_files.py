@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2026 OpenTea Developers
 """Static checks of the gateway and compose files, for settings the smoke test only sees on a running stack."""
+import hashlib
 import os
 import subprocess
 from pathlib import Path
@@ -582,7 +583,7 @@ def test_the_debounce_table_of_threshold_events_is_in_the_init_script_without_an
 
 
 def test_demo_up_starts_a_release_in_the_readme_order_then_the_demo():
-    # One command for a stage demo from the published images (README "Bản phát hành"), never from a source build.
+    # One command for a stage demo from the published images (docs/upgrading.md "Triển khai một bản phát hành"), never from a source build.
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "demo-up" in makefile.split("\n.PHONY:", 1)[1].split("\n", 1)[0]
     recipe = makefile.split("\ndemo-up:", 1)[1].split("\n\n", 1)[0]
@@ -678,7 +679,10 @@ def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums
     subprocess.run(["bash", str(ROOT / "scripts" / "package-release.sh"), version, str(tmp_path)], check=True, capture_output=True)
     source, deploy = f"opencoop-dx-os-{version}-source.tar.gz", f"opencoop-dx-os-{version}-deploy.tar.gz"
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted([source, deploy, "SHA256SUMS"])
-    assert [line.split()[-1] for line in (tmp_path / "SHA256SUMS").read_text().splitlines()] == [source, deploy]
+    sums = [line.split() for line in (tmp_path / "SHA256SUMS").read_text().splitlines()]
+    assert [name for _, name in sums] == [source, deploy]
+    for digest, name in sums:  # each listed checksum is the real one of the file next to it
+        assert digest == hashlib.sha256((tmp_path / name).read_bytes()).hexdigest(), name
 
     def names(archive):
         return subprocess.run(["tar", "-tzf", str(tmp_path / archive)], check=True, capture_output=True, text=True).stdout.splitlines()
@@ -686,14 +690,21 @@ def test_release_carries_a_source_archive_and_a_deploy_bundle_both_in_sha256sums
     source_files, deploy_files = names(source), names(deploy)
     assert f"opencoop-dx-os-{version}-source/apps/web/package.json" in source_files  # the whole tracked tree
     assert f"opencoop-dx-os-{version}-deploy/docker/docker-compose.release.yml" in deploy_files
-    assert not any("/apps/web/src/" in n for n in deploy_files)  # the bundle has no application source
+    assert not any("/apps/web/src/" in n for n in deploy_files)  # the bundle has no web application source
+    assert f"opencoop-dx-os-{version}-deploy/THIRD_PARTY_NOTICES.md" in deploy_files  # it starts third-party images
+    assert f"opencoop-dx-os-{version}-deploy/DEPENDENCIES.md" in deploy_files
     # The workflow publishes exactly these names, with the SBOM, and the notes say which file is which.
     workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     assert '"dist/opencoop-dx-os-${VERSION}-source.tar.gz" "dist/opencoop-dx-os-${VERSION}-deploy.tar.gz"' in workflow
     assert "dist/SHA256SUMS dist/source.spdx.json" in workflow and "opentea-dx-os-${VERSION}" not in workflow
     for line in ("`opencoop-dx-os-${VERSION}-source.tar.gz`: the source", "`opencoop-dx-os-${VERSION}-deploy.tar.gz`: the deployment bundle"):
         assert line.replace("`", "\\`") in workflow, line
-    assert "README.md#nâng-cấp-một-cài-đặt-đang-chạy" in workflow
+    # The SBOM checksum is appended to SHA256SUMS before the release is created, and the notes point at docs/upgrading.md.
+    assert workflow.index("sha256sum source.spdx.json >> SHA256SUMS") < workflow.index("gh release create")
+    assert "docs/upgrading.md#nâng-cấp-một-cài-đặt-đang-chạy" in workflow
+    assert "docs/upgrading.md#triển-khai-một-bản-phát-hành" in workflow
+    upgrading = (ROOT / "docs" / "upgrading.md").read_text(encoding="utf-8")
+    assert "\n## Nâng cấp một cài đặt đang chạy\n" in upgrading and "\n## Triển khai một bản phát hành\n" in upgrading
 
 
 def test_outbox_container_is_a_small_hardened_service_that_waits_for_postgres():

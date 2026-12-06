@@ -104,7 +104,7 @@ SPDX-FileCopyrightText: 2026 OpenTea Developers
 
 1. **Tier 1 — Shared Open-Core (100% OSI):** Keycloak 24 (`htx_code` JWT), Apache APISIX 3.19 (Fail-Closed HMAC gateway), PostgreSQL 16 + Hasura RLS, `dxos-outbox` (Go Event Bus + SHA-256 chain), SeaweedFS + ClamAV, MQTT NGSI-LD, and AI Command Center + `dxos-cli` SDK (**Go / Python / Node**).
 2. **Tier 2 — 3 Horizontal Applications (Cooperative Law 2023):** `custom-books`, `coop-finance`, and `coop-ledger` shared across all tenant cooperatives without code duplication.
-3. **Tier 3 — 5 Independent Vertical Sector Plugins:** `tea-core`, `shrimp-farm`, `lychee-orchard`, `rice-coop`, and `dragon-fruit` plug cleanly via `./dxos install` + `app.yaml` and settle back to Tier 2 over `/api/internal/app-core/*` and `core.outbox` with zero Core edits.
+3. **Tier 3 — 5 Independent Vertical Sectors:** the four sector plugins `shrimp-farm`, `lychee-orchard`, `rice-coop`, and `dragon-fruit` plug cleanly via `./dxos install` + `app.yaml` and settle back to Tier 2 over `/api/internal/app-core/*` and `core.outbox` with zero Core edits; the tea pack ships inside the web and is switched per cooperative.
 
 **Workspace OS.** The web interface is a desktop-style "operating system" (lock screen, Dock, launcher, quick search, app windows per role) in `apps/web/src/components/layout/WorkspaceShell/`, used by the `/manager`, `/officer`, `/accountant` and `/farmer` pages through `AppShell`. Its scope and its hooks into the Core are described in [docs/workspace-layer.md](./docs/workspace-layer.md) (Vietnamese); the code-organisation decision is [ADR 0007](./docs/adr/0007-core-upstream-workspace-downstream.md) (partly superseded, see the note at its end).
 
@@ -116,7 +116,7 @@ Besides the five sectors, the tree has two organisation-wide plugins, `org-hrm` 
 
 - **Project license:** [MIT](./LICENSE) with full [REUSE 3.3](./REUSE.toml) SPDX compliance (`reuse lint` + `gitleaks` enforced in CI).
 - **100% OSI Core:** PostgreSQL 16 (PostgreSQL License), PostGIS (GPL-2.0-or-later), pgvector (PostgreSQL License), Keycloak 24, Apache APISIX 3.19, Hasura 2.51, SeaweedFS 4.50 (Apache-2.0), ClamAV (GPL-2.0), Mosquitto (EPL-2.0), Ollama + `qwen2.5:0.5b` (MIT / Apache-2.0), Piper & whisper.cpp (MIT), and custom services `dxos-outbox`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (MIT).
-- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to releases from the next one on (no release so far carries an SBOM).
+- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to every release from 2.0.0 on.
 
 ---
 
@@ -137,16 +137,16 @@ make platform-up && make web-up
 make demo-base-seed && make demo-seed && make demo-seed-shrimp && make demo-seed-lychee && make demo-seed-rice
 ./dxos demo accounts
 
-# 3. Or run prebuilt release images (v1.46.0)
-make demo-up OPENTEA_VERSION=1.46.0
+# 3. Or run prebuilt release images (v2.0.0)
+make demo-up OPENTEA_VERSION=2.0.0
 
 # 4. Run headless Core only (no web UI)
 make up-headless
 
 # Optional parts are off by default: n8n (non-OSI) with `make up-workflow`; voice with `make up-voice`; the other
 # groups (`up-docs`, `up-sensors`, `up-ai`, `up-chat`, `up-agent`) are listed in README.md (Vietnamese).
-# Some features added after 1.46.0 sit behind `DXOS_*` switches that are off by default; others (the Workspace OS shell,
-# one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see "Unreleased" in CHANGELOG.md.
+# Some features added in 2.0.0 sit behind `DXOS_*` switches that are off by default; others (the Workspace OS shell,
+# one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see the [2.0.0] section of CHANGELOG.md.
 ```
 
 Do not run a bare `docker compose up`: it has no migration and loads no mini-app routes. Step-by-step setup: [docs/dev-setup.md](./docs/dev-setup.md) (Vietnamese).
