@@ -11,6 +11,7 @@
 import fs from 'node:fs'
 import { test, expect, type Browser, type Page } from '@playwright/test'
 import { ADMIN_USERNAME, findUsers, loginAs, releasePassword, settleTemporaryPassword } from './release-helpers'
+import { setFullInterfaceScale } from '../helpers/workspace-menu'
 import { HPDI_MINI_SELF_ASSESSMENT_LABEL_VI, HPDI_RADAR_AXIS_MAX } from '../../../src/domain/hpdi/hpdi-mini'
 import { packForPath } from '../../../src/domain/packs/pack-paths'
 
@@ -145,6 +146,7 @@ test.describe('HPDI-Mini switch on', () => {
 
   test('the empty card, then a round: P 20, D 10, I 10 closed gives H 60, level 2', async () => {
     await page.goto('/manager/dashboard')
+    await setFullInterfaceScale(page) // ruling 97: the shell draws at 80% by default, and lookAt measures the 44 px close control
     // Text of HpdiMiniCard.tsx for a cooperative with no assessment.
     await expect(page.getByText('Chưa đánh giá', { exact: true })).toBeVisible()
     await expect(page.getByText('Chưa có lần tự đánh giá nào cho hợp tác xã.', { exact: true })).toBeVisible()
