@@ -72,7 +72,7 @@
                             <Button Style="{StaticResource SecondaryButton}" Content="Mở thư mục dữ liệu" Command="{Binding OpenDataFolderCommand}" />
                         </StackPanel>
                         <TextBlock Margin="0,16,0,0" Style="{StaticResource Caption}">
-                            <Run Text="Tea Staff Manager" /> <Run Text="{Binding Version, Mode=OneWay}" /> <Run Text="· Giấy phép MIT · Mã nguồn: github.com/Vudinhdat02/appManageStaff" />
+                            <Run Text="Tea Staff Manager" /> <Run Text="{Binding Version, Mode=OneWay}" /> <Run Text="· Giấy phép MIT · Mã nguồn: github.com/maiychrus25/OpenCoop-DX-OS" />
                         </TextBlock>
                     </StackPanel>
                 </Border>

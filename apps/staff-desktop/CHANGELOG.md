@@ -2,6 +2,8 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+Versions up to the merge into this repository were developed and released in the former repository, [Vudinhdat02/appManageStaff](https://github.com/Vudinhdat02/appManageStaff); the release links below point there.
+
 ## [1.4.0] - 2026-11-27
 
 ### Added
