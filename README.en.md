@@ -116,7 +116,7 @@ Besides the five sectors, the tree has two organisation-wide plugins, `org-hrm` 
 
 - **Project license:** [MIT](./LICENSE) with full [REUSE 3.3](./REUSE.toml) SPDX compliance (`reuse lint` + `gitleaks` enforced in CI).
 - **100% OSI Core:** PostgreSQL 16 (PostgreSQL License), PostGIS (GPL-2.0-or-later), pgvector (PostgreSQL License), Keycloak 24, Apache APISIX 3.19, Hasura 2.51, SeaweedFS 4.50 (Apache-2.0), ClamAV (GPL-2.0), Mosquitto (EPL-2.0), Ollama + `qwen2.5:0.5b` (MIT / Apache-2.0), Piper & whisper.cpp (MIT), and custom services `dxos-outbox`, `dxos-agent`, `dxos-telegram`, `dxos-zalo` (MIT).
-- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, the Gradle wrapper...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the release workflow attaches it to every release from 2.0.0 on.
+- **Optional Non-OSI integrations:** `n8n` (Sustainable Use License) and external HTTP LLM providers (Groq, OpenAI, Anthropic) are strictly optional; **OpenCoop DX-OS boots and operates completely without them.** Full inventory: [DEPENDENCIES.md](./DEPENDENCIES.md); what the repository carries that the project did not write (fonts, template files...) and where it comes from: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); licence texts: [`LICENSES/`](./LICENSES). `bash scripts/sbom.sh <dir>` writes an SPDX SBOM of the source; the v2.1.1 release attaches SPDX SBOMs for both the source and each published image.
 
 ---
 
@@ -145,8 +145,8 @@ make up-headless
 
 # Optional parts are off by default: n8n (non-OSI) with `make up-workflow`; voice with `make up-voice`; the other
 # groups (`up-docs`, `up-sensors`, `up-ai`, `up-chat`, `up-agent`) are listed in README.md (Vietnamese).
-# Some features added in 2.0.0 sit behind `DXOS_*` switches that are off by default; others (the Workspace OS shell,
-# one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see the [2.0.0] section of CHANGELOG.md.
+# In v2.1.1, some Wave features sit behind `DXOS_*` switches that are off by default; others (the Workspace OS shell,
+# one-time-code sign-in for manager/accountant/platform_admin, ...) are not switched: see CHANGELOG.md ([2.0.0]–[2.1.1]).
 ```
 
 **Product scope.** The product is the main system: Core, web, mini-apps and the `dxos` tool. It builds with open-source tools only (Docker, GNU Make, Node.js, Python, Go) on Linux, macOS or Windows (WSL 2); the deployment package and the ten images of a release hold the main system only (the source package is the whole repository). The four apps under `apps/` are optional companions: they are not in the deployment package and are not needed to build or run the main system. `apps/staff-desktop` and `apps/tea-iot` use WPF, build with the open-source .NET SDK and run on Windows only; `apps/hub-mobile` and `apps/staff-mobile` are Android apps built with Flutter, Gradle and the Android SDK. The repository tracks no Xcode project and no binary of a build tool (no `ios/` folder, no `gradle-wrapper.jar`).

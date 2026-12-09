@@ -280,12 +280,12 @@ Kết quả kiểm thử cần đối chiếu với commit/tag và loại stack 
 
 | Phạm vi | Trạng thái |
 | --- | --- |
-| Lõi đa HTX, nghiệp vụ tham chiếu, plugin, AI có người duyệt | Có trong bản phát hành v2.0.0; xem release và giới hạn cụ thể |
-| Workspace OS, Studio DTI · HPDI · Vitality, AI Command Center mở rộng | Có trong bản phát hành v2.0.0; xem giới hạn cụ thể |
-| `org-hrm`, `org-erp` | Có manifest trong bản phát hành v2.0.0; phạm vi hiện tại là danh bạ/phòng ban/hồ sơ và tài sản cố định, không phải một bộ HRM/ERP đầy đủ |
+| Lõi đa HTX, nghiệp vụ tham chiếu, plugin, AI có người duyệt | Có trong bản phát hành v2.1.1; xem release và giới hạn cụ thể |
+| Workspace OS, Studio DTI · HPDI · Vitality, AI Command Center mở rộng | Có trong bản phát hành v2.1.1; xem giới hạn cụ thể |
+| `org-hrm`, `org-erp` | Có manifest trong bản phát hành v2.1.1; phạm vi hiện tại là danh bạ/phòng ban/hồ sơ và tài sản cố định, không phải một bộ HRM/ERP đầy đủ |
 | Các Wave mới, quản trị dữ liệu và chính sách phê duyệt mở rộng | Theo cờ tính năng và cổng nghiệm thu; xem CHANGELOG, tài liệu và CI |
 
-Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; nhiều tính năng sau 1.46.0 nằm sau công tắc `DXOS_*` (ví dụ `DXOS_MONEY_STEP_UP`, `DXOS_DOC_LIFECYCLE`) và tắt theo mặc định trong v2.0.0. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
+Các hạn chế đáng lưu ý: kết nối Zalo hai chiều cần xác minh OA thực; việc tách hoàn toàn ngành chè khỏi lõi còn các hạng mục chuyển tiếp; nhiều tính năng sau 1.46.0 nằm sau công tắc `DXOS_*` (ví dụ `DXOS_MONEY_STEP_UP`, `DXOS_DOC_LIFECYCLE`) và tắt theo mặc định trong v2.1.1. Không sử dụng bản demo như cam kết phù hợp production. Xem [deviation register](./docs/deviation-register.md), [rules and limits](./docs/rules-and-limits.md) và [lộ trình v2](./docs/product-roadmap-v2.md).
 
 ## Khám phá kho mã nguồn
 
@@ -318,7 +318,7 @@ OpenCoop hoan nghênh các đóng góp về nghiệp vụ HTX, plugin ngành m�
 
 ## Giấy phép và ghi nhận
 
-Mã nguồn dự án phát hành theo [MIT](./LICENSE). Các thành phần lõi sử dụng giấy phép nguồn mở được OSI công nhận theo [DEPENDENCIES.md](./DEPENDENCIES.md); mỗi thành phần và tài nguyên giữ giấy phép tương ứng. n8n (Sustainable Use License) và dịch vụ LLM bên ngoài được phân tách như các tích hợp tùy chọn, không được trình bày là thành phần OSI. Xem [REUSE.toml](./REUSE.toml) và [LICENSES/](./LICENSES/) để tra cứu thông tin bản quyền và giấy phép. Tài liệu bên thứ ba mà kho mã mang theo được liệt kê trong [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); n8n tắt theo mặc định (`make up-workflow` bật nó, [ADR 0008](./docs/adr/0008-n8n-optional-component.md)), và mỗi bản phát hành từ 2.0.0 kèm một SBOM SPDX.
+Mã nguồn dự án phát hành theo [MIT](./LICENSE). Các thành phần lõi sử dụng giấy phép nguồn mở được OSI công nhận theo [DEPENDENCIES.md](./DEPENDENCIES.md); mỗi thành phần và tài nguyên giữ giấy phép tương ứng. n8n (Sustainable Use License) và dịch vụ LLM bên ngoài được phân tách như các tích hợp tùy chọn, không được trình bày là thành phần OSI. Xem [REUSE.toml](./REUSE.toml) và [LICENSES/](./LICENSES/) để tra cứu thông tin bản quyền và giấy phép. Tài liệu bên thứ ba mà kho mã mang theo được liệt kê trong [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md); n8n tắt theo mặc định (`make up-workflow` bật nó, [ADR 0008](./docs/adr/0008-n8n-optional-component.md)), và bản phát hành v2.1.1 đính kèm SBOM SPDX cho mã nguồn cùng từng image container.
 
 Phương pháp luận tham chiếu: TS. **Tạ Tuấn Anh (OpenDigiTransform)**, [Hệ điều hành Doanh nghiệp số (DX-OS)](https://opendigitransform.gitbook.io/dx-os), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCoop là phần hiện thực hóa do đội ngũ OpenCoop Developers phát triển; không ngụ ý tác giả phương pháp luận hay ban tổ chức xác nhận hoặc bảo chứng sản phẩm.
 
